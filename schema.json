@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/ludwig_models/dsl_runner.schema.json",
+  "title": "dsl_runner workflow",
+  "description": "Schema for a dsl_runner.py workflow file. The DSL is a SUPERSET of Ludwig: the four orchestration keys (name, dataset, evaluation, output) are interpreted by the runner and every other top-level key is native Ludwig config passed through verbatim. additionalProperties is therefore intentionally true so any current/future Ludwig block validates. See SCHEMA.md and examples/ for guidance.",
+  "type": "object",
+  "required": ["dataset", "input_features", "output_features"],
+  "additionalProperties": true,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Optional human label for the run. Does NOT set the run directory name (that is a random codename)."
+    },
+
+    "dataset": {
+      "type": "object",
+      "description": "Stage 1 - where to fetch the train/test data from.",
+      "required": ["splits"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["croissant", "csv", "local", "auto"],
+          "default": "auto",
+          "description": "csv/local/auto behave identically (direct paths/URLs). croissant resolves split filenames against a Croissant JSON-LD distribution."
+        },
+        "source": {
+          "type": "string",
+          "description": "For croissant: REQUIRED - the Croissant JSON-LD file (URL or local path). For csv/local/auto: optional base dir/file used to resolve bare split filenames."
+        },
+        "splits": {
+          "type": "object",
+          "description": "Must define both train and test.",
+          "required": ["train", "test"],
+          "additionalProperties": false,
+          "properties": {
+            "train": {
+              "type": "string",
+              "description": "Training split. A path/URL (csv/local/auto) or a filename matched against the Croissant distribution."
+            },
+            "test": {
+              "type": "string",
+              "description": "Test split. May reference the same file as train for smoke tests (optimistic eval)."
+            }
+          }
+        },
+        "cache_dir": {
+          "type": "string",
+          "description": "Optional download cache. On a cache hit (keyed by destination filename) the file is served from here instead of re-fetched."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "format": { "const": "croissant" } } },
+          "then": {
+            "required": ["source"],
+            "description": "format 'croissant' requires dataset.source (the Croissant JSON-LD file)."
+          }
+        }
+      ]
+    },
+
+    "input_features": {
+      "type": "array",
+      "description": "Native Ludwig input feature list (passed through). No feature inference is done - the DSL is the single source of truth.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/feature" }
+    },
+
+    "output_features": {
+      "type": "array",
+      "description": "Native Ludwig output feature list (passed through). Also names the features scored in the evaluation report.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/feature" }
+    },
+
+    "combiner": {
+      "type": "object",
+      "description": "Native Ludwig combiner block (passed through verbatim).",
+      "additionalProperties": true
+    },
+
+    "trainer": {
+      "type": "object",
+      "description": "Native Ludwig trainer block (passed through verbatim).",
+      "additionalProperties": true
+    },
+
+    "preprocessing": {
+      "type": "object",
+      "description": "Native Ludwig preprocessing block (passed through verbatim).",
+      "additionalProperties": true
+    },
+
+    "defaults": {
+      "type": "object",
+      "description": "Native Ludwig per-type defaults block (passed through verbatim).",
+      "additionalProperties": true
+    },
+
+    "hyperopt": {
+      "type": "object",
+      "description": "Native Ludwig hyperopt block (passed through verbatim).",
+      "additionalProperties": true
+    },
+
+    "evaluation": {
+      "type": "object",
+      "description": "Stage 5 - what to score and optional visualization hints.",
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "description": "Accepted but not acted on - the runner always evaluates on the resolved test split."
+        },
+        "metrics": {
+          "type": "array",
+          "description": "Ludwig metric-name filter (per output feature). If omitted, the entire per-feature stats block is reported. Valid names depend on the output feature type (e.g. accuracy for category, mean_squared_error for number).",
+          "items": { "type": "string" }
+        },
+        "visualizations": {
+          "type": "array",
+          "description": "NOT rendered by the runner - it only logs a hint to run run_ludwig.sh visualize on the emitted test_statistics.json.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+
+    "output": {
+      "type": "object",
+      "description": "Stage 6 - where artifacts land and what to persist.",
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "type": "string",
+          "default": ".",
+          "description": "Parent dir the codename run directory is created under. Overridden by the --base-dir CLI flag."
+        },
+        "save_model": {
+          "type": "boolean",
+          "default": true,
+          "description": "If true, the trained model is saved to <run_dir>/model/."
+        },
+        "save_report": {
+          "type": "boolean",
+          "description": "Accepted but NOT read by the runner; evaluation.json is always written regardless."
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "description": "A native Ludwig feature. Only 'name' is required here; every other Ludwig feature option (encoder, preprocessing, loss, ...) is allowed and passed through.",
+      "required": ["name"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Column name in the dataset."
+        },
+        "type": {
+          "type": "string",
+          "description": "Ludwig feature type, e.g. number, category, binary, text, image, sequence, timeseries, ..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+# iris_croissant_workflow.yaml
+# REAL end-to-end Croissant test. `dataset.source` is a local Croissant
+# JSON-LD file whose `distribution` points at a live remote CSV; the runner
+# loads it, matches the split filename against the distribution, and
+# downloads the real iris.csv into the run dir before training.
+#
+# Iris ships as a single file, so train + test both reference iris.csv
+# (the eval is therefore optimistic - fine for exercising the plumbing;
+# for a genuine split, list two FileObjects in the Croissant distribution
+# and point train/test at each).
+#
+# Fast: 150 rows, trains in seconds even on CPU.
+#
+# Run:  uv run dsl_runner.py examples/iris_croissant_workflow.yaml
+
+name: iris_species
+
+# ─── STAGE 1: retrieve (Croissant distribution -> real download) ─────
+dataset:
+  format: croissant
+  source: ./dataset/metadata/iris_croissant.json    # local Croissant metadata; distribution URLs are remote
+  splits:
+    train: iris.csv
+    test:  iris.csv
+  cache_dir: ./dataset/
+
+# ─── STAGE 2: features (explicit) ────────────────────────────────────
+input_features:
+  - name: sepal_length
+    type: number
+  - name: sepal_width
+    type: number
+  - name: petal_length
+    type: number
+  - name: petal_width
+    type: number
+
+output_features:
+  - name: species
+    type: category        # 3-class: setosa / versicolor / virginica
+
+# ─── STAGE 3: architecture ───────────────────────────────────────────
+combiner:
+  type: concat
+  num_fc_layers: 2
+  output_size: 64
+  dropout: 0.1
+  activation: relu
+
+# ─── STAGE 4: training hyperparameters ───────────────────────────────
+trainer:
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer:
+    type: adam
+  early_stop: 5
+
+# ─── STAGE 5: evaluate ───────────────────────────────────────────────
+evaluation:
+  dataset: test
+  metrics: [accuracy]
+
+# ─── STAGE 6: outputs ────────────────────────────────────────────────
+output:
+  dir: ./output/iris-species
+  save_model: true
+  save_report: true
