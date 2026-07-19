@@ -1,0 +1,604 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/recmeapp/Amazon-grocery/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-main_data",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "main_data/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-app_meta",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "app_meta/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "main_data_splits/split_name"
+      },
+      "@id": "main_data_splits",
+      "name": "main_data_splits",
+      "description": "Splits for the main_data config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main_data_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "main_data_splits/split_name": "train"
+        },
+        {
+          "main_data_splits/split_name": "val"
+        },
+        {
+          "main_data_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "main_data",
+      "description": "recmeapp/Amazon-grocery - 'main_data' subset\n\nAdditional information:\n- 3 splits: train, val, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "main_data/(?:partial-)?(train|val|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "main_data_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/user_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "user_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/user_previous_interactions",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/user_previous_interactions/product_name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "user_previous_interactions"
+                },
+                "transform": {
+                  "jsonPath": "product_name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/user_previous_interactions/parent_asin",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "user_previous_interactions"
+                },
+                "transform": {
+                  "jsonPath": "parent_asin"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/user_previous_interactions/rating",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "user_previous_interactions"
+                },
+                "transform": {
+                  "jsonPath": "rating"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/recommended_product",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/recommended_product/product_name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "recommended_product"
+                },
+                "transform": {
+                  "jsonPath": "product_name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/recommended_product/parent_asin",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "recommended_product"
+                },
+                "transform": {
+                  "jsonPath": "parent_asin"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/recommended_product/date",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "recommended_product"
+                },
+                "transform": {
+                  "jsonPath": "date"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/negative_recommended_product",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/negative_recommended_product/product_name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "negative_recommended_product"
+                },
+                "transform": {
+                  "jsonPath": "product_name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/negative_recommended_product/parent_asin",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "negative_recommended_product"
+                },
+                "transform": {
+                  "jsonPath": "parent_asin"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/turns",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/turns/turn",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "turns"
+                },
+                "transform": {
+                  "jsonPath": "turn"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/turns/is_rec",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "turns"
+                },
+                "transform": {
+                  "jsonPath": "is_rec"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/turns/user_accept_recommendation",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "turns"
+                },
+                "transform": {
+                  "jsonPath": "user_accept_recommendation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/turns/COMPUTER",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "turns"
+                },
+                "transform": {
+                  "jsonPath": "COMPUTER"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main_data/turns/HUMAN",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main_data"
+                },
+                "extract": {
+                  "column": "turns"
+                },
+                "transform": {
+                  "jsonPath": "HUMAN"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "app_meta_splits/split_name"
+      },
+      "@id": "app_meta_splits",
+      "name": "app_meta_splits",
+      "description": "Splits for the app_meta config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "app_meta_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "app_meta",
+      "description": "recmeapp/Amazon-grocery - 'app_meta' subset\n\nAdditional information:\n- 2 skipped columns: subtitle, author",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "app_meta/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "app_meta_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/main_category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "main_category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/average_rating",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "average_rating"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/rating_number",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "rating_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/features",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "features"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/description",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/price",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/store",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "store"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/categories",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "categories"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/details",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "details"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "app_meta/parent_asin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-app_meta"
+            },
+            "extract": {
+              "column": "parent_asin"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Amazon-grocery",
+  "description": "recmeapp/Amazon-grocery dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "recmeapp/Amazon-grocery"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "MultifacetedNLPDatasets",
+    "url": "https://huggingface.co/recmeapp"
+  },
+  "keywords": [
+    "10K - 100K",
+    "json",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/recmeapp/Amazon-grocery"
+}
