@@ -64,13 +64,24 @@ The components appear under the **"Ludwig Pipeline"** category. Drag them out an
 connect each `Context` output to the next `Context` input, in order:
 
 ```
-Plan Goal ─▶ Discover Datasets ─▶ Choose Dataset ─▶ Inspect Dataset
-          ─▶ Choose Features ─▶ Render Workflow YAML
+Plan Goal ─▶ Validate Metrics ─▶ Discover Datasets ─▶ Relevance Gate
+          ─▶ Choose Dataset ─▶ Inspect Dataset ─▶ Choose Features
+          ─▶ Render Workflow YAML
 ```
 
 - **Plan Goal**: enter the `goal` and `model`. Run it; check the node status.
+- **Validate Metrics** (guard): fails *at this node* if the planned metrics
+  aren't valid Ludwig names or don't fit the task type — so a hallucinated
+  metric can't reach the YAML. Passes the context through untouched otherwise.
+- **Relevance Gate** (guard): fails *at this node* if the best candidate's
+  semantic similarity is below `Min relevance (sim)` (default 0.45) — so you
+  don't train on an off-topic dataset. Passes through otherwise.
 - **Render Workflow YAML** emits the YAML as text (view it in the Playground)
   and, with *Write to examples/* on, writes `examples/<slug>_workflow.yaml`.
+
+The two guard nodes are optional but recommended — omit either edge to skip that
+check. Because they're separate nodes, a failure lights up the specific guard on
+the canvas instead of a deep error inside another component.
 
 Then train the result in the ML env as usual:
 

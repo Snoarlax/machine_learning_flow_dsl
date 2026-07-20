@@ -1,12 +1,7 @@
 """Stage 3 - inspect the chosen dataset (schema + example rows) via
 dataset_discovery.py in the ML env, and attach the report to the context."""
 
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from _pipeline_common import (  # noqa: E402
+from _pipeline_common import (
     Component, StrInput, DataInput, Output, Data,
     env_default, as_dict, discovery_cmd, run_capture, loads_json_output,
 )
@@ -27,7 +22,7 @@ class InspectDataset(Component):
                  value=env_default("LUDWIG_PIPELINE_REPO", "/workspace")),
         StrInput(name="store", display_name="Discovery store", value="dataset"),
     ]
-    outputs = [Output(name="context", display_name="Context", method="run_inspect")]
+    outputs = [Output(name="context_out", display_name="Context", method="run_inspect")]
 
     def run_inspect(self) -> Data:
         ctx = as_dict(self.context)

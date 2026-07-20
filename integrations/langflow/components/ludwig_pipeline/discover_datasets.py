@@ -2,12 +2,7 @@
 env and attach the ranked candidate list to the context. Shells out so Langflow
 never imports lancedb / sentence-transformers / torch."""
 
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from _pipeline_common import (  # noqa: E402
+from _pipeline_common import (
     Component, StrInput, IntInput, BoolInput, DataInput, Output, Data,
     env_default, as_dict, discovery_cmd, run_capture, loads_json_output,
 )
@@ -33,7 +28,7 @@ class DiscoverDatasets(Component):
         BoolInput(name="refresh_index", display_name="Refresh index first", value=True,
                   info="Fetch fresh Hub metadata before searching (slower)."),
     ]
-    outputs = [Output(name="context", display_name="Context", method="discover")]
+    outputs = [Output(name="context_out", display_name="Context", method="discover")]
 
     def _search(self, plan, runner_ready):
         args = ["search", plan["query"], "--category", plan["category"],
@@ -69,7 +64,9 @@ class DiscoverDatasets(Component):
             raise RuntimeError("no candidates - try a different category/query "
                                "(override them on Plan Goal).")
 
+        top = ", ".join(f"{c['id']} (sim={float(c.get('sim') or 0):.2f})"
+                        for c in candidates[:3])
         self.status = (f"{len(candidates)} candidate(s)"
                        + (" (widened past runner-ready)" if widened else "")
-                       + "; top: " + ", ".join(c["id"] for c in candidates[:3]))
+                       + f"; top: {top}")
         return Data(data={**ctx, "candidates": candidates})

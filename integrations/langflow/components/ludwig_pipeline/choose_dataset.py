@@ -3,12 +3,8 @@ operator-override point: set 'Override dataset id' to any id from the candidate
 list and re-run downstream, instead of accepting the LLM's choice."""
 
 import json
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from _pipeline_common import (  # noqa: E402
+from _pipeline_common import (
     Component, StrInput, DataInput, Output, Data,
     env_default, as_dict, ollama_chat_json, CHOOSE_DATASET_SYSTEM,
 )
@@ -32,7 +28,7 @@ class ChooseDataset(Component):
         StrInput(name="model", display_name="Ollama model",
                  value=env_default("OLLAMA_MODEL", "")),
     ]
-    outputs = [Output(name="context", display_name="Context", method="choose")]
+    outputs = [Output(name="context_out", display_name="Context", method="choose")]
 
     def choose(self) -> Data:
         ctx = as_dict(self.context)
@@ -50,6 +46,9 @@ class ChooseDataset(Component):
                                  f"{sorted(ids)}")
             choice = {"dataset_id": override, "reason": "operator override"}
         else:
+            # Relevance is enforced upstream by the Relevance Gate node, so here
+            # we just pick, falling back to the top-ranked candidate if the model
+            # returns nothing or an unlisted id.
             user = (f"Goal: {goal}\nTask type: {plan.get('task_type')}\n\n"
                     f"Candidates (JSON):\n{json.dumps(candidates, indent=2)}")
             choice = ollama_chat_json(self.ollama_host, self.model,
@@ -62,5 +61,9 @@ class ChooseDataset(Component):
             (c.get("metadata_path") for c in candidates
              if c["id"] == choice["dataset_id"]), None)
 
-        self.status = f"{choice['dataset_id']}  ({choice.get('reason', '')})"
+        chosen_sim = next((c.get("sim") for c in candidates
+                           if c["id"] == choice["dataset_id"]), None)
+        self.status = (f"{choice['dataset_id']}"
+                       + (f"  sim={chosen_sim:.2f}" if isinstance(chosen_sim, (int, float)) else "")
+                       + f"  ({choice.get('reason', '')})")
         return Data(data={**ctx, "choice": choice, "metadata_path": metadata_path})

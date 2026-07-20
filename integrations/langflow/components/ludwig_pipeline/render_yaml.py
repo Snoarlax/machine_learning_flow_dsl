@@ -6,11 +6,8 @@ provided for chaining a future validate/dry-run component."""
 
 import os
 import re
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from _pipeline_common import (  # noqa: E402
+from _pipeline_common import (
     Component, StrInput, BoolInput, DataInput, Output, Data, Message,
     env_default, as_dict, render_workflow_yaml,
 )
@@ -33,7 +30,7 @@ class RenderWorkflowYaml(Component):
     ]
     outputs = [
         Output(name="yaml_text", display_name="YAML", method="render_text"),
-        Output(name="context", display_name="Context", method="render_context"),
+        Output(name="context_out", display_name="Context", method="render_context"),
     ]
 
     # --- shared work, memoised so both outputs use one render ---

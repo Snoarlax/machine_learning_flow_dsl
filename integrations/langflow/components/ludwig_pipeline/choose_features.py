@@ -4,12 +4,8 @@ same guards as the CLI harness run either way (real data columns only, no target
 leakage, valid split files)."""
 
 import json
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from _pipeline_common import (  # noqa: E402
+from _pipeline_common import (
     Component, StrInput, MultilineInput, DataInput, Output, Data,
     env_default, as_dict, ollama_chat_json, validate_features,
     data_column_record_sets, FEATURES_SYSTEM,
@@ -37,7 +33,7 @@ class ChooseFeatures(Component):
                             '"output_features":[{"name":"...","type":"category"}],'
                             '"train_file":"...","test_file":"...","notes":"..."}'),
     ]
-    outputs = [Output(name="context", display_name="Context", method="choose")]
+    outputs = [Output(name="context_out", display_name="Context", method="choose")]
 
     def choose(self) -> Data:
         ctx = as_dict(self.context)

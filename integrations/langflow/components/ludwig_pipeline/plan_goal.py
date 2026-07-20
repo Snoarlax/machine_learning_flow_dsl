@@ -2,12 +2,7 @@
 / slug / task_type / metrics) via a local Ollama model. Starts the pipeline
 context that flows through the rest of the components."""
 
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from _pipeline_common import (  # noqa: E402
+from _pipeline_common import (
     Component, StrInput, MultilineInput, Output, Data,
     env_default, slugify, ollama_chat_json, PLAN_SYSTEM,
 )
@@ -36,7 +31,7 @@ class PlanGoal(Component):
         StrInput(name="override_slug", display_name="Override slug",
                  required=False, advanced=True),
     ]
-    outputs = [Output(name="context", display_name="Context", method="build")]
+    outputs = [Output(name="context_out", display_name="Context", method="build")]
 
     def build(self) -> Data:
         goal = (self.goal or "").strip()

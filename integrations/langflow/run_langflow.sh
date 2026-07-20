@@ -20,12 +20,26 @@ export OLLAMA_MODEL="${OLLAMA_MODEL:-}"
 
 # --- where Langflow finds the custom components ---
 export LANGFLOW_COMPONENTS_PATH="$HERE/components"
+# The components import a shared helper module (_pipeline_common). Langflow's
+# loader resolves each file's imports via importlib at load AND run time, so the
+# helper's directory must be on PYTHONPATH - a component-local sys.path.insert
+# does NOT apply under Langflow's AST/exec-based loader.
+export PYTHONPATH="$HERE/components/ludwig_pipeline${PYTHONPATH:+:$PYTHONPATH}"
+
+# Keep Langflow's SQLite DB + cache OFF the bind-mounted /workspace volume:
+# SQLite file locking is unreliable on bind/overlay mounts and throws
+# "database is locked" when Langflow writes its transaction log. Put it on the
+# container's own filesystem instead.
+export LANGFLOW_CONFIG_DIR="${LANGFLOW_CONFIG_DIR:-$HOME/.langflow}"
 
 if [ ! -x "$LF_VENV/bin/langflow" ]; then
-  echo "[setup] creating Langflow venv at $LF_VENV (one-time)"
-  uv venv "$LF_VENV" --python 3.12
-  "$LF_VENV/bin/python" -m pip install --quiet --upgrade pip
-  "$LF_VENV/bin/pip" install langflow
+  echo "[setup] creating Langflow venv at $LF_VENV (one-time; pulls a large dep tree)"
+  # --clear: recreate without the interactive "replace existing venv?" prompt
+  # (we only get here when a prior attempt left an incomplete venv).
+  uv venv "$LF_VENV" --python 3.12 --clear
+  # uv venvs ship WITHOUT pip; install straight into the venv with uv's own
+  # installer via --python (no `python -m pip` needed).
+  uv pip install --python "$LF_VENV/bin/python" langflow
 fi
 
 echo "[info] components : $LANGFLOW_COMPONENTS_PATH"
