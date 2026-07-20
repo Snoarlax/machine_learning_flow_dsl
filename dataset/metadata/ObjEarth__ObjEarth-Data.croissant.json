@@ -1,0 +1,165 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ObjEarth/ObjEarth-Data/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "ObjEarth/ObjEarth-Data - 'default' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ObjEarth-Data",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tDomains\n\t\n\n\n\t\n\t\t\n\u5e8f\u53f7\n\u65e0\u4eba\u673a Domain\n\u9886\u57df\u5b9a\u4f4d\n\u5178\u578b\u68c0\u6d4b\u76ee\u6807\n\u5178\u578b\u5e94\u7528\n\u6838\u5fc3\u8f93\u51fa / \u7279\u70b9\n\n\n\t\t\n1\n\u519c\u6797\u7267\u4e1a\u4e0e\u751f\u6001\u76d1\u6d4b\n\u68c0\u6d4b\u81ea\u7136\u73af\u5883\u4e2d\u7684\u751f\u7269\u76ee\u6807\u53ca\u519c\u4e1a\u751f\u4ea7\u5bf9\u8c61\n\u519c\u4f5c\u7269\u3001\u679c\u5b9e\u3001\u82b1\u6735\u3001\u690d\u682a\u7f3a\u82d7\u3001\u5012\u4f0f\u4f5c\u7269\u3001\u6742\u8349\u725b\u3001\u7f8a\u7b49\u7272\u755c\u91ce\u751f\u52a8\u7269\u3001\u9e1f\u7c7b\u75c5\u6811\u3001\u67af\u6b7b\u6811\u3001\u5012\u4f0f\u6811\u6728\u519c\u4e1a\u673a\u68b0\u3001\u4f5c\u4e1a\u4eba\u5458\n\u4f5c\u7269\u682a\u6570\u548c\u679c\u5b9e\u6570\u91cf\u7edf\u8ba1\u7f3a\u82d7\u3001\u6742\u8349\u548c\u5012\u4f0f\u533a\u57df\u53d1\u73b0\u7272\u755c\u81ea\u52a8\u76d8\u70b9\u548c\u8d70\u5931\u7272\u755c\u641c\u7d22\u91ce\u751f\u52a8\u7269\u68c0\u6d4b\u3001\u8ddf\u8e2a\u548c\u6570\u91cf\u8c03\u67e5\u68ee\u6797\u75c5\u6811\u3001\u67af\u6b7b\u6811\u548c\u98ce\u5012\u6728\u8bc6\u522b\u519c\u6797\u533a\u57df\u975e\u6cd5\u4eba\u5458\u6216\u8f66\u8f86\u68c0\u6d4b\n\u76ee\u6807\u7c7b\u522b\u76ee\u6807\u6570\u91cf\u76ee\u6807\u4f4d\u7f6e\u76ee\u6807\u5bc6\u5ea6\u53d8\u5316\u8d8b\u52bf\n\n\n2\n\u80fd\u6e90\u3001\u5de5\u4e1a\u4e0e\u57fa\u7840\u8bbe\u65bd\u5de1\u68c0\n\u5c06\u7535\u529b\u3001\u6cb9\u6c14\u3001\u5de5\u5382\u3001\u6865\u6881\u3001\u9053\u8def\u7b49\u7edf\u4e00\u5f52\u5165\u8d44\u4ea7\u548c\u8bbe\u65bd\u5de1\u68c0\n\u8f93\u7535\u6746\u5854\u3001\u5bfc\u7ebf\u3001\u7edd\u7f18\u5b50\u3001\u91d1\u5177\u9e1f\u5de2\u3001\u5f02\u7269\u3001\u60ac\u6302\u7269\u5149\u4f0f\u7ec4\u4ef6\u3001\u70ed\u6591\u7ec4\u4ef6\u98ce\u673a\u53f6\u7247\u3001\u88c2\u7eb9\u53ca\u8868\u9762\u635f\u4f24\u7ba1\u9053\u3001\u9600\u95e8\u3001\u50a8\u7f50\u3001\u70df\u56f1\u6865\u6881\u6784\u4ef6\u3001\u9053\u8def\u8bbe\u65bd\u3001\u94c1\u8def\u8bbe\u5907\u88c2\u7f1d\u3001\u9508\u8680\u3001\u7834\u635f\u3001\u8131\u843d\u8bbe\u5907\u70ed\u70b9\u3001\u6cc4\u6f0f\u70b9\u548c\u5f02\u5e38\u90e8\u4ef6\n\u7535\u529b\u7ebf\u8def\u5f02\u7269\u548c\u7f3a\u9677\u68c0\u6d4b\u7edd\u7f18\u5b50\u3001\u8fde\u63a5\u4ef6\u548c\u6746\u5854\u90e8\u4ef6\u68c0\u6d4b\u5149\u4f0f\u677f\u70ed\u6591\u53ca\u6545\u969c\u7ec4\u4ef6\u5b9a\u4f4d\u98ce\u673a\u53f6\u7247\u635f\u4f24\u68c0\u6d4b\u6cb9\u6c14\u7ba1\u7ebf\u548c\u5de5\u4e1a\u8bbe\u5907\u5f02\u5e38\u68c0\u6d4b\u6865\u6881\u3001\u9053\u8def\u3001\u94c1\u8def\u8bbe\u65bd\u7f3a\u9677\u8bc6\u522b\u8bbe\u5907\u7f3a\u5931\u3001\u9519\u4f4d\u6216\u635f\u574f\u68c0\u6d4b\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ObjEarth/ObjEarth-Data.",
+  "alternateName": [
+    "ObjEarth/ObjEarth-Data"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "ObjEarth",
+    "url": "https://huggingface.co/ObjEarth"
+  },
+  "keywords": [
+    "cc-by-nc-4.0",
+    "10K - 100K",
+    "Image",
+    "Text",
+    "arxiv:2103.05569",
+    "arxiv:2006.02963",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-4.0/",
+  "url": "https://huggingface.co/datasets/ObjEarth/ObjEarth-Data"
+}

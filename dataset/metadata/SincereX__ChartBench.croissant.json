@@ -1,0 +1,311 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/SincereX/ChartBench/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chart_bench",
+      "name": "parquet-files-for-config-chart_bench",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chart_bench/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chart_bench_splits/split_name"
+      },
+      "@id": "chart_bench_splits",
+      "name": "chart_bench_splits",
+      "description": "Splits for the chart_bench config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chart_bench_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chart_bench_splits/split_name": "train_data"
+        },
+        {
+          "chart_bench_splits/split_name": "test_data"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chart_bench",
+      "name": "chart_bench",
+      "description": "SincereX/ChartBench - 'chart_bench' subset\n\nAdditional information:\n- 2 splits: train_data, test_data",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chart_bench/split",
+          "name": "chart_bench/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chart_bench"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chart_bench/(?:partial-)?(train_data|test_data)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chart_bench_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chart_bench/id",
+          "name": "chart_bench/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chart_bench"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chart_bench/image",
+          "name": "chart_bench/image",
+          "description": "Column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chart_bench"
+            },
+            "extract": {
+              "column": "image"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chart_bench/type",
+          "name": "chart_bench/type",
+          "description": "Column 'type' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chart_bench/type/chart",
+              "name": "chart_bench/type/chart",
+              "description": "Column 'type' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chart_bench"
+                },
+                "extract": {
+                  "column": "type"
+                },
+                "transform": {
+                  "jsonPath": "chart"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chart_bench/type/image",
+              "name": "chart_bench/type/image",
+              "description": "Column 'type' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chart_bench"
+                },
+                "extract": {
+                  "column": "type"
+                },
+                "transform": {
+                  "jsonPath": "image"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chart_bench/type/task",
+              "name": "chart_bench/type/task",
+              "description": "Column 'type' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chart_bench"
+                },
+                "extract": {
+                  "column": "type"
+                },
+                "transform": {
+                  "jsonPath": "task"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chart_bench/type/QA",
+              "name": "chart_bench/type/QA",
+              "description": "Column 'type' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chart_bench"
+                },
+                "extract": {
+                  "column": "type"
+                },
+                "transform": {
+                  "jsonPath": "QA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chart_bench/conversation",
+          "name": "chart_bench/conversation",
+          "description": "Column 'conversation' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chart_bench/conversation/label",
+              "name": "chart_bench/conversation/label",
+              "description": "Column 'conversation' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chart_bench"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chart_bench/conversation/query",
+              "name": "chart_bench/conversation/query",
+              "description": "Column 'conversation' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chart_bench"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "query"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "ChartBench",
+  "description": "SincereX/ChartBench dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "SincereX/ChartBench"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "SincereXu",
+    "url": "https://huggingface.co/SincereX"
+  },
+  "keywords": [
+    "question-answering",
+    "table-question-answering",
+    "English",
+    "mit",
+    "100K - 1M",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "croissant"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/SincereX/ChartBench"
+}

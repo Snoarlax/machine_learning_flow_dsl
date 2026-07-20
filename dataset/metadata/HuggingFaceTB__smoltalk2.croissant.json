@@ -1,0 +1,701 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk2/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-Mid",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "Mid/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-Preference",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "Preference/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-SFT",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "SFT/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "Mid_splits/split_name"
+      },
+      "@id": "Mid_splits",
+      "name": "Mid_splits",
+      "description": "Splits for the Mid config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Mid_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "Mid_splits/split_name": "Llama_Nemotron_Post_Training_Dataset_reasoning_r1"
+        },
+        {
+          "Mid_splits/split_name": "OpenThoughts3_1.2M"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "Mid",
+      "description": "HuggingFaceTB/smoltalk2 - 'Mid' subset\n\nAdditional information:\n- 2 splits: Llama_Nemotron_Post_Training_Dataset_reasoning_r1, OpenThoughts3_1.2M",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Mid/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Mid"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "Mid/(?:partial-)?(Llama_Nemotron_Post_Training_Dataset_reasoning_r1|OpenThoughts3_1\\.2M)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "Mid_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Mid/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "Mid/messages/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Mid"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Mid/messages/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Mid"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Mid/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Mid"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "Preference_splits/split_name"
+      },
+      "@id": "Preference_splits",
+      "name": "Preference_splits",
+      "description": "Splits for the Preference config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Preference_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "Preference_splits/split_name": "llama_3.1_tulu_3_8b_preference_mixture_no_think"
+        },
+        {
+          "Preference_splits/split_name": "tulu_3_8b_pref_mix_Qwen3_32B_Qwen3_0.6B_think"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "Preference",
+      "description": "HuggingFaceTB/smoltalk2 - 'Preference' subset\n\nAdditional information:\n- 2 splits: llama_3.1_tulu_3_8b_preference_mixture_no_think, tulu_3_8b_pref_mix_Qwen3_32B_Qwen3_0.6B_think",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Preference/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Preference"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "Preference/(?:partial-)?(llama_3\\.1_tulu_3_8b_preference_mixture_no_think|tulu_3_8b_pref_mix_Qwen3_32B_Qwen3_0\\.6B_think)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "Preference_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Preference/chosen",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/chosen/content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "chosen"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/chosen/role_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "chosen"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Preference/rejected",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/rejected/content_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "rejected"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/rejected/role_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "rejected"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Preference/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Preference"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Preference/chat_template_kwargs",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/chat_template_kwargs/custom_instructions",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "custom_instructions"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/chat_template_kwargs/enable_thinking",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "enable_thinking"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/chat_template_kwargs/python_tools",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "python_tools"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Preference/chat_template_kwargs/xml_tools",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Preference"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "xml_tools"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Preference/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Preference"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "SFT_splits/split_name"
+      },
+      "@id": "SFT_splits",
+      "name": "SFT_splits",
+      "description": "Splits for the SFT config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "SFT_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "SFT_splits/split_name": "LongAlign_64k_Qwen3_32B_yarn_131k_think"
+        },
+        {
+          "SFT_splits/split_name": "OpenThoughts3_1.2M_think"
+        },
+        {
+          "SFT_splits/split_name": "aya_dataset_Qwen3_32B_think"
+        },
+        {
+          "SFT_splits/split_name": "multi_turn_reasoning_if_think"
+        },
+        {
+          "SFT_splits/split_name": "s1k_1.1_think"
+        },
+        {
+          "SFT_splits/split_name": "smolagents_toolcalling_traces_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_everyday_convs_reasoning_Qwen3_32B_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_multilingual8_Qwen3_32B_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_systemchats_Qwen3_32B_think"
+        },
+        {
+          "SFT_splits/split_name": "table_gpt_Qwen3_32B_think"
+        },
+        {
+          "SFT_splits/split_name": "LongAlign_64k_context_lang_annotated_lang_6_no_think"
+        },
+        {
+          "SFT_splits/split_name": "Mixture_of_Thoughts_science_no_think"
+        },
+        {
+          "SFT_splits/split_name": "OpenHermes_2.5_no_think"
+        },
+        {
+          "SFT_splits/split_name": "OpenThoughts3_1.2M_no_think_no_think"
+        },
+        {
+          "SFT_splits/split_name": "hermes_function_calling_v1_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_multilingual_8languages_lang_5_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_smollm3_everyday_conversations_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_smollm3_explore_instruct_rewriting_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_smollm3_smol_magpie_ultra_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_smollm3_smol_rewrite_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_smollm3_smol_summarize_no_think"
+        },
+        {
+          "SFT_splits/split_name": "smoltalk_smollm3_systemchats_30k_no_think"
+        },
+        {
+          "SFT_splits/split_name": "table_gpt_no_think"
+        },
+        {
+          "SFT_splits/split_name": "tulu_3_sft_personas_instruction_following_no_think"
+        },
+        {
+          "SFT_splits/split_name": "xlam_traces_no_think"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "SFT",
+      "description": "HuggingFaceTB/smoltalk2 - 'SFT' subset\n\nAdditional information:\n- 25 splits: LongAlign_64k_Qwen3_32B_yarn_131k_think, OpenThoughts3_1.2M_think, aya_dataset_Qwen3_32B_think, multi_turn_reasoning_if_think, s1k_1.1_think, smolagents_toolcalling_traces_think, smoltalk_everyday_convs_reasoning_Qwen3_32B_think, smoltalk_multilingual8_Qwen3_32B_think, smoltalk_systemchats_Qwen3_32B_think, table_gpt_Qwen3_32B_think, LongAlign_64k_context_lang_annotated_lang_6_no_think, Mixture_of_Thoughts_science_no_think, OpenHermes_2.5_no_think, OpenThoughts3_1.2M_no_think_no_think, hermes_function_calling_v1_no_think, smoltalk_multilingual_8languages_lang_5_no_think, smoltalk_smollm3_everyday_conversations_no_think, smoltalk_smollm3_explore_instruct_rewriting_no_think, smoltalk_smollm3_smol_magpie_ultra_no_think, smoltalk_smollm3_smol_rewrite_no_think, smoltalk_smollm3_smol_summarize_no_think, smoltalk_smollm3_systemchats_30k_no_think, table_gpt_no_think, tulu_3_sft_personas_instruction_following_no_think, xlam_traces_no_think",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "SFT/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-SFT"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "SFT/(?:partial-)?(LongAlign_64k_Qwen3_32B_yarn_131k_think|OpenThoughts3_1\\.2M_think|aya_dataset_Qwen3_32B_think|multi_turn_reasoning_if_think|s1k_1\\.1_think|smolagents_toolcalling_traces_think|smoltalk_everyday_convs_reasoning_Qwen3_32B_think|smoltalk_multilingual8_Qwen3_32B_think|smoltalk_systemchats_Qwen3_32B_think|table_gpt_Qwen3_32B_think|LongAlign_64k_context_lang_annotated_lang_6_no_think|Mixture_of_Thoughts_science_no_think|OpenHermes_2\\.5_no_think|OpenThoughts3_1\\.2M_no_think_no_think|hermes_function_calling_v1_no_think|smoltalk_multilingual_8languages_lang_5_no_think|smoltalk_smollm3_everyday_conversations_no_think|smoltalk_smollm3_explore_instruct_rewriting_no_think|smoltalk_smollm3_smol_magpie_ultra_no_think|smoltalk_smollm3_smol_rewrite_no_think|smoltalk_smollm3_smol_summarize_no_think|smoltalk_smollm3_systemchats_30k_no_think|table_gpt_no_think|tulu_3_sft_personas_instruction_following_no_think|xlam_traces_no_think)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "SFT_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "SFT/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "SFT/messages/content_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-SFT"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "SFT/messages/role_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-SFT"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "SFT/chat_template_kwargs",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "SFT/chat_template_kwargs/custom_instructions_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-SFT"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "custom_instructions"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "SFT/chat_template_kwargs/enable_thinking_0",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-SFT"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "enable_thinking"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "SFT/chat_template_kwargs/python_tools_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-SFT"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "python_tools"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "SFT/chat_template_kwargs/xml_tools_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-SFT"
+                },
+                "extract": {
+                  "column": "chat_template_kwargs"
+                },
+                "transform": {
+                  "jsonPath": "xml_tools"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "SFT/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-SFT"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "smoltalk2",
+  "description": "\n\t\n\t\t\n\t\tSmolTalk2\n\t\n\n\n\n\t\n\t\t\n\t\tDataset description\n\t\n\nThis dataset contains three subsets (Mid, SFT, Preference) that correspond to the three phases of Post-Training for SmolLM3-3B. You can find more details in our blog post about how we used the data in each of the stages SmolLM3.\nThe specific weight of each subset is available in the training recipe in SmolLM's repository.\nYou can load a dataset using\nfrom datasets import load_dataset\n\n# To load the train split of a specific subset, such as\u2026 See the full description on the dataset page: https://huggingface.co/datasets/HuggingFaceTB/smoltalk2.",
+  "alternateName": [
+    "HuggingFaceTB/smoltalk2"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Hugging Face Smol Models Research",
+    "url": "https://huggingface.co/HuggingFaceTB"
+  },
+  "keywords": [
+    "1M - 10M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2410.15553",
+    "arxiv:2412.15115",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk2"
+}

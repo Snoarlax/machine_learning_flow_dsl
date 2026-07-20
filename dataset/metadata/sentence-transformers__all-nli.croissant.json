@@ -1,0 +1,540 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/sentence-transformers/all-nli/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-pair",
+      "name": "parquet-files-for-config-pair",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "pair/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-pair-class",
+      "name": "parquet-files-for-config-pair-class",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "pair-class/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-pair-score",
+      "name": "parquet-files-for-config-pair-score",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "pair-score/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-triplet",
+      "name": "parquet-files-for-config-triplet",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "triplet/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "pair_splits/split_name"
+      },
+      "@id": "pair_splits",
+      "name": "pair_splits",
+      "description": "Splits for the pair config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "pair_splits/split_name": "train"
+        },
+        {
+          "pair_splits/split_name": "dev"
+        },
+        {
+          "pair_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pair",
+      "name": "pair",
+      "description": "sentence-transformers/all-nli - 'pair' subset\n\nAdditional information:\n- 3 splits: train, dev, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair/split",
+          "name": "pair/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "pair/(?:partial-)?(train|dev|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "pair_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair/anchor",
+          "name": "pair/anchor",
+          "description": "Column 'anchor' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair"
+            },
+            "extract": {
+              "column": "anchor"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair/positive",
+          "name": "pair/positive",
+          "description": "Column 'positive' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair"
+            },
+            "extract": {
+              "column": "positive"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "pair-class_splits/split_name"
+      },
+      "@id": "pair-class_splits",
+      "name": "pair-class_splits",
+      "description": "Splits for the pair-class config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair-class_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "pair-class_splits/split_name": "train"
+        },
+        {
+          "pair-class_splits/split_name": "dev"
+        },
+        {
+          "pair-class_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pair-class",
+      "name": "pair-class",
+      "description": "sentence-transformers/all-nli - 'pair-class' subset\n\nAdditional information:\n- 3 splits: train, dev, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair-class/split",
+          "name": "pair-class/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-class"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "pair\\-class/(?:partial-)?(train|dev|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "pair-class_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair-class/premise",
+          "name": "pair-class/premise",
+          "description": "Column 'premise' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-class"
+            },
+            "extract": {
+              "column": "premise"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair-class/hypothesis",
+          "name": "pair-class/hypothesis",
+          "description": "Column 'hypothesis' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-class"
+            },
+            "extract": {
+              "column": "hypothesis"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair-class/label",
+          "name": "pair-class/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nentailment (0), neutral (1), contradiction (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-class"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "pair-score_splits/split_name"
+      },
+      "@id": "pair-score_splits",
+      "name": "pair-score_splits",
+      "description": "Splits for the pair-score config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair-score_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "pair-score_splits/split_name": "train"
+        },
+        {
+          "pair-score_splits/split_name": "dev"
+        },
+        {
+          "pair-score_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pair-score",
+      "name": "pair-score",
+      "description": "sentence-transformers/all-nli - 'pair-score' subset\n\nAdditional information:\n- 3 splits: train, dev, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair-score/split",
+          "name": "pair-score/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-score"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "pair\\-score/(?:partial-)?(train|dev|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "pair-score_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair-score/sentence1",
+          "name": "pair-score/sentence1",
+          "description": "Column 'sentence1' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-score"
+            },
+            "extract": {
+              "column": "sentence1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair-score/sentence2",
+          "name": "pair-score/sentence2",
+          "description": "Column 'sentence2' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-score"
+            },
+            "extract": {
+              "column": "sentence2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair-score/score",
+          "name": "pair-score/score",
+          "description": "Column 'score' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pair-score"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "triplet_splits/split_name"
+      },
+      "@id": "triplet_splits",
+      "name": "triplet_splits",
+      "description": "Splits for the triplet config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "triplet_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "triplet_splits/split_name": "train"
+        },
+        {
+          "triplet_splits/split_name": "dev"
+        },
+        {
+          "triplet_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "triplet",
+      "name": "triplet",
+      "description": "sentence-transformers/all-nli - 'triplet' subset\n\nAdditional information:\n- 3 splits: train, dev, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "triplet/split",
+          "name": "triplet/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-triplet"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "triplet/(?:partial-)?(train|dev|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "triplet_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "triplet/anchor",
+          "name": "triplet/anchor",
+          "description": "Column 'anchor' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-triplet"
+            },
+            "extract": {
+              "column": "anchor"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "triplet/positive",
+          "name": "triplet/positive",
+          "description": "Column 'positive' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-triplet"
+            },
+            "extract": {
+              "column": "positive"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "triplet/negative",
+          "name": "triplet/negative",
+          "description": "Column 'negative' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-triplet"
+            },
+            "extract": {
+              "column": "negative"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "all-nli",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for AllNLI\n\t\n\nThis dataset is a concatenation of the SNLI and MultiNLI datasets.\nDespite originally being intended for Natural Language Inference (NLI), this dataset can be used for training/finetuning an embedding model for semantic textual similarity.\n\n\t\n\t\t\n\t\tDataset Subsets\n\t\n\n\n\t\n\t\t\n\t\tpair-class subset\n\t\n\n\nColumns: \"premise\", \"hypothesis\", \"label\"\nColumn types: str, str, class with {\"0\": \"entailment\", \"1\": \"neutral\", \"2\", \"contradiction\"}\nExamples:{\n  'premise': 'A\u2026 See the full description on the dataset page: https://huggingface.co/datasets/sentence-transformers/all-nli.",
+  "alternateName": [
+    "sentence-transformers/all-nli",
+    "AllNLI"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Sentence Transformers",
+    "url": "https://huggingface.co/sentence-transformers"
+  },
+  "keywords": [
+    "feature-extraction",
+    "sentence-similarity",
+    "monolingual",
+    "English",
+    "1M - 10M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "sentence-transformers"
+  ],
+  "url": "https://huggingface.co/datasets/sentence-transformers/all-nli"
+}

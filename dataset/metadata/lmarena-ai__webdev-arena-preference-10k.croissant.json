@@ -1,0 +1,890 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/lmarena-ai/webdev-arena-preference-10k/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "lmarena-ai/webdev-arena-preference-10k - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_a",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_b",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model_b"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversation_a",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_a/content",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/content/text",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "text"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/content/type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "type"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_a/object",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/  ,  ",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "  ,  "
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/${selectedTopic}\\",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "${selectedTopic}\\"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/additional_dependencies",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/code",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "code"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/commentary",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "commentary"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/description",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "description"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/file_path",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "file_path"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/has_additional_dependencies",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "has_additional_dependencies"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/install_dependencies_command",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "install_dependencies_command"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/port",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "port"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/template",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "template"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/object/title",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "title"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_a/result",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/result/sbxId",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "sbxId"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/result/stderr",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "stderr"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/result/stdout",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "stdout"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/result/template",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "template"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_a/result/url",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_a"
+                    },
+                    "transform": {
+                      "jsonPath": "url"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_a/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation_a"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversation_b",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_b/content",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/content/text",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "text"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/content/type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "type"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_b/object",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/additional_dependencies",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/array_of_strings",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/code",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "code"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/commentary",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "commentary"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/description",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "description"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/file_path",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "file_path"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/has_additional_dependencies",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "has_additional_dependencies"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/install_dependencies_command",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "install_dependencies_command"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/port",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "port"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/template",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "template"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/object/title",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "title"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_b/result",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/result/sbxId",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "sbxId"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/result/stderr",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "stderr"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/result/stdout",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "stdout"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/result/template",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "template"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/conversation_b/result/url",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "conversation_b"
+                    },
+                    "transform": {
+                      "jsonPath": "url"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_b/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation_b"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/winner",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "winner"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/tstamp",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "tstamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/anony",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "anony"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "webdev-arena-preference-10k",
+  "description": "\n\t\n\t\t\n\t\tWebDev Arena Preference Dataset\n\t\n\nThis dataset contains 10K real-world Webdev Arena battle with 10 state-of-the-art LLMs. More details in the blog post. \n\n\t\n\t\t\n\t\tDataset License Agreement\n\t\n\nThis Agreement contains the terms and conditions that govern your access and use of the WebDev Arena Dataset (Arena Dataset). You may not use the Arena Dataset if you do not accept this Agreement. By clicking to accept, accessing the Arena Dataset, or both, you hereby agree to the terms of the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/lmarena-ai/webdev-arena-preference-10k.",
+  "alternateName": [
+    "lmarena-ai/webdev-arena-preference-10k"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Arena",
+    "url": "https://huggingface.co/lmarena-ai"
+  },
+  "keywords": [
+    "other",
+    "10K - 100K",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/lmarena-ai/webdev-arena-preference-10k"
+}

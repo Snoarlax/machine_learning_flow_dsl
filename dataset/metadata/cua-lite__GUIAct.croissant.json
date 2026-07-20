@@ -1,0 +1,754 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/cua-lite/GUIAct/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mobile",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mobile/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mobile.use",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mobile.use/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-web",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "web/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-web.grounding.action",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "web.grounding.action/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-web.use",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "web.use/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "cua-lite/GUIAct - 'default' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mobile_splits/split_name"
+      },
+      "@id": "mobile_splits",
+      "name": "mobile_splits",
+      "description": "Splits for the mobile config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mobile_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mobile_splits/split_name": "train"
+        },
+        {
+          "mobile_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mobile",
+      "description": "cua-lite/GUIAct - 'mobile' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mobile/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mobile/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mobile_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mobile/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mobile/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mobile/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mobile.use_splits/split_name"
+      },
+      "@id": "mobile.use_splits",
+      "name": "mobile.use_splits",
+      "description": "Splits for the mobile.use config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mobile.use_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mobile.use_splits/split_name": "train"
+        },
+        {
+          "mobile.use_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mobile.use",
+      "description": "cua-lite/GUIAct - 'mobile.use' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mobile.use/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile.use"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mobile\\.use/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mobile.use_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mobile.use/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile.use"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mobile.use/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile.use"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mobile.use/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mobile.use"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "web_splits/split_name"
+      },
+      "@id": "web_splits",
+      "name": "web_splits",
+      "description": "Splits for the web config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "web_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "web_splits/split_name": "train"
+        },
+        {
+          "web_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "web",
+      "description": "cua-lite/GUIAct - 'web' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "web/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "web/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "web_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web/_folded",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web"
+            },
+            "extract": {
+              "column": "_folded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "web.grounding.action_splits/split_name"
+      },
+      "@id": "web.grounding.action_splits",
+      "name": "web.grounding.action_splits",
+      "description": "Splits for the web.grounding.action config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "web.grounding.action_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "web.grounding.action_splits/split_name": "train"
+        },
+        {
+          "web.grounding.action_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "web.grounding.action",
+      "description": "cua-lite/GUIAct - 'web.grounding.action' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "web.grounding.action/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.grounding.action"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "web\\.grounding\\.action/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "web.grounding.action_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.grounding.action/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.grounding.action"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.grounding.action/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.grounding.action"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.grounding.action/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.grounding.action"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.grounding.action/_folded",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.grounding.action"
+            },
+            "extract": {
+              "column": "_folded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "web.use_splits/split_name"
+      },
+      "@id": "web.use_splits",
+      "name": "web.use_splits",
+      "description": "Splits for the web.use config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "web.use_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "web.use_splits/split_name": "train"
+        },
+        {
+          "web.use_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "web.use",
+      "description": "cua-lite/GUIAct - 'web.use' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "web.use/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.use"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "web\\.use/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "web.use_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.use/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.use"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.use/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.use"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "web.use/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-web.use"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "GUIAct",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tcua-lite/GUIAct\n\t\n\ncua-lite preprocessed version of yiye2023/GUIAct. GUI action data spanning web single-step grounding.action (web-single), web multi-step navigation (web-multi), and Android multi-step navigation (smartphone). Coordinates are normalized to [0, 1000]; the upstream test split is honored as the validation split.\n\n\t\n\t\t\n\t\n\t\n\t\tOrigin\n\t\n\n\nhttps://huggingface.co/datasets/yiye2023/GUIAct\n\n\n\t\n\t\t\n\t\n\t\n\t\tLoad via datasets\n\t\n\nfrom datasets import load_dataset\n\n# entire dataset\u2026 See the full description on the dataset page: https://huggingface.co/datasets/cua-lite/GUIAct.",
+  "alternateName": [
+    "cua-lite/GUIAct"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "cua-lite",
+    "url": "https://huggingface.co/cua-lite"
+  },
+  "keywords": [
+    "image-text-to-text",
+    "other",
+    "10K - 100K",
+    "parquet",
+    "optimized-parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "cua-lite",
+    "gui",
+    "sft"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/cua-lite/GUIAct"
+}

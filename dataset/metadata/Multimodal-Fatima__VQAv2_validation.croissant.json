@@ -1,0 +1,1123 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Multimodal-Fatima/VQAv2_validation/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "Multimodal-Fatima/VQAv2_validation - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question_type",
+          "name": "default/question_type",
+          "description": "Column 'question_type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/multiple_choice_answer",
+          "name": "default/multiple_choice_answer",
+          "description": "Column 'multiple_choice_answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "multiple_choice_answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/answers",
+          "name": "default/answers",
+          "description": "Column 'answers' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/answers_original",
+          "name": "default/answers_original",
+          "description": "Column 'answers_original' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/answers_original/answer",
+              "name": "default/answers_original/answer",
+              "description": "Column 'answers_original' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "answers_original"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/answers_original/answer_confidence",
+              "name": "default/answers_original/answer_confidence",
+              "description": "Column 'answers_original' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "answers_original"
+                },
+                "transform": {
+                  "jsonPath": "answer_confidence"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/answers_original/answer_id",
+              "name": "default/answers_original/answer_id",
+              "description": "Column 'answers_original' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "answers_original"
+                },
+                "transform": {
+                  "jsonPath": "answer_id"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id_image",
+          "name": "default/id_image",
+          "description": "Column 'id_image' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id_image"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/answer_type",
+          "name": "default/answer_type",
+          "description": "Column 'answer_type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "answer_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question_id",
+          "name": "default/question_id",
+          "description": "Column 'question_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question",
+          "name": "default/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id",
+          "name": "default/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14",
+          "name": "default/clip_tags_ViT_L_14",
+          "description": "Column 'clip_tags_ViT_L_14' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/blip_caption",
+          "name": "default/blip_caption",
+          "description": "Column 'blip_caption' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "blip_caption"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14",
+          "name": "default/LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14",
+          "description": "Column 'LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes",
+          "name": "default/DETA_detections_deta_swin_large_o365_coco_classes",
+          "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/attribute",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/attribute",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                },
+                "transform": {
+                  "jsonPath": "attribute"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/box",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/box",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/label",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/label",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/location",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/location",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                },
+                "transform": {
+                  "jsonPath": "location"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/ratio",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/ratio",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                },
+                "transform": {
+                  "jsonPath": "ratio"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/size",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/size",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                },
+                "transform": {
+                  "jsonPath": "size"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes/tag",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes/tag",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes"
+                },
+                "transform": {
+                  "jsonPath": "tag"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14",
+          "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14",
+          "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/attribute",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/attribute",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                },
+                "transform": {
+                  "jsonPath": "attribute"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/box",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/box",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/label",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/label",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/location",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/location",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                },
+                "transform": {
+                  "jsonPath": "location"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/ratio",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/ratio",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                },
+                "transform": {
+                  "jsonPath": "ratio"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/size",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/size",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                },
+                "transform": {
+                  "jsonPath": "size"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/tag",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14/tag",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14"
+                },
+                "transform": {
+                  "jsonPath": "tag"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption",
+          "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption",
+          "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/attribute",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/attribute",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "attribute"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/box",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/box",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/caption",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/caption",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/label",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/label",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/location",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/location",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "location"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/ratio",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/ratio",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "ratio"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/size",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/size",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "size"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/tag",
+              "name": "default/DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption/tag",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_clip_ViT_L_14_blip_caption"
+                },
+                "transform": {
+                  "jsonPath": "tag"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_ViT_L_14_descriptors_text_davinci_003_full",
+          "name": "default/Attributes_ViT_L_14_descriptors_text_davinci_003_full",
+          "description": "Column 'Attributes_ViT_L_14_descriptors_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_ViT_L_14_descriptors_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14_wo_openai",
+          "name": "default/clip_tags_ViT_L_14_wo_openai",
+          "description": "Column 'clip_tags_ViT_L_14_wo_openai' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14_wo_openai"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14_with_openai",
+          "name": "default/clip_tags_ViT_L_14_with_openai",
+          "description": "Column 'clip_tags_ViT_L_14_with_openai' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14_with_openai"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_LAION_ViT_H_14_2B_wo_openai",
+          "name": "default/clip_tags_LAION_ViT_H_14_2B_wo_openai",
+          "description": "Column 'clip_tags_LAION_ViT_H_14_2B_wo_openai' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_LAION_ViT_H_14_2B_wo_openai"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_LAION_ViT_H_14_2B_with_openai",
+          "name": "default/clip_tags_LAION_ViT_H_14_2B_with_openai",
+          "description": "Column 'clip_tags_LAION_ViT_H_14_2B_with_openai' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_LAION_ViT_H_14_2B_with_openai"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_LAION_ViT_bigG_14_2B_wo_openai",
+          "name": "default/clip_tags_LAION_ViT_bigG_14_2B_wo_openai",
+          "description": "Column 'clip_tags_LAION_ViT_bigG_14_2B_wo_openai' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_LAION_ViT_bigG_14_2B_wo_openai"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_LAION_ViT_bigG_14_2B_with_openai",
+          "name": "default/clip_tags_LAION_ViT_bigG_14_2B_with_openai",
+          "description": "Column 'clip_tags_LAION_ViT_bigG_14_2B_with_openai' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_LAION_ViT_bigG_14_2B_with_openai"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full",
+          "name": "default/Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full",
+          "description": "Column 'Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_LAION_ViT_bigG_14_2B_descriptors_text_davinci_003_full",
+          "name": "default/Attributes_LAION_ViT_bigG_14_2B_descriptors_text_davinci_003_full",
+          "description": "Column 'Attributes_LAION_ViT_bigG_14_2B_descriptors_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_LAION_ViT_bigG_14_2B_descriptors_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random",
+          "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random",
+          "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/attribute",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/attribute",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                },
+                "transform": {
+                  "jsonPath": "attribute"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/box",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/box",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/captions_module",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/captions_module",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/captions_module_filter",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/captions_module_filter",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/label",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/label",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/location",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/location",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                },
+                "transform": {
+                  "jsonPath": "location"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/ratio",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/ratio",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                },
+                "transform": {
+                  "jsonPath": "ratio"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/size",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/size",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                },
+                "transform": {
+                  "jsonPath": "size"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/tag",
+              "name": "default/DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random/tag",
+              "description": "Column 'DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DETA_detections_deta_swin_large_o365_coco_classes_caption_module_random"
+                },
+                "transform": {
+                  "jsonPath": "tag"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "VQAv2_validation",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for \"VQAv2_validation\"\n\t\n\nMore Information needed\n",
+  "alternateName": [
+    "Multimodal-Fatima/VQAv2_validation"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "CV as NLP",
+    "url": "https://huggingface.co/Multimodal-Fatima"
+  },
+  "keywords": [
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/Multimodal-Fatima/VQAv2_validation"
+}

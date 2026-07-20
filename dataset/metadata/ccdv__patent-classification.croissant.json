@@ -1,0 +1,290 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ccdv/patent-classification/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-patent",
+      "name": "parquet-files-for-config-patent",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "patent/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-abstract",
+      "name": "parquet-files-for-config-abstract",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "abstract/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "patent_splits/split_name"
+      },
+      "@id": "patent_splits",
+      "name": "patent_splits",
+      "description": "Splits for the patent config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "patent_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "patent_splits/split_name": "train"
+        },
+        {
+          "patent_splits/split_name": "validation"
+        },
+        {
+          "patent_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "patent",
+      "name": "patent",
+      "description": "ccdv/patent-classification - 'patent' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "patent/split",
+          "name": "patent/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patent"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "patent/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "patent_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patent/text",
+          "name": "patent/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patent"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patent/label",
+          "name": "patent/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nHuman Necessities (0), Performing Operations; Transporting (1), Chemistry; Metallurgy (2), Textiles; Paper (3), Fixed Constructions (4), Mechanical Engineering; Lightning; Heating; Weapons; Blasting (5), Physics (6), Electricity (7), General tagging of new or cross-sectional technology (8)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patent"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "abstract_splits/split_name"
+      },
+      "@id": "abstract_splits",
+      "name": "abstract_splits",
+      "description": "Splits for the abstract config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abstract_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "abstract_splits/split_name": "train"
+        },
+        {
+          "abstract_splits/split_name": "validation"
+        },
+        {
+          "abstract_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "abstract",
+      "name": "abstract",
+      "description": "ccdv/patent-classification - 'abstract' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abstract/split",
+          "name": "abstract/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-abstract"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "abstract/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "abstract_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abstract/text",
+          "name": "abstract/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-abstract"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abstract/label",
+          "name": "abstract/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nHuman Necessities (0), Performing Operations; Transporting (1), Chemistry; Metallurgy (2), Textiles; Paper (3), Fixed Constructions (4), Mechanical Engineering; Lightning; Heating; Weapons; Blasting (5), Physics (6), Electricity (7), General tagging of new or cross-sectional technology (8)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-abstract"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "patent-classification",
+  "description": "Patent Classification: a classification of Patents and abstracts (9 classes). \nThis dataset is intended for long context classification (non abstract documents are longer that 512 tokens). Data are sampled from \"BIGPATENT: A Large-Scale Dataset for Abstractive and Coherent Summarization.\" by Eva Sharma, Chen Li and Lu Wang \n\nSee: https://aclanthology.org/P19-1212.pdf \nSee: https://evasharma.github.io/bigpatent/\n\nIt contains 9 unbalanced classes, 35k Patents and abstracts divided into 3 splits:\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ccdv/patent-classification.",
+  "alternateName": [
+    "ccdv/patent-classification"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "ccdv",
+    "url": "https://huggingface.co/ccdv"
+  },
+  "keywords": [
+    "text-classification",
+    "multi-class-classification",
+    "topic-classification",
+    "English",
+    "10K - 100K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "long context"
+  ],
+  "url": "https://huggingface.co/datasets/ccdv/patent-classification"
+}

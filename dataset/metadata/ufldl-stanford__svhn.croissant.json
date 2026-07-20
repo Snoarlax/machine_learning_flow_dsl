@@ -1,0 +1,331 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ufldl-stanford/svhn/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-cropped_digits",
+      "name": "parquet-files-for-config-cropped_digits",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "cropped_digits/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-full_numbers",
+      "name": "parquet-files-for-config-full_numbers",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "full_numbers/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "cropped_digits_splits/split_name"
+      },
+      "@id": "cropped_digits_splits",
+      "name": "cropped_digits_splits",
+      "description": "Splits for the cropped_digits config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cropped_digits_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "cropped_digits_splits/split_name": "train"
+        },
+        {
+          "cropped_digits_splits/split_name": "test"
+        },
+        {
+          "cropped_digits_splits/split_name": "extra"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cropped_digits",
+      "name": "cropped_digits",
+      "description": "ufldl-stanford/svhn - 'cropped_digits' subset\n\nAdditional information:\n- 3 splits: train, test, extra",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cropped_digits/split",
+          "name": "cropped_digits/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cropped_digits"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "cropped_digits/(?:partial-)?(train|test|extra)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "cropped_digits_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cropped_digits/image",
+          "name": "cropped_digits/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cropped_digits"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cropped_digits/label",
+          "name": "cropped_digits/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\n0 (0), 1 (1), 2 (2), 3 (3), 4 (4), 5 (5), 6 (6), 7 (7), 8 (8), 9 (9)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cropped_digits"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "full_numbers_splits/split_name"
+      },
+      "@id": "full_numbers_splits",
+      "name": "full_numbers_splits",
+      "description": "Splits for the full_numbers config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "full_numbers_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "full_numbers_splits/split_name": "train"
+        },
+        {
+          "full_numbers_splits/split_name": "test"
+        },
+        {
+          "full_numbers_splits/split_name": "extra"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "full_numbers",
+      "name": "full_numbers",
+      "description": "ufldl-stanford/svhn - 'full_numbers' subset\n\nAdditional information:\n- 3 splits: train, test, extra",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "full_numbers/split",
+          "name": "full_numbers/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full_numbers"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "full_numbers/(?:partial-)?(train|test|extra)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "full_numbers_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full_numbers/image",
+          "name": "full_numbers/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full_numbers"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full_numbers/digits",
+          "name": "full_numbers/digits",
+          "description": "Column 'digits' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "full_numbers/digits/bbox",
+              "name": "full_numbers/digits/bbox",
+              "description": "Column 'digits' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-full_numbers"
+                },
+                "extract": {
+                  "column": "digits"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "full_numbers/digits/label",
+              "name": "full_numbers/digits/label",
+              "description": "ClassLabel column 'digits' from the Hugging Face parquet file.\nLabels:\n0 (0), 1 (1), 2 (2), 3 (3), 4 (4), 5 (5), 6 (6), 7 (7), 8 (8), 9 (9)",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-full_numbers"
+                },
+                "extract": {
+                  "column": "digits"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "svhn",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for Street View House Numbers\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nSVHN is a real-world image dataset for developing machine learning and object recognition algorithms with minimal requirement on data preprocessing and formatting. It can be seen as similar in flavor to MNIST (e.g., the images are of small cropped digits), but incorporates an order of magnitude more labeled data (over 600,000 digit images) and comes from a significantly harder, unsolved, real world problem\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ufldl-stanford/svhn.",
+  "alternateName": [
+    "ufldl-stanford/svhn",
+    "Street View House Numbers"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "ufldl-stanford",
+    "url": "https://huggingface.co/ufldl-stanford"
+  },
+  "keywords": [
+    "image-classification",
+    "object-detection",
+    "machine-generated",
+    "expert-generated",
+    "machine-generated",
+    "monolingual",
+    "original",
+    "English",
+    "other",
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "sameAs": "http://ufldl.stanford.edu/housenumbers",
+  "url": "https://huggingface.co/datasets/ufldl-stanford/svhn"
+}

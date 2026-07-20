@@ -1,0 +1,1193 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/anoynsharechat/sharechat/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chatgpt",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chatgpt/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-claude",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "claude/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-gemini",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "gemini/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-grok",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "grok/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-perplexity",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "perplexity/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chatgpt_splits/split_name"
+      },
+      "@id": "chatgpt_splits",
+      "name": "chatgpt_splits",
+      "description": "Splits for the chatgpt config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chatgpt_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chatgpt",
+      "description": "anoynsharechat/sharechat - 'chatgpt' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chatgpt/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chatgpt_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/turns_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "turns_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/plain_text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "plain_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/message_create_time",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "message_create_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/create_time",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "create_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/detected_language_final",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "detected_language_final"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chatgpt/topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chatgpt"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "claude_splits/split_name"
+      },
+      "@id": "claude_splits",
+      "name": "claude_splits",
+      "description": "Splits for the claude config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "claude_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "claude_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "claude",
+      "description": "anoynsharechat/sharechat - 'claude' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "claude/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "claude/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "claude_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/turns_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "turns_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/plain_text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "plain_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/thinking",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "thinking"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/analysis",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "analysis"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/version",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/detected_language_final",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "detected_language_final"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "claude/topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-claude"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "gemini_splits/split_name"
+      },
+      "@id": "gemini_splits",
+      "name": "gemini_splits",
+      "description": "Splits for the gemini config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gemini_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "gemini_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "gemini",
+      "description": "anoynsharechat/sharechat - 'gemini' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "gemini/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "gemini_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/turns_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "turns_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/plain_text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "plain_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/created_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "created_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/published_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "published_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/detected_language_final",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "detected_language_final"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gemini/topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gemini"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "grok_splits/split_name"
+      },
+      "@id": "grok_splits",
+      "name": "grok_splits",
+      "description": "Splits for the grok config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "grok_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "grok_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "grok",
+      "description": "anoynsharechat/sharechat - 'grok' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "grok/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "grok/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "grok_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/turns_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "turns_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/message_create_time",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "message_create_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/plain_text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "plain_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/thinking",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "thinking"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/links",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "links"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/last_updated",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "last_updated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/detected_language_final",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "detected_language_final"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grok/topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-grok"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "perplexity_splits/split_name"
+      },
+      "@id": "perplexity_splits",
+      "name": "perplexity_splits",
+      "description": "Splits for the perplexity config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "perplexity_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "perplexity",
+      "description": "anoynsharechat/sharechat - 'perplexity' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "perplexity/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "perplexity_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/turns_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "turns_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/plain_text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "plain_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/source_bar",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "source_bar"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/last_updated",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "last_updated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/detected_language_final",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "detected_language_final"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/views",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "views"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/shares",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "shares"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/other_info",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "other_info"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "perplexity/topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-perplexity"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "sharechat",
+  "description": "\n\t\n\t\t\n\t\tShareChat: A Dataset of Chatbot Conversations in the Wild\n\t\n\nThis dataset contains 142,808 real-world user conversations across multiple conversational AI platforms (ChatGPT, Claude, Gemini, Grok, and Perplexity).\nThe dataset is collected and processed for research purposes to understand usage patterns, topic distributions, and behavioral characteristics across different AI platforms.\n\n\t\n\t\t\n\t\tBasic Statistics\n\t\n\n\n\t\n\t\t\nMetric\nValue\n\n\n\t\t\nTotal Conversations\n142,808\n\n\nTotal Turns\n660,293\u2026 See the full description on the dataset page: https://huggingface.co/datasets/anoynsharechat/sharechat.",
+  "alternateName": [
+    "anoynsharechat/sharechat"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "anoyn",
+    "url": "https://huggingface.co/anoynsharechat"
+  },
+  "keywords": [
+    "text-generation",
+    "question-answering",
+    "English",
+    "multilingual",
+    "1M - 10M",
+    "csv",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "cross-platform",
+    "chatbot",
+    "topic-classification"
+  ],
+  "url": "https://huggingface.co/datasets/anoynsharechat/sharechat"
+}

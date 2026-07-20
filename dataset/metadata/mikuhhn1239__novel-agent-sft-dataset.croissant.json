@@ -1,0 +1,195 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/mikuhhn1239/novel-agent-sft-dataset/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "mikuhhn1239/novel-agent-sft-dataset - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "novel-agent-sft-dataset",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tAll Novel Can Be Galgame \u2014 \u5b8c\u6574\u6570\u636e\u96c6\n\t\n\n\u4e2d\u6587\u5c0f\u8bf4\u53d9\u4e8b\u7406\u89e3\u9879\u76ee\u7684\u5b8c\u6574\u6570\u636e\u96c6\u3002\u5305\u542b 669 \u672c\u4e2d\u6587\u5c0f\u8bf4\u7684\u539f\u59cb\u6587\u672c\u3001\u6807\u6ce8\u548c\u8bad\u7ec3\u6570\u636e\uff0c\u7528\u4e8e\u8bad\u7ec3\u53d9\u4e8b Agent \u7cfb\u7edf\u3002\n\u9879\u76ee\u5730\u5740\uff1ahttps://github.com/lin1753/novel2galgame\n\u8bad\u7ec3\u4ee3\u7801\u4ed3\u5e93\uff1ahttps://github.com/lin1753/novel-agent\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u6570\u636e\u89c4\u6a21\n\t\n\n\n\t\n\t\t\n\u76ee\u5f55\n\u6587\u4ef6\u6570\n\u5927\u5c0f\n\u8bf4\u660e\n\n\n\t\t\ntraining/\n52\n689 MB\n\u8bad\u7ec3\u7528 SFT \u6570\u636e (JSONL)\n\n\nraw-books/\n671\n327 MB\n669 \u672c\u539f\u59cb\u5c0f\u8bf4\n\n\nprocessed/\n39,842\n1.2 GB\n\u6309\u7ae0\u8282\u9884\u5904\u7406\u6587\u672c\n\n\nannotations/\n1,626\n1 MB\n\u539f\u59cb\u6807\u6ce8\u6587\u4ef6\n\n\n\u5408\u8ba1\n42,191\n2.2 GB\n\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u76ee\u5f55\u7ed3\u6784\n\t\n\ndatasets/\n\u251c\u2500\u2500 training/\n\u2502   \u251c\u2500\u2500 base-sft/\u2026 See the full description on the dataset page: https://huggingface.co/datasets/mikuhhn1239/novel-agent-sft-dataset.",
+  "alternateName": [
+    "mikuhhn1239/novel-agent-sft-dataset",
+    "All Novel Can Be Galgame \u2014 Complete Dataset"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "mikuhhn",
+    "url": "https://huggingface.co/mikuhhn1239"
+  },
+  "keywords": [
+    "text-generation",
+    "text-classification",
+    "Chinese",
+    "apache-2.0",
+    "10K - 100K",
+    "json",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "chinese-novels",
+    "narrative-analysis",
+    "scene-segmentation",
+    "speaker-attribution",
+    "agent-sft",
+    "qwen3",
+    "lora"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/mikuhhn1239/novel-agent-sft-dataset"
+}

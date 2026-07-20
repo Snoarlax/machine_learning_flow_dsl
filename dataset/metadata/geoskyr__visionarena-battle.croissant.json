@@ -1,0 +1,582 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/geoskyr/visionarena-battle/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "geoskyr/visionarena-battle - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/images",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "images"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_a",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_b",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model_b"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/winner",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "winner"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/judge",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "judge"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversation_a",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_a/user",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation_a"
+                },
+                "transform": {
+                  "jsonPath": "user"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_a/assistant",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation_a"
+                },
+                "transform": {
+                  "jsonPath": "assistant"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversation_b",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_b/user",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation_b"
+                },
+                "transform": {
+                  "jsonPath": "user"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation_b/assistant",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation_b"
+                },
+                "transform": {
+                  "jsonPath": "assistant"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/num_turns",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "num_turns"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/language",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "language"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/tstamp",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "tstamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conv_metadata",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conv_metadata/context_a_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conv_metadata"
+                },
+                "transform": {
+                  "jsonPath": "context_a_tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conv_metadata/context_b_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conv_metadata"
+                },
+                "transform": {
+                  "jsonPath": "context_b_tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conv_metadata/sum_assistant_a_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conv_metadata"
+                },
+                "transform": {
+                  "jsonPath": "sum_assistant_a_tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conv_metadata/sum_assistant_b_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conv_metadata"
+                },
+                "transform": {
+                  "jsonPath": "sum_assistant_b_tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conv_metadata/sum_user_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conv_metadata"
+                },
+                "transform": {
+                  "jsonPath": "sum_user_tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conv_metadata/turns",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conv_metadata"
+                },
+                "transform": {
+                  "jsonPath": "turns"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/categories",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/captioning",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "captioning"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/creative_writing",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "creative_writing"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/diagram",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "diagram"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/entity_recognition",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "entity_recognition"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/homework",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "homework"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/humor",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "humor"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/is_code",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "is_code"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/categories/ocr",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "categories"
+                },
+                "transform": {
+                  "jsonPath": "ocr"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "visionarena-battle",
+  "description": "geoskyr/visionarena-battle dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "geoskyr/visionarena-battle"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Georgios Skyrianos",
+    "url": "https://huggingface.co/geoskyr"
+  },
+  "keywords": [
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/geoskyr/visionarena-battle"
+}

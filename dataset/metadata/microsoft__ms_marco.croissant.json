@@ -1,0 +1,509 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/microsoft/ms_marco/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-v1.1",
+      "name": "parquet-files-for-config-v1.1",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "v1.1/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-v2.1",
+      "name": "parquet-files-for-config-v2.1",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "v2.1/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "v1.1_splits/split_name"
+      },
+      "@id": "v1.1_splits",
+      "name": "v1.1_splits",
+      "description": "Splits for the v1.1 config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "v1.1_splits/split_name": "validation"
+        },
+        {
+          "v1.1_splits/split_name": "train"
+        },
+        {
+          "v1.1_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "v1.1",
+      "name": "v1.1",
+      "description": "microsoft/ms_marco - 'v1.1' subset\n\nAdditional information:\n- 3 splits: validation, train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/split",
+          "name": "v1.1/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v1.1"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "v1\\.1/(?:partial-)?(validation|train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "v1.1_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/answers",
+          "name": "v1.1/answers",
+          "description": "Column 'answers' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v1.1"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/passages",
+          "name": "v1.1/passages",
+          "description": "Column 'passages' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "v1.1/passages/is_selected",
+              "name": "v1.1/passages/is_selected",
+              "description": "Column 'passages' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-v1.1"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "is_selected"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "v1.1/passages/passage_text",
+              "name": "v1.1/passages/passage_text",
+              "description": "Column 'passages' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-v1.1"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "passage_text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "v1.1/passages/url",
+              "name": "v1.1/passages/url",
+              "description": "Column 'passages' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-v1.1"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/query",
+          "name": "v1.1/query",
+          "description": "Column 'query' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v1.1"
+            },
+            "extract": {
+              "column": "query"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/query_id",
+          "name": "v1.1/query_id",
+          "description": "Column 'query_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v1.1"
+            },
+            "extract": {
+              "column": "query_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/query_type",
+          "name": "v1.1/query_type",
+          "description": "Column 'query_type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v1.1"
+            },
+            "extract": {
+              "column": "query_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v1.1/wellFormedAnswers",
+          "name": "v1.1/wellFormedAnswers",
+          "description": "Column 'wellFormedAnswers' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v1.1"
+            },
+            "extract": {
+              "column": "wellFormedAnswers"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "v2.1_splits/split_name"
+      },
+      "@id": "v2.1_splits",
+      "name": "v2.1_splits",
+      "description": "Splits for the v2.1 config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "v2.1_splits/split_name": "validation"
+        },
+        {
+          "v2.1_splits/split_name": "train"
+        },
+        {
+          "v2.1_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "v2.1",
+      "name": "v2.1",
+      "description": "microsoft/ms_marco - 'v2.1' subset\n\nAdditional information:\n- 3 splits: validation, train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/split",
+          "name": "v2.1/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v2.1"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "v2\\.1/(?:partial-)?(validation|train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "v2.1_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/answers",
+          "name": "v2.1/answers",
+          "description": "Column 'answers' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v2.1"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/passages",
+          "name": "v2.1/passages",
+          "description": "Column 'passages' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "v2.1/passages/is_selected",
+              "name": "v2.1/passages/is_selected",
+              "description": "Column 'passages' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-v2.1"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "is_selected"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "v2.1/passages/passage_text",
+              "name": "v2.1/passages/passage_text",
+              "description": "Column 'passages' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-v2.1"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "passage_text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "v2.1/passages/url",
+              "name": "v2.1/passages/url",
+              "description": "Column 'passages' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-v2.1"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/query",
+          "name": "v2.1/query",
+          "description": "Column 'query' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v2.1"
+            },
+            "extract": {
+              "column": "query"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/query_id",
+          "name": "v2.1/query_id",
+          "description": "Column 'query_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v2.1"
+            },
+            "extract": {
+              "column": "query_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/query_type",
+          "name": "v2.1/query_type",
+          "description": "Column 'query_type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v2.1"
+            },
+            "extract": {
+              "column": "query_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v2.1/wellFormedAnswers",
+          "name": "v2.1/wellFormedAnswers",
+          "description": "Column 'wellFormedAnswers' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-v2.1"
+            },
+            "extract": {
+              "column": "wellFormedAnswers"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "ms_marco",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for \"ms_marco\"\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nStarting with a paper released at NIPS 2016, MS MARCO is a collection of datasets focused on deep learning in search.\nThe first dataset was a question answering dataset featuring 100,000 real Bing questions and a human generated answer.\nSince then we released a 1,000,000 question dataset, a natural langauge generation dataset, a passage ranking dataset,\nkeyphrase extraction dataset, crawling dataset, and a conversational search.\u2026 See the full description on the dataset page: https://huggingface.co/datasets/microsoft/ms_marco.",
+  "alternateName": [
+    "microsoft/ms_marco",
+    "Microsoft Machine Reading Comprehension Dataset"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Microsoft",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "keywords": [
+    "English",
+    "1M - 10M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "arxiv:1611.09268",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "sameAs": "https://microsoft.github.io/msmarco/",
+  "url": "https://huggingface.co/datasets/microsoft/ms_marco"
+}

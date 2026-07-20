@@ -1,0 +1,1029 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/MsIris2026/embtb-multilingual-eval/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "MsIris2026/embtb-multilingual-eval - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/backend",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "backend"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/corpus",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "corpus"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/chunks",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "chunks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metrics",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/metrics/overall",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/hit_1",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['hit@1']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/recall_1",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['recall@1']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/hit_5",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['hit@5']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/recall_5",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['recall@5']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/hit_10",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['hit@10']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/recall_10",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['recall@10']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/mrr_10",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['mrr@10']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/overall/ndcg_10",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metrics"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "overall"
+                      },
+                      {
+                        "jsonPath": "['ndcg@10']"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metrics/by_granularity",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/by_granularity/row",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/queries",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "queries"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/hit_1_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['hit@1']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/recall_1_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['recall@1']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/hit_5_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['hit@5']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/recall_5_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['recall@5']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/hit_10_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['hit@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/recall_10_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['recall@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/mrr_10_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['mrr@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/row/ndcg_10_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "row"
+                          },
+                          {
+                            "jsonPath": "['ndcg@10']"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/by_granularity/section",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/queries_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "queries"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/hit_1_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['hit@1']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/recall_1_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['recall@1']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/hit_5_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['hit@5']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/recall_5_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['recall@5']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/hit_10_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['hit@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/recall_10_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['recall@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/mrr_10_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['mrr@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/section/ndcg_10_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "section"
+                          },
+                          {
+                            "jsonPath": "['ndcg@10']"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metrics/by_granularity/paragraph",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/queries_0_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "queries"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/hit_1_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['hit@1']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/recall_1_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['recall@1']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/hit_5_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['hit@5']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/recall_5_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['recall@5']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/hit_10_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['hit@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/recall_10_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['recall@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/mrr_10_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['mrr@10']"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/metrics/by_granularity/paragraph/ndcg_10_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "metrics"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "by_granularity"
+                          },
+                          {
+                            "jsonPath": "paragraph"
+                          },
+                          {
+                            "jsonPath": "['ndcg@10']"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "embtb-multilingual-eval",
+  "description": "MsIris2026/embtb-multilingual-eval dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "MsIris2026/embtb-multilingual-eval"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Manasvi",
+    "url": "https://huggingface.co/MsIris2026"
+  },
+  "keywords": [
+    "< 1K",
+    "Text",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/MsIris2026/embtb-multilingual-eval"
+}

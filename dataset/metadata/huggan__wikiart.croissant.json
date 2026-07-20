@@ -1,0 +1,217 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/huggan/wikiart/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "huggan/wikiart - 'default' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/artist",
+          "name": "default/artist",
+          "description": "ClassLabel column 'artist' from the Hugging Face parquet file.\nLabels:\nUnknown Artist (0), boris-kustodiev (1), camille-pissarro (2), childe-hassam (3), claude-monet (4), edgar-degas (5), eugene-boudin (6), gustave-dore (7), ilya-repin (8), ivan-aivazovsky (9), ivan-shishkin (10), john-singer-sargent (11), marc-chagall (12), martiros-saryan (13), nicholas-roerich (14), pablo-picasso (15), paul-cezanne (16), pierre-auguste-renoir (17), pyotr-konchalovsky (18), raphael-kirchner (19), rembrandt (20), salvador-dali (21), vincent-van-gogh (22), hieronymus-bosch (23), leonardo-da-vinci (24), albrecht-durer (25), edouard-cortes (26), sam-francis (27), juan-gris (28), lucas-cranach-the-elder (29), paul-gauguin (30), konstantin-makovsky (31), egon-schiele (32), thomas-eakins (33), gustave-moreau (34), francisco-goya (35), edvard-munch (36), henri-matisse (37), fra-angelico (38), maxime-maufra (39), jan-matejko (40), mstislav-dobuzhinsky (41), alfred-sisley (42), mary-cassatt (43), gustave-loiseau (44), fernando-botero (45), zinaida-serebriakova (46), georges-seurat (47), isaac-levitan (48), joaqu\u00e3\u00adn-sorolla (49), jacek-malczewski (50), berthe-morisot (51), andy-warhol (52), arkhip-kuindzhi (53), niko-pirosmani (54), james-tissot (55), vasily-polenov (56), valentin-serov (57), pietro-perugino (58), pierre-bonnard (59), ferdinand-hodler (60), bartolome-esteban-murillo (61), giovanni-boldini (62), henri-martin (63), gustav-klimt (64), vasily-perov (65), odilon-redon (66), tintoretto (67), gene-davis (68), raphael (69), john-henry-twachtman (70), henri-de-toulouse-lautrec (71), antoine-blanchard (72), david-burliuk (73), camille-corot (74), konstantin-korovin (75), ivan-bilibin (76), titian (77), maurice-prendergast (78), edouard-manet (79), peter-paul-rubens (80), aubrey-beardsley (81), paolo-veronese (82), joshua-reynolds (83), kuzma-petrov-vodkin (84), gustave-caillebotte (85), lucian-freud (86), michelangelo (87), dante-gabriel-rossetti (88), felix-vallotton (89), nikolay-bogdanov-belsky (90), georges-braque (91), vasily-surikov (92), fernand-leger (93), konstantin-somov (94), katsushika-hokusai (95), sir-lawrence-alma-tadema (96), vasily-vereshchagin (97), ernst-ludwig-kirchner (98), mikhail-vrubel (99), orest-kiprensky (100), william-merritt-chase (101), aleksey-savrasov (102), hans-memling (103), amedeo-modigliani (104), ivan-kramskoy (105), utagawa-kuniyoshi (106), gustave-courbet (107), william-turner (108), theo-van-rysselberghe (109), joseph-wright (110), edward-burne-jones (111), koloman-moser (112), viktor-vasnetsov (113), anthony-van-dyck (114), raoul-dufy (115), frans-hals (116), hans-holbein-the-younger (117), ilya-mashkov (118), henri-fantin-latour (119), m.c.-escher (120), el-greco (121), mikalojus-ciurlionis (122), james-mcneill-whistler (123), karl-bryullov (124), jacob-jordaens (125), thomas-gainsborough (126), eugene-delacroix (127), canaletto (128)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "artist"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/genre",
+          "name": "default/genre",
+          "description": "ClassLabel column 'genre' from the Hugging Face parquet file.\nLabels:\nabstract_painting (0), cityscape (1), genre_painting (2), illustration (3), landscape (4), nude_painting (5), portrait (6), religious_painting (7), sketch_and_study (8), still_life (9), Unknown Genre (10)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "genre"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/style",
+          "name": "default/style",
+          "description": "ClassLabel column 'style' from the Hugging Face parquet file.\nLabels:\nAbstract_Expressionism (0), Action_painting (1), Analytical_Cubism (2), Art_Nouveau (3), Baroque (4), Color_Field_Painting (5), Contemporary_Realism (6), Cubism (7), Early_Renaissance (8), Expressionism (9), Fauvism (10), High_Renaissance (11), Impressionism (12), Mannerism_Late_Renaissance (13), Minimalism (14), Naive_Art_Primitivism (15), New_Realism (16), Northern_Renaissance (17), Pointillism (18), Pop_Art (19), Post_Impressionism (20), Realism (21), Rococo (22), Romanticism (23), Symbolism (24), Synthetic_Cubism (25), Ukiyo_e (26)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "style"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "wikiart",
+  "description": "\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nDataset containing 81,444 pieces of visual art from various artists, taken from WikiArt.org,\nalong with class labels for each image :\n\n\"artist\" : 129 artist classes, including a \"Unknown Artist\" class\n\"genre\" : 11 genre classes, including a \"Unknown Genre\" class\n\"style\" : 27 style classes\n\nOn WikiArt.org, the description for the \"Artworks by Genre\" page reads :\nA genre system divides artworks according to depicted themes and objects. A classical hierarchy of genres\u2026 See the full description on the dataset page: https://huggingface.co/datasets/huggan/wikiart.",
+  "alternateName": [
+    "huggan/wikiart"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "HugGAN Community",
+    "url": "https://huggingface.co/huggan"
+  },
+  "keywords": [
+    "image-classification",
+    "text-to-image",
+    "image-to-text",
+    "unknown",
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "art"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "sameAs": "https://www.wikiart.org/",
+  "url": "https://huggingface.co/datasets/huggan/wikiart"
+}

@@ -1,0 +1,920 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/retkowski/ytseg/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-audio",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "audio/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-text",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "text/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-titles",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "titles/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "audio_splits/split_name"
+      },
+      "@id": "audio_splits",
+      "name": "audio_splits",
+      "description": "Splits for the audio config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "audio_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "audio_splits/split_name": "train"
+        },
+        {
+          "audio_splits/split_name": "validation"
+        },
+        {
+          "audio_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "audio",
+      "description": "retkowski/ytseg - 'audio' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "audio/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "audio/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "audio_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/audio",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "audio"
+            },
+            "sampling_rate": 16000
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/text_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "text_ref"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/text_wt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "text_wt"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/text_wl",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "text_wl"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/target_binary_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "target_binary_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/target_binary_wt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "target_binary_wt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/target_binary_wl",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "target_binary_wl"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/target_text_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "target_text_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/target_text_ts_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "target_text_ts_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/target_ts",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "target_ts"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/chapter_titles",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "chapter_titles"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/chapter_timestamps",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "chapter_timestamps"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/channel_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "channel_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/video_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "video_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/speaker_category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "speaker_category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/dominant_speaker_proportion",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "dominant_speaker_proportion"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/num_speakers",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "num_speakers"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audio/duration",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-audio"
+            },
+            "extract": {
+              "column": "duration"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "text_splits/split_name"
+      },
+      "@id": "text_splits",
+      "name": "text_splits",
+      "description": "Splits for the text config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "text_splits/split_name": "train"
+        },
+        {
+          "text_splits/split_name": "validation"
+        },
+        {
+          "text_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "text",
+      "description": "retkowski/ytseg - 'text' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "text/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "text_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/text_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "text_ref"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/text_wt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "text_wt"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/text_wl",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "text_wl"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/target_binary_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "target_binary_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/target_binary_wt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "target_binary_wt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/target_binary_wl",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "target_binary_wl"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/target_text_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "target_text_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/target_text_ts_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "target_text_ts_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/target_ts",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "target_ts"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/audio_path",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "audio_path"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/chapter_titles",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "chapter_titles"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/chapter_timestamps",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "chapter_timestamps"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/raw_chapters",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "text/raw_chapters/end_time",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text"
+                },
+                "extract": {
+                  "column": "raw_chapters"
+                },
+                "transform": {
+                  "jsonPath": "end_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text/raw_chapters/start_time",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text"
+                },
+                "extract": {
+                  "column": "raw_chapters"
+                },
+                "transform": {
+                  "jsonPath": "start_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text/raw_chapters/title",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text"
+                },
+                "extract": {
+                  "column": "raw_chapters"
+                },
+                "transform": {
+                  "jsonPath": "title"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/channel_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "channel_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/video_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "video_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/speaker_category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "speaker_category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/dominant_speaker_proportion",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "dominant_speaker_proportion"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/num_speakers",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "num_speakers"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text/duration",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text"
+            },
+            "extract": {
+              "column": "duration"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "titles_splits/split_name"
+      },
+      "@id": "titles_splits",
+      "name": "titles_splits",
+      "description": "Splits for the titles config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "titles_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "titles_splits/split_name": "train"
+        },
+        {
+          "titles_splits/split_name": "validation"
+        },
+        {
+          "titles_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "titles",
+      "description": "retkowski/ytseg - 'titles' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "titles/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "titles/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "titles_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "titles/text_section_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "column": "text_section_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "titles/text_section_prev_titles_ref",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "column": "text_section_prev_titles_ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "titles/target_title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "column": "target_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "titles/channel_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "column": "channel_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "titles/video_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "column": "video_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "titles/chapter_idx",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-titles"
+            },
+            "extract": {
+              "column": "chapter_idx"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ytseg",
+  "identifier": "10.57967/hf/1824",
+  "description": "\n\t\n\t\t\n\t\tYTSeg: A Benchmark for Audio Chaptering and Video Transcript Segmentation\n\t\n\nWe present YTSeg, a topically and structurally diverse benchmark for the audio chaptering and transcript segmentation task based on YouTube videos. The dataset comprises 19,299 videos from 393 channels, amounting to 6,533 content hours. The topics are wide-ranging, covering domains such as science, lifestyle, politics, health, economy, and technology. The videos are from various types of content formats, such\u2026 See the full description on the dataset page: https://huggingface.co/datasets/retkowski/ytseg.",
+  "alternateName": [
+    "retkowski/ytseg",
+    "YTSeg"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Fabian Retkowski",
+    "url": "https://huggingface.co/retkowski"
+  },
+  "keywords": [
+    "token-classification",
+    "automatic-speech-recognition",
+    "English",
+    "cc-by-nc-sa-4.0",
+    "100K - 1M",
+    "parquet",
+    "optimized-parquet",
+    "Audio",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "arxiv:2402.17633",
+    "arxiv:2602.08979",
+    "doi:10.57967/hf/1824",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "text segmentation",
+    "smart chaptering",
+    "segmentation",
+    "youtube",
+    "asr"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-sa-4.0/",
+  "url": "https://huggingface.co/datasets/retkowski/ytseg"
+}

@@ -1,0 +1,606 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Mxode/Chinese-Instruct-Lite/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-code",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "code/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-code_reasoning_",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "code(reasoning)/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-general",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "general/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-math",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "math/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-math_reasoning_",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "math(reasoning)/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "code_splits/split_name"
+      },
+      "@id": "code_splits",
+      "name": "code_splits",
+      "description": "Splits for the code config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "code_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "code_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "code",
+      "description": "Mxode/Chinese-Instruct-Lite - 'code' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "code/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "code/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "code_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code/response",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code"
+            },
+            "extract": {
+              "column": "response"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "code_reasoning__splits/split_name"
+      },
+      "@id": "code_reasoning__splits",
+      "name": "code_reasoning__splits",
+      "description": "Splits for the code_reasoning_ config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "code_reasoning__splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "code_reasoning__splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "code_reasoning_",
+      "description": "Mxode/Chinese-Instruct-Lite - 'code(reasoning)' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "code_reasoning_/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code_reasoning_"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "code\\(reasoning\\)/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "code_reasoning__splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code_reasoning_/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code_reasoning_"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code_reasoning_/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code_reasoning_"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code_reasoning_/reasoning",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code_reasoning_"
+            },
+            "extract": {
+              "column": "reasoning"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "code_reasoning_/response",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-code_reasoning_"
+            },
+            "extract": {
+              "column": "response"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "general_splits/split_name"
+      },
+      "@id": "general_splits",
+      "name": "general_splits",
+      "description": "Splits for the general config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "general_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "general_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "general",
+      "description": "Mxode/Chinese-Instruct-Lite - 'general' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "general/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-general"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "general/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "general_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "general/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-general"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "general/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-general"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "general/response",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-general"
+            },
+            "extract": {
+              "column": "response"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "math_splits/split_name"
+      },
+      "@id": "math_splits",
+      "name": "math_splits",
+      "description": "Splits for the math config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "math_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "math_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "math",
+      "description": "Mxode/Chinese-Instruct-Lite - 'math' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "math/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "math/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "math_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math/response",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "column": "response"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "math_reasoning__splits/split_name"
+      },
+      "@id": "math_reasoning__splits",
+      "name": "math_reasoning__splits",
+      "description": "Splits for the math_reasoning_ config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "math_reasoning__splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "math_reasoning__splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "math_reasoning_",
+      "description": "Mxode/Chinese-Instruct-Lite - 'math(reasoning)' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "math_reasoning_/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math_reasoning_"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "math\\(reasoning\\)/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "math_reasoning__splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math_reasoning_/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math_reasoning_"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math_reasoning_/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math_reasoning_"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math_reasoning_/reasoning",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math_reasoning_"
+            },
+            "extract": {
+              "column": "reasoning"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math_reasoning_/response",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math_reasoning_"
+            },
+            "extract": {
+              "column": "response"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Chinese-Instruct-Lite",
+  "description": "\n  \u4e2d\u6587\u6307\u4ee4\u5fae\u8c03\u6570\u636e\u96c6 - Lite \u7248\u672c\n\n\n\n  \ud83d\udcbb Github Repo \n\n\n\n\n[!TIP]\n\u8fd9\u4e0d\u662f Chinese-Instruct \u7684\u5b50\u96c6\uff0c\u800c\u662f\u4e00\u4e2a\u5168\u65b0\u7684\u7b80\u5316\u6570\u636e\u96c6\u3002\n\u5982\u679c\u60a8\u60f3\u8981\u4e00\u4e2a\u53ef\u4ee5\u771f\u5b9e\u4f7f\u7528\u3001\u800c\u4e0d\u4ec5\u4ec5\u9002\u7528\u4e8e\u5b66\u4e60\u7684\u6570\u636e\u96c6\uff0c\u6b22\u8fce\u8bbf\u95ee\uff1aMxode/Chinese-Instruct\n\u5982\u679c\u60a8\u60f3\u8981\u4e00\u4e2a\u66f4\u52a0\u7b80\u5355\u6613\u6536\u655b\u3001\u4e3b\u9898\u96c6\u4e2d\u7684\u6570\u636e\u96c6\uff0c\u53ef\u4ee5\u8bbf\u95ee\uff1aMxode/I_Wonder_Why-Chinese\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u5177\u4f53\u6784\u6210\n\t\n\n\u672c\u6570\u636e\u96c6\u5305\u542b\u5982\u4e0b 5 \u4e2a\u5b50\u96c6\uff0c\u603b\u6570\u636e\u91cf 10M+\u3002\n\ncode\uff1a\u4ee3\u7801\u4e3b\u9898\u7684\u6307\u4ee4\u6570\u636e\u96c6\uff0c\u6570\u636e\u91cf 1.2M+\u3002\n\nmath\uff1a\u6570\u5b66\u4e3b\u9898\u7684\u6307\u4ee4\u6570\u636e\u96c6\uff0c\u6570\u636e\u91cf 1.7M+\u3002\n\ngeneral\uff1a\u901a\u7528\u6307\u4ee4\u6570\u636e\u96c6\uff0c\u4e3b\u9898\u5e7f\u6cdb\uff0c\u4e0e code \u548c math \u6307\u4ee4\u4e0d\u91cd\u590d\uff0c\u6570\u636e\u91cf 5.1M+\u3002\n\nmath(reasoning)\uff1a\u6570\u5b66\u63a8\u7406\u6570\u636e\u96c6\uff0c\u6307\u4ee4\u91c7\u6837\u81ea math \u5b50\u96c6\uff0c\u53ef\u901a\u8fc7 id \u5173\u8054\uff0c\u6570\u636e\u91cf 1.2M+\u3002code(reasoning)\uff1a\u4ee3\u7801\u63a8\u7406\u6570\u636e\u96c6\uff0c\u6307\u4ee4\u91c7\u6837\u81ea code \u5b50\u96c6\uff0c\u53ef\u901a\u8fc7 id \u5173\u8054\uff0c\u6570\u636e\u91cf 700K+\u3002\n\n\n\n\t\n\t\t\n\t\t\u5982\u4f55\u4f7f\u7528\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Mxode/Chinese-Instruct-Lite.",
+  "alternateName": [
+    "Mxode/Chinese-Instruct-Lite",
+    "Chinese-Instruct-Lite"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Max Zhang",
+    "url": "https://huggingface.co/Mxode"
+  },
+  "keywords": [
+    "question-answering",
+    "text-generation",
+    "Chinese",
+    "cc-by-nc-sa-4.0",
+    "10M - 100M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-sa-4.0/",
+  "url": "https://huggingface.co/datasets/Mxode/Chinese-Instruct-Lite"
+}

@@ -1,0 +1,308 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Lin-Chen/MMStar/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-val",
+      "name": "parquet-files-for-config-val",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "val/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "val_splits/split_name"
+      },
+      "@id": "val_splits",
+      "name": "val_splits",
+      "description": "Splits for the val config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "val_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "val_splits/split_name": "val"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "val",
+      "name": "val",
+      "description": "Lin-Chen/MMStar - 'val' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "val/split",
+          "name": "val/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "val/(?:partial-)?(val)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "val_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/index",
+          "name": "val/index",
+          "description": "Column 'index' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/question",
+          "name": "val/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/image",
+          "name": "val/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/answer",
+          "name": "val/answer",
+          "description": "Column 'answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/category",
+          "name": "val/category",
+          "description": "Column 'category' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/l2_category",
+          "name": "val/l2_category",
+          "description": "Column 'l2_category' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-val"
+            },
+            "extract": {
+              "column": "l2_category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "val/meta_info",
+          "name": "val/meta_info",
+          "description": "Column 'meta_info' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "val/meta_info/source",
+              "name": "val/meta_info/source",
+              "description": "Column 'meta_info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-val"
+                },
+                "extract": {
+                  "column": "meta_info"
+                },
+                "transform": {
+                  "jsonPath": "source"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "val/meta_info/split",
+              "name": "val/meta_info/split",
+              "description": "Column 'meta_info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-val"
+                },
+                "extract": {
+                  "column": "meta_info"
+                },
+                "transform": {
+                  "jsonPath": "split"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "val/meta_info/image_path",
+              "name": "val/meta_info/image_path",
+              "description": "Column 'meta_info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-val"
+                },
+                "extract": {
+                  "column": "meta_info"
+                },
+                "transform": {
+                  "jsonPath": "image_path"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "MMStar",
+  "description": "\n\t\n\t\t\n\t\tMMStar (Are We on the Right Way for Evaluating Large Vision-Language Models?)\n\t\n\n\ud83c\udf10 Homepage | \ud83e\udd17 Dataset | \ud83e\udd17 Paper | \ud83d\udcd6 arXiv | GitHub\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Details\n\t\n\nAs shown in the figure below, existing benchmarks lack consideration of the vision dependency of evaluation samples and potential data leakage from LLMs' and LVLMs' training data.\n\n     \n\n\nTherefore, we introduce MMStar: an elite vision-indispensible multi-modal benchmark, aiming to ensure each curated sample exhibits\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Lin-Chen/MMStar.",
+  "alternateName": [
+    "Lin-Chen/MMStar"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Lin Chen",
+    "url": "https://huggingface.co/Lin-Chen"
+  },
+  "keywords": [
+    "multiple-choice",
+    "question-answering",
+    "visual-question-answering",
+    "English",
+    "1K - 10K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2403.20330",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/Lin-Chen/MMStar"
+}

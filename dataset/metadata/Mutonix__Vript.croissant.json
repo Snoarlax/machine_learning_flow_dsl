@@ -1,0 +1,601 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Mutonix/Vript/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-vript-long",
+      "name": "parquet-files-for-config-vript-long",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "vript-long/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-vript-short",
+      "name": "parquet-files-for-config-vript-short",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "vript-short/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "vript-long_splits/split_name"
+      },
+      "@id": "vript-long_splits",
+      "name": "vript-long_splits",
+      "description": "Splits for the vript-long config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "vript-long_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "vript-long_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "vript-long",
+      "name": "vript-long",
+      "description": "Mutonix/Vript - 'vript-long' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "vript-long/split",
+          "name": "vript-long/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-vript-long"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "vript\\-long/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "vript-long_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-long/meta",
+          "name": "vript-long/meta",
+          "description": "Column 'meta' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/meta/video_id",
+              "name": "vript-long/meta/video_id",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "video_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/meta/video_title",
+              "name": "vript-long/meta/video_title",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "video_title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/meta/num_clips",
+              "name": "vript-long/meta/num_clips",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "num_clips"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/meta/integrity",
+              "name": "vript-long/meta/integrity",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "integrity"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-long/clip_id",
+          "name": "vript-long/clip_id",
+          "description": "Column 'clip_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-vript-long"
+            },
+            "extract": {
+              "column": "clip_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-long/caption",
+          "name": "vript-long/caption",
+          "description": "Column 'caption' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/caption/shot_type",
+              "name": "vript-long/caption/shot_type",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "shot_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/caption/camera_movement",
+              "name": "vript-long/caption/camera_movement",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "camera_movement"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/caption/content",
+              "name": "vript-long/caption/content",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-long/caption/scene_title",
+              "name": "vript-long/caption/scene_title",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-long"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "scene_title"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-long/voiceover",
+          "name": "vript-long/voiceover",
+          "description": "Column 'voiceover' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-vript-long"
+            },
+            "extract": {
+              "column": "voiceover"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "vript-short_splits/split_name"
+      },
+      "@id": "vript-short_splits",
+      "name": "vript-short_splits",
+      "description": "Splits for the vript-short config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "vript-short_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "vript-short_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "vript-short",
+      "name": "vript-short",
+      "description": "Mutonix/Vript - 'vript-short' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "vript-short/split",
+          "name": "vript-short/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-vript-short"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "vript\\-short/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "vript-short_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-short/meta",
+          "name": "vript-short/meta",
+          "description": "Column 'meta' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/meta/video_id",
+              "name": "vript-short/meta/video_id",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "video_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/meta/video_title",
+              "name": "vript-short/meta/video_title",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "video_title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/meta/num_clips",
+              "name": "vript-short/meta/num_clips",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "num_clips"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/meta/integrity",
+              "name": "vript-short/meta/integrity",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "integrity"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-short/clip_id",
+          "name": "vript-short/clip_id",
+          "description": "Column 'clip_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-vript-short"
+            },
+            "extract": {
+              "column": "clip_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-short/caption",
+          "name": "vript-short/caption",
+          "description": "Column 'caption' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/caption/shot_type",
+              "name": "vript-short/caption/shot_type",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "shot_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/caption/camera_movement",
+              "name": "vript-short/caption/camera_movement",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "camera_movement"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/caption/content",
+              "name": "vript-short/caption/content",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "vript-short/caption/scene_title",
+              "name": "vript-short/caption/scene_title",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-vript-short"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "scene_title"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "vript-short/voiceover",
+          "name": "vript-short/voiceover",
+          "description": "Column 'voiceover' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-vript-short"
+            },
+            "extract": {
+              "column": "voiceover"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Vript",
+  "description": "\n\t\n\t\t\n\t\t\ud83c\udfac Vript: Refine Video Captioning into Video Scripting [Github Repo]\n\t\n\n\nWe construct a fine-grained video-text dataset with 12K annotated high-resolution videos (~400k clips). The annotation of this dataset is inspired by the video script. If we want to make a video, we have to first write a script to organize how to shoot the scenes in the videos. To shoot a scene, we need to decide the content, shot type (medium shot, close-up, etc), and how the camera moves (panning, tilting, etc).\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Mutonix/Vript.",
+  "alternateName": [
+    "Mutonix/Vript"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Dongjie Yang",
+    "url": "https://huggingface.co/Mutonix"
+  },
+  "keywords": [
+    "video-classification",
+    "visual-question-answering",
+    "text-to-video",
+    "text-to-image",
+    "image-to-video",
+    "English",
+    "100K - 1M",
+    "json",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2406.06040",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/Mutonix/Vript"
+}

@@ -1,0 +1,1073 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/bigbio/chemprot/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chemprot_full_source",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chemprot_full_source/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chemprot_bigbio_kb",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chemprot_bigbio_kb/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chemprot_shared_task_eval_source",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chemprot_shared_task_eval_source/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chemprot_full_source_splits/split_name"
+      },
+      "@id": "chemprot_full_source_splits",
+      "name": "chemprot_full_source_splits",
+      "description": "Splits for the chemprot_full_source config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_full_source_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chemprot_full_source_splits/split_name": "sample"
+        },
+        {
+          "chemprot_full_source_splits/split_name": "train"
+        },
+        {
+          "chemprot_full_source_splits/split_name": "test"
+        },
+        {
+          "chemprot_full_source_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chemprot_full_source",
+      "description": "bigbio/chemprot - 'chemprot_full_source' subset\n\nAdditional information:\n- 4 splits: sample, train, test, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_full_source/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_full_source"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chemprot_full_source/(?:partial-)?(sample|train|test|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chemprot_full_source_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_full_source/pmid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_full_source"
+            },
+            "extract": {
+              "column": "pmid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_full_source/text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_full_source"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_full_source/entities",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/entities/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/entities/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/entities/text",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/entities/offsets",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "entities"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_full_source/relations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/relations/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/relations/arg1",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "arg1"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_full_source/relations/arg2",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_full_source"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "arg2"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chemprot_bigbio_kb_splits/split_name"
+      },
+      "@id": "chemprot_bigbio_kb_splits",
+      "name": "chemprot_bigbio_kb_splits",
+      "description": "Splits for the chemprot_bigbio_kb config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chemprot_bigbio_kb_splits/split_name": "sample"
+        },
+        {
+          "chemprot_bigbio_kb_splits/split_name": "train"
+        },
+        {
+          "chemprot_bigbio_kb_splits/split_name": "test"
+        },
+        {
+          "chemprot_bigbio_kb_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chemprot_bigbio_kb",
+      "description": "bigbio/chemprot - 'chemprot_bigbio_kb' subset\n\nAdditional information:\n- 4 splits: sample, train, test, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chemprot_bigbio_kb/(?:partial-)?(sample|train|test|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chemprot_bigbio_kb_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/document_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+            },
+            "extract": {
+              "column": "document_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/passages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/passages/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/passages/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "passages"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/passages/text",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "passages"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/passages/offsets",
+              "dataType": "cr:Int32",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "passages"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/entities",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/entities/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/entities/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/entities/text",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "entities"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/entities/offsets",
+              "dataType": "cr:Int32",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "entities"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/entities/normalized",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/entities/normalized/db_name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "entities"
+                    },
+                    "transform": {
+                      "jsonPath": "db_name"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/entities/normalized/db_id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "entities"
+                    },
+                    "transform": {
+                      "jsonPath": "db_id"
+                    }
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/events",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/events/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "events"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/events/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "events"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/events/trigger",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/events/trigger/text",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "events"
+                    }
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/events/trigger/offsets",
+                  "dataType": "cr:Int32",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "events"
+                    }
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/events/arguments",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/events/arguments/role",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "events"
+                    },
+                    "transform": {
+                      "jsonPath": "role"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/events/arguments/ref_id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "events"
+                    },
+                    "transform": {
+                      "jsonPath": "ref_id"
+                    }
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/coreferences",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/coreferences/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "coreferences"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/coreferences/entity_ids",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "coreferences"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_bigbio_kb/relations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/relations/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/relations/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/relations/arg1_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "arg1_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/relations/arg2_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "arg2_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_bigbio_kb/relations/normalized",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/relations/normalized/db_name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "relations"
+                    },
+                    "transform": {
+                      "jsonPath": "db_name"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "chemprot_bigbio_kb/relations/normalized/db_id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-chemprot_bigbio_kb"
+                    },
+                    "extract": {
+                      "column": "relations"
+                    },
+                    "transform": {
+                      "jsonPath": "db_id"
+                    }
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chemprot_shared_task_eval_source_splits/split_name"
+      },
+      "@id": "chemprot_shared_task_eval_source_splits",
+      "name": "chemprot_shared_task_eval_source_splits",
+      "description": "Splits for the chemprot_shared_task_eval_source config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_shared_task_eval_source_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chemprot_shared_task_eval_source_splits/split_name": "sample"
+        },
+        {
+          "chemprot_shared_task_eval_source_splits/split_name": "train"
+        },
+        {
+          "chemprot_shared_task_eval_source_splits/split_name": "test"
+        },
+        {
+          "chemprot_shared_task_eval_source_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chemprot_shared_task_eval_source",
+      "description": "bigbio/chemprot - 'chemprot_shared_task_eval_source' subset\n\nAdditional information:\n- 4 splits: sample, train, test, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_shared_task_eval_source/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chemprot_shared_task_eval_source/(?:partial-)?(sample|train|test|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chemprot_shared_task_eval_source_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_shared_task_eval_source/pmid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+            },
+            "extract": {
+              "column": "pmid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_shared_task_eval_source/text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_shared_task_eval_source/entities",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/entities/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/entities/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/entities/text",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "entities"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/entities/offsets",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "entities"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemprot_shared_task_eval_source/relations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/relations/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/relations/arg1",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "arg1"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemprot_shared_task_eval_source/relations/arg2",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemprot_shared_task_eval_source"
+                },
+                "extract": {
+                  "column": "relations"
+                },
+                "transform": {
+                  "jsonPath": "arg2"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "chemprot",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for ChemProt\n\t\n\nThe BioCreative VI Chemical-Protein interaction dataset identifies entities of\nchemicals and proteins and their likely relation to one other. Compounds are\ngenerally agonists (activators) or antagonists (inhibitors) of proteins.\n\n\t\n\t\t\n\t\tCitation Information\n\t\n\n@article{DBLP:journals/biodb/LiSJSWLDMWL16,\n  author    = {Krallinger, M., Rabal, O., Louren\u00e7o, A.},\n  title     = {Overview of the BioCreative VI chemical-protein interaction Track},\n  journal   =\u2026 See the full description on the dataset page: https://huggingface.co/datasets/bigbio/chemprot.",
+  "alternateName": [
+    "bigbio/chemprot",
+    "ChemProt"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "BigScience Biomedical Datasets",
+    "url": "https://huggingface.co/bigbio"
+  },
+  "keywords": [
+    "monolingual",
+    "English",
+    "other",
+    "1K - 10K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "sameAs": "https://biocreative.bioinformatics.udel.edu/tasks/biocreative-vi/track-5/",
+  "url": "https://huggingface.co/datasets/bigbio/chemprot"
+}

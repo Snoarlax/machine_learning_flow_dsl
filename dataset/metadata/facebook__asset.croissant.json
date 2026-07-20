@@ -1,0 +1,350 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/facebook/asset/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-ratings",
+      "name": "parquet-files-for-config-ratings",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "ratings/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-simplification",
+      "name": "parquet-files-for-config-simplification",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "simplification/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "ratings_splits/split_name"
+      },
+      "@id": "ratings_splits",
+      "name": "ratings_splits",
+      "description": "Splits for the ratings config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ratings_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "ratings_splits/split_name": "full"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ratings",
+      "name": "ratings",
+      "description": "facebook/asset - 'ratings' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/split",
+          "name": "ratings/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "ratings/(?:partial-)?(full)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "ratings_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/original",
+          "name": "ratings/original",
+          "description": "Column 'original' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "column": "original"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/simplification",
+          "name": "ratings/simplification",
+          "description": "Column 'simplification' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "column": "simplification"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/original_sentence_id",
+          "name": "ratings/original_sentence_id",
+          "description": "Column 'original_sentence_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "column": "original_sentence_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/aspect",
+          "name": "ratings/aspect",
+          "description": "ClassLabel column 'aspect' from the Hugging Face parquet file.\nLabels:\nmeaning (0), fluency (1), simplicity (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "column": "aspect"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/worker_id",
+          "name": "ratings/worker_id",
+          "description": "Column 'worker_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "column": "worker_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratings/rating",
+          "name": "ratings/rating",
+          "description": "Column 'rating' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ratings"
+            },
+            "extract": {
+              "column": "rating"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "simplification_splits/split_name"
+      },
+      "@id": "simplification_splits",
+      "name": "simplification_splits",
+      "description": "Splits for the simplification config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "simplification_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "simplification_splits/split_name": "validation"
+        },
+        {
+          "simplification_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "simplification",
+      "name": "simplification",
+      "description": "facebook/asset - 'simplification' subset\n\nAdditional information:\n- 2 splits: validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "simplification/split",
+          "name": "simplification/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-simplification"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "simplification/(?:partial-)?(validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "simplification_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "simplification/original",
+          "name": "simplification/original",
+          "description": "Column 'original' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-simplification"
+            },
+            "extract": {
+              "column": "original"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "simplification/simplifications",
+          "name": "simplification/simplifications",
+          "description": "Column 'simplifications' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-simplification"
+            },
+            "extract": {
+              "column": "simplifications"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "asset",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for ASSET\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nASSET (Alva-Manchego et al., 2020) is multi-reference dataset for the evaluation of sentence simplification in English. The dataset uses the same 2,359 sentences from TurkCorpus (Xu et al., 2016) and each sentence is associated with 10 crowdsourced simplifications. Unlike previous simplification datasets, which contain a single transformation (e.g., lexical paraphrasing in TurkCorpus or sentence\nsplitting in HSplit), the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/facebook/asset.",
+  "alternateName": [
+    "facebook/asset",
+    "ASSET"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "AI at Meta",
+    "url": "https://huggingface.co/facebook"
+  },
+  "keywords": [
+    "text-classification",
+    "text-simplification",
+    "machine-generated",
+    "found",
+    "monolingual",
+    "original",
+    "extended|other-turkcorpus",
+    "English",
+    "cc-by-sa-4.0",
+    "1K - 10K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "simplification-evaluation"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-sa-4.0/",
+  "url": "https://huggingface.co/datasets/facebook/asset"
+}

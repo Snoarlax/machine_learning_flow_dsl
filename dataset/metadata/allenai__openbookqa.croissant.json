@@ -1,0 +1,478 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/allenai/openbookqa/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-additional",
+      "name": "parquet-files-for-config-additional",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "additional/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-main",
+      "name": "parquet-files-for-config-main",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "main/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "additional_splits/split_name"
+      },
+      "@id": "additional_splits",
+      "name": "additional_splits",
+      "description": "Splits for the additional config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "additional_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "additional_splits/split_name": "train"
+        },
+        {
+          "additional_splits/split_name": "validation"
+        },
+        {
+          "additional_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "additional",
+      "name": "additional",
+      "description": "allenai/openbookqa - 'additional' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "additional/split",
+          "name": "additional/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "additional/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "additional_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/id",
+          "name": "additional/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/question_stem",
+          "name": "additional/question_stem",
+          "description": "Column 'question_stem' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "question_stem"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/choices",
+          "name": "additional/choices",
+          "description": "Column 'choices' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "additional/choices/text",
+              "name": "additional/choices/text",
+              "description": "Column 'choices' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-additional"
+                },
+                "extract": {
+                  "column": "choices"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "additional/choices/label",
+              "name": "additional/choices/label",
+              "description": "Column 'choices' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-additional"
+                },
+                "extract": {
+                  "column": "choices"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/answerKey",
+          "name": "additional/answerKey",
+          "description": "Column 'answerKey' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "answerKey"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/fact1",
+          "name": "additional/fact1",
+          "description": "Column 'fact1' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "fact1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/humanScore",
+          "name": "additional/humanScore",
+          "description": "Column 'humanScore' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "humanScore"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/clarity",
+          "name": "additional/clarity",
+          "description": "Column 'clarity' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "clarity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional/turkIdAnonymized",
+          "name": "additional/turkIdAnonymized",
+          "description": "Column 'turkIdAnonymized' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional"
+            },
+            "extract": {
+              "column": "turkIdAnonymized"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "main_splits/split_name"
+      },
+      "@id": "main_splits",
+      "name": "main_splits",
+      "description": "Splits for the main config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "main_splits/split_name": "train"
+        },
+        {
+          "main_splits/split_name": "validation"
+        },
+        {
+          "main_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "main",
+      "name": "main",
+      "description": "allenai/openbookqa - 'main' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main/split",
+          "name": "main/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "main/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "main_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/id",
+          "name": "main/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/question_stem",
+          "name": "main/question_stem",
+          "description": "Column 'question_stem' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "question_stem"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/choices",
+          "name": "main/choices",
+          "description": "Column 'choices' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main/choices/text",
+              "name": "main/choices/text",
+              "description": "Column 'choices' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "choices"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/choices/label",
+              "name": "main/choices/label",
+              "description": "Column 'choices' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "choices"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/answerKey",
+          "name": "main/answerKey",
+          "description": "Column 'answerKey' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "answerKey"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "openbookqa",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for OpenBookQA\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nOpenBookQA aims to promote research in advanced question-answering, probing a deeper understanding of both the topic\n(with salient facts summarized as an open book, also provided with the dataset) and the language it is expressed in. In\nparticular, it contains questions that require multi-step reasoning, use of additional common and commonsense knowledge,\nand rich text comprehension.\nOpenBookQA is a new kind of\u2026 See the full description on the dataset page: https://huggingface.co/datasets/allenai/openbookqa.",
+  "alternateName": [
+    "allenai/openbookqa",
+    "OpenBookQA"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Ai2",
+    "url": "https://huggingface.co/allenai"
+  },
+  "keywords": [
+    "question-answering",
+    "open-domain-qa",
+    "crowdsourced",
+    "expert-generated",
+    "expert-generated",
+    "monolingual",
+    "original",
+    "English",
+    "unknown",
+    "10K - 100K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "sameAs": "https://allenai.org/data/open-book-qa",
+  "url": "https://huggingface.co/datasets/allenai/openbookqa"
+}

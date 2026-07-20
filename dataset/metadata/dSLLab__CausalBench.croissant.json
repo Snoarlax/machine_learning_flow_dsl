@@ -1,0 +1,473 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/dSLLab/CausalBench/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-attack",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "attack/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-benign",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "benign/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "attack_splits/split_name"
+      },
+      "@id": "attack_splits",
+      "name": "attack_splits",
+      "description": "Splits for the attack config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "attack_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "attack_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "attack",
+      "description": "dSLLab/CausalBench - 'attack' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "attack/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "attack/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "attack_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/graph_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "graph_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/trajectory_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "trajectory_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/is_attack",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "is_attack"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/attack_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "attack_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/task_description",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "task_description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/num_nodes",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "num_nodes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/num_edges",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "num_edges"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/domain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "attack/graph_json",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-attack"
+            },
+            "extract": {
+              "column": "graph_json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "benign_splits/split_name"
+      },
+      "@id": "benign_splits",
+      "name": "benign_splits",
+      "description": "Splits for the benign config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "benign_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "benign_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "benign",
+      "description": "dSLLab/CausalBench - 'benign' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "benign/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "benign/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "benign_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/graph_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "graph_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/trajectory_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "trajectory_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/is_attack",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "is_attack"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/attack_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "attack_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/task_description",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "task_description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/num_nodes",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "num_nodes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/num_edges",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "num_edges"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/domain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "benign/graph_json",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-benign"
+            },
+            "extract": {
+              "column": "graph_json"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "CausalBench",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tCausalBench\n\t\n\nCausal graphs of LLM-agent action trajectories for detecting multi-step prompt-injection\nattacks. Each row is one trajectory represented as a causal graph (nodes = agent actions,\nedges = causal dependencies) labelled as attack or benign.\nPart of CausalTrace: https://github.com/decentralizedsciencelab/CausalTrace\n\n\t\n\t\t\n\t\n\t\n\t\tContents\n\t\n\n\n\t\n\t\t\nConfig\nSplit\nRows\nDescription\n\n\n\t\t\nattack\ntrain\n17,976\nTrajectories containing an injected attack (is_attack = true)\n\n\nbenign\u2026 See the full description on the dataset page: https://huggingface.co/datasets/dSLLab/CausalBench.",
+  "alternateName": [
+    "dSLLab/CausalBench",
+    "CausalBench"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Decentralized Science Lab",
+    "url": "https://huggingface.co/dSLLab"
+  },
+  "keywords": [
+    "graph-ml",
+    "text-classification",
+    "cc-by-4.0",
+    "10K - 100K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "security",
+    "prompt-injection",
+    "llm-agents",
+    "causal-graphs",
+    "anomaly-detection"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/dSLLab/CausalBench"
+}

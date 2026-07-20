@@ -1,0 +1,345 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Mutonix/Vript_Chinese/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-dy",
+      "name": "parquet-files-for-config-dy",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "dy/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "dy_splits/split_name"
+      },
+      "@id": "dy_splits",
+      "name": "dy_splits",
+      "description": "Splits for the dy config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dy_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "dy_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dy",
+      "name": "dy",
+      "description": "Mutonix/Vript_Chinese - 'dy' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dy/split",
+          "name": "dy/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dy"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "dy/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "dy_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dy/meta",
+          "name": "dy/meta",
+          "description": "Column 'meta' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "dy/meta/video_id",
+              "name": "dy/meta/video_id",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "video_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dy/meta/video_title",
+              "name": "dy/meta/video_title",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "video_title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dy/meta/num_clips",
+              "name": "dy/meta/num_clips",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "num_clips"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dy/meta/integrity",
+              "name": "dy/meta/integrity",
+              "description": "Column 'meta' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "integrity"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dy/clip_id",
+          "name": "dy/clip_id",
+          "description": "Column 'clip_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dy"
+            },
+            "extract": {
+              "column": "clip_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dy/caption",
+          "name": "dy/caption",
+          "description": "Column 'caption' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "dy/caption/\u955c\u5934\u8fd0\u7528",
+              "name": "dy/caption/\u955c\u5934\u8fd0\u7528",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "\u955c\u5934\u8fd0\u7528"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dy/caption/\u6444\u50cf\u5934\u79fb\u52a8",
+              "name": "dy/caption/\u6444\u50cf\u5934\u79fb\u52a8",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "\u6444\u50cf\u5934\u79fb\u52a8"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dy/caption/\u753b\u9762\u5185\u5bb9",
+              "name": "dy/caption/\u753b\u9762\u5185\u5bb9",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "\u753b\u9762\u5185\u5bb9"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dy/caption/\u6807\u9898",
+              "name": "dy/caption/\u6807\u9898",
+              "description": "Column 'caption' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dy"
+                },
+                "extract": {
+                  "column": "caption"
+                },
+                "transform": {
+                  "jsonPath": "\u6807\u9898"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dy/voiceover",
+          "name": "dy/voiceover",
+          "description": "Column 'voiceover' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dy"
+            },
+            "extract": {
+              "column": "voiceover"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Vript_Chinese",
+  "description": "\n\t\n\t\t\n\t\t\ud83c\udfac Vript: Refine Video Captioning into Video Scripting [Github Repo]\n\t\n\n\nWe construct a fine-grained video-text dataset with 44.7K annotated high-resolution videos (~293k clips) in Chinese. The annotation of this dataset is inspired by the video script. If we want to make a video, we have to first write a script to organize how to shoot the scenes in the videos. To shoot a scene, we need to decide the content, shot type (medium shot, close-up, etc), and how the camera moves (panning\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Mutonix/Vript_Chinese.",
+  "alternateName": [
+    "Mutonix/Vript_Chinese"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Dongjie Yang",
+    "url": "https://huggingface.co/Mutonix"
+  },
+  "keywords": [
+    "video-classification",
+    "visual-question-answering",
+    "text-to-video",
+    "text-to-image",
+    "image-to-video",
+    "Chinese",
+    "100K - 1M",
+    "json",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2406.06040",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/Mutonix/Vript_Chinese"
+}

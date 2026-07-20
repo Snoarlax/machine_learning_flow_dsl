@@ -1,0 +1,956 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/DeweiFeng/SmellNet/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-base_data",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "base_data/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mixture_index",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mixture_index/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mixture_test_seen",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mixture_test_seen/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mixture_test_unseen",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mixture_test_unseen/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mixture_training_new",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mixture_training_new/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mixture_training_seen",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mixture_training_seen/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "base_data_splits/split_name"
+      },
+      "@id": "base_data_splits",
+      "name": "base_data_splits",
+      "description": "Splits for the base_data config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "base_data_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "base_data_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "base_data",
+      "description": "DeweiFeng/SmellNet - 'base_data' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "base_data/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "base_data_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/NO2",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "column": "NO2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/C2H5OH",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "column": "C2H5OH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/VOC",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "column": "VOC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/CO",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "column": "CO"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/Alcohol",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "column": "Alcohol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "base_data/LPG",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-base_data"
+            },
+            "extract": {
+              "column": "LPG"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mixture_index_splits/split_name"
+      },
+      "@id": "mixture_index_splits",
+      "name": "mixture_index_splits",
+      "description": "Splits for the mixture_index config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mixture_index_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mixture_index",
+      "description": "DeweiFeng/SmellNet - 'mixture_index' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mixture_index/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mixture_index_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/filepath",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "filepath"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_peach",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_peach"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_apple",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_apple"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_banana",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_banana"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_orange",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_orange"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_pear",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_pear"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_strawberry",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_strawberry"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_mango",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_mango"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_almond",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_almond"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_clove",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_clove"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_coriander",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_coriander"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_cumin",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_cumin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_index/label_garlic",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_index"
+            },
+            "extract": {
+              "column": "label_garlic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mixture_test_seen_splits/split_name"
+      },
+      "@id": "mixture_test_seen_splits",
+      "name": "mixture_test_seen_splits",
+      "description": "Splits for the mixture_test_seen config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mixture_test_seen_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mixture_test_seen",
+      "description": "DeweiFeng/SmellNet - 'mixture_test_seen' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_seen"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mixture_test_seen/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mixture_test_seen_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen/timestamp_ms",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_seen"
+            },
+            "extract": {
+              "column": "timestamp_ms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen/NO2",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_seen"
+            },
+            "extract": {
+              "column": "NO2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen/C2H5CH",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_seen"
+            },
+            "extract": {
+              "column": "C2H5CH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen/VOC",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_seen"
+            },
+            "extract": {
+              "column": "VOC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_seen/CO",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_seen"
+            },
+            "extract": {
+              "column": "CO"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mixture_test_unseen_splits/split_name"
+      },
+      "@id": "mixture_test_unseen_splits",
+      "name": "mixture_test_unseen_splits",
+      "description": "Splits for the mixture_test_unseen config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mixture_test_unseen_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mixture_test_unseen",
+      "description": "DeweiFeng/SmellNet - 'mixture_test_unseen' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_unseen"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mixture_test_unseen/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mixture_test_unseen_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen/timestamp_ms",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_unseen"
+            },
+            "extract": {
+              "column": "timestamp_ms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen/NO2",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_unseen"
+            },
+            "extract": {
+              "column": "NO2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen/C2H5CH",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_unseen"
+            },
+            "extract": {
+              "column": "C2H5CH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen/VOC",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_unseen"
+            },
+            "extract": {
+              "column": "VOC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_test_unseen/CO",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_test_unseen"
+            },
+            "extract": {
+              "column": "CO"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mixture_training_new_splits/split_name"
+      },
+      "@id": "mixture_training_new_splits",
+      "name": "mixture_training_new_splits",
+      "description": "Splits for the mixture_training_new config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mixture_training_new_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mixture_training_new",
+      "description": "DeweiFeng/SmellNet - 'mixture_training_new' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_new"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mixture_training_new/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mixture_training_new_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new/timestamp_ms",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_new"
+            },
+            "extract": {
+              "column": "timestamp_ms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new/NO2",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_new"
+            },
+            "extract": {
+              "column": "NO2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new/C2H5CH",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_new"
+            },
+            "extract": {
+              "column": "C2H5CH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new/VOC",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_new"
+            },
+            "extract": {
+              "column": "VOC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_new/CO",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_new"
+            },
+            "extract": {
+              "column": "CO"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mixture_training_seen_splits/split_name"
+      },
+      "@id": "mixture_training_seen_splits",
+      "name": "mixture_training_seen_splits",
+      "description": "Splits for the mixture_training_seen config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mixture_training_seen_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mixture_training_seen",
+      "description": "DeweiFeng/SmellNet - 'mixture_training_seen' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_seen"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mixture_training_seen/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mixture_training_seen_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen/timestamp_ms",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_seen"
+            },
+            "extract": {
+              "column": "timestamp_ms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen/NO2",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_seen"
+            },
+            "extract": {
+              "column": "NO2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen/C2H5CH",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_seen"
+            },
+            "extract": {
+              "column": "C2H5CH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen/VOC",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_seen"
+            },
+            "extract": {
+              "column": "VOC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mixture_training_seen/CO",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mixture_training_seen"
+            },
+            "extract": {
+              "column": "CO"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "SmellNet",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tSmellNet\n\t\n\nSmellNet is a comparatively large dataset for sensor-based machine olfaction: real-world smell measurements collected from a compact array of low-cost metal-oxide (MOX) gas sensors.\nThe dataset supports:\n\nsingle-substance recognition from multichannel sensor time series\nmixture distribution prediction from odor mixtures\ncross-modal learning with paired GC-MS-derived chemistry priors\nresearch on temporal modeling for smell sensing\n\nThe accompanying paper introduces\u2026 See the full description on the dataset page: https://huggingface.co/datasets/DeweiFeng/SmellNet.",
+  "alternateName": [
+    "DeweiFeng/SmellNet",
+    "SmellNet"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Dewei Feng",
+    "url": "https://huggingface.co/DeweiFeng"
+  },
+  "keywords": [
+    "tabular-classification",
+    "mit",
+    "1M - 10M",
+    "csv",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "olfaction",
+    "smell",
+    "sensor",
+    "time-series",
+    "chemistry",
+    "gcms"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/DeweiFeng/SmellNet"
+}

@@ -1,0 +1,663 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Major-TOM/Core-S2L2A/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-metadata",
+      "name": "parquet-files-for-config-metadata",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "metadata/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "Major-TOM/Core-S2L2A - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/product_id",
+          "name": "default/product_id",
+          "description": "Column 'product_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/grid_cell",
+          "name": "default/grid_cell",
+          "description": "Column 'grid_cell' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "grid_cell"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/product_datetime",
+          "name": "default/product_datetime",
+          "description": "Column 'product_datetime' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "product_datetime"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/thumbnail",
+          "name": "default/thumbnail",
+          "description": "Image column 'thumbnail' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "thumbnail"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B01",
+          "name": "default/B01",
+          "description": "Column 'B01' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B01"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B02",
+          "name": "default/B02",
+          "description": "Column 'B02' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B02"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B03",
+          "name": "default/B03",
+          "description": "Column 'B03' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B03"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B04",
+          "name": "default/B04",
+          "description": "Column 'B04' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B04"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B05",
+          "name": "default/B05",
+          "description": "Column 'B05' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B05"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B06",
+          "name": "default/B06",
+          "description": "Column 'B06' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B06"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B07",
+          "name": "default/B07",
+          "description": "Column 'B07' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B07"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B08",
+          "name": "default/B08",
+          "description": "Column 'B08' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B08"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B8A",
+          "name": "default/B8A",
+          "description": "Column 'B8A' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B8A"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B09",
+          "name": "default/B09",
+          "description": "Column 'B09' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B09"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B11",
+          "name": "default/B11",
+          "description": "Column 'B11' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B11"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/B12",
+          "name": "default/B12",
+          "description": "Column 'B12' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "B12"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/cloud_mask",
+          "name": "default/cloud_mask",
+          "description": "Column 'cloud_mask' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "cloud_mask"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "metadata_splits/split_name"
+      },
+      "@id": "metadata_splits",
+      "name": "metadata_splits",
+      "description": "Splits for the metadata config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "metadata_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "metadata",
+      "name": "metadata",
+      "description": "Major-TOM/Core-S2L2A - 'metadata' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/split",
+          "name": "metadata/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "metadata/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "metadata_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/grid_cell",
+          "name": "metadata/grid_cell",
+          "description": "Column 'grid_cell' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "grid_cell"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/grid_row_u",
+          "name": "metadata/grid_row_u",
+          "description": "Column 'grid_row_u' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "grid_row_u"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/grid_col_r",
+          "name": "metadata/grid_col_r",
+          "description": "Column 'grid_col_r' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "grid_col_r"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/product_id",
+          "name": "metadata/product_id",
+          "description": "Column 'product_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/timestamp",
+          "name": "metadata/timestamp",
+          "description": "Column 'timestamp' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/cloud_cover",
+          "name": "metadata/cloud_cover",
+          "description": "Column 'cloud_cover' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "cloud_cover"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/nodata",
+          "name": "metadata/nodata",
+          "description": "Column 'nodata' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "nodata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/centre_lat",
+          "name": "metadata/centre_lat",
+          "description": "Column 'centre_lat' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "centre_lat"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/centre_lon",
+          "name": "metadata/centre_lon",
+          "description": "Column 'centre_lon' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "centre_lon"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/crs",
+          "name": "metadata/crs",
+          "description": "Column 'crs' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "crs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/parquet_url",
+          "name": "metadata/parquet_url",
+          "description": "Column 'parquet_url' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "parquet_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/parquet_row",
+          "name": "metadata/parquet_row",
+          "description": "Column 'parquet_row' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "parquet_row"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Core-S2L2A",
+  "description": "\n\t\n\t\t\n\t\tCore-S2L2A\n\t\n\nContains a global coverage of Sentinel-2 (Level 2A) patches, each of size 1,068 x 1,068 pixels.\n\n\t\n\t\t\nSource\nSensing Type\nNumber of Patches\nPatch Size\nTotal Pixels\n\n\n\t\t\nSentinel-2 Level-2A\nOptical Multispectral\n2,245,886\n1,068 x 1,068 (10 m)\n> 2.564 Trillion\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tContent\n\t\n\n\n\t\n\t\t\nColumn\nDetails\nResolution\n\n\n\t\t\nB01\nCoastal aerosol, 442.7 nm (S2A), 442.3 nm (S2B)\n60m\n\n\nB02\nBlue, 492.4 nm (S2A), 492.1 nm (S2B)\n10m\n\n\nB03\nGreen, 559.8 nm (S2A), 559.0 nm (S2B)\n10m\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Major-TOM/Core-S2L2A.",
+  "alternateName": [
+    "Major-TOM/Core-S2L2A"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Major TOM",
+    "url": "https://huggingface.co/Major-TOM"
+  },
+  "keywords": [
+    "cc-by-sa-4.0",
+    "1M - 10M",
+    "parquet",
+    "Image",
+    "Tabular",
+    "Text",
+    "Geospatial",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2402.12095",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "earth-observation",
+    "remote-sensing",
+    "sentinel-2",
+    "multi-spectral",
+    "satellite",
+    "geospatial"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-sa-4.0/",
+  "url": "https://huggingface.co/datasets/Major-TOM/Core-S2L2A"
+}

@@ -1,0 +1,336 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-unlabeled",
+      "name": "parquet-files-for-config-unlabeled",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "unlabeled/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-labeled",
+      "name": "parquet-files-for-config-labeled",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "labeled/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "unlabeled_splits/split_name"
+      },
+      "@id": "unlabeled_splits",
+      "name": "unlabeled_splits",
+      "description": "Splits for the unlabeled config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unlabeled_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "unlabeled_splits/split_name": "train"
+        },
+        {
+          "unlabeled_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unlabeled",
+      "name": "unlabeled",
+      "description": "google-research-datasets/conceptual_captions - 'unlabeled' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unlabeled/split",
+          "name": "unlabeled/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-unlabeled"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "unlabeled/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "unlabeled_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unlabeled/image_url",
+          "name": "unlabeled/image_url",
+          "description": "Column 'image_url' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-unlabeled"
+            },
+            "extract": {
+              "column": "image_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unlabeled/caption",
+          "name": "unlabeled/caption",
+          "description": "Column 'caption' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-unlabeled"
+            },
+            "extract": {
+              "column": "caption"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "labeled_splits/split_name"
+      },
+      "@id": "labeled_splits",
+      "name": "labeled_splits",
+      "description": "Splits for the labeled config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "labeled_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "labeled_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "labeled",
+      "name": "labeled",
+      "description": "google-research-datasets/conceptual_captions - 'labeled' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "labeled/split",
+          "name": "labeled/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-labeled"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "labeled/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "labeled_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "labeled/image_url",
+          "name": "labeled/image_url",
+          "description": "Column 'image_url' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-labeled"
+            },
+            "extract": {
+              "column": "image_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "labeled/caption",
+          "name": "labeled/caption",
+          "description": "Column 'caption' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-labeled"
+            },
+            "extract": {
+              "column": "caption"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "labeled/labels",
+          "name": "labeled/labels",
+          "description": "Column 'labels' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-labeled"
+            },
+            "extract": {
+              "column": "labels"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "labeled/MIDs",
+          "name": "labeled/MIDs",
+          "description": "Column 'MIDs' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-labeled"
+            },
+            "extract": {
+              "column": "MIDs"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "labeled/confidence_scores",
+          "name": "labeled/confidence_scores",
+          "description": "Column 'confidence_scores' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-labeled"
+            },
+            "extract": {
+              "column": "confidence_scores"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "conceptual_captions",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for Conceptual Captions\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nConceptual Captions is a dataset consisting of ~3.3M images annotated with captions. In contrast with the curated style of other image caption annotations, Conceptual Caption images and their raw descriptions are harvested from the web, and therefore represent a wider variety of styles. More precisely, the raw descriptions are harvested from the Alt-text HTML attribute associated with web images. To arrive at the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/google-research-datasets/conceptual_captions.",
+  "alternateName": [
+    "google-research-datasets/conceptual_captions",
+    "Conceptual Captions"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Google Research Datasets",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "keywords": [
+    "image-to-text",
+    "image-captioning",
+    "found",
+    "found",
+    "monolingual",
+    "original",
+    "English",
+    "other",
+    "1M - 10M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "sameAs": "https://ai.google.com/research/ConceptualCaptions/",
+  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions"
+}

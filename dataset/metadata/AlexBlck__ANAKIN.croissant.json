@@ -1,0 +1,841 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/AlexBlck/ANAKIN/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-all",
+      "name": "parquet-files-for-config-all",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "all/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-full-masks",
+      "name": "parquet-files-for-config-full-masks",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "full-masks/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-has-masks",
+      "name": "parquet-files-for-config-has-masks",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "has-masks/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-no-full",
+      "name": "parquet-files-for-config-no-full",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "no-full/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "all_splits/split_name"
+      },
+      "@id": "all_splits",
+      "name": "all_splits",
+      "description": "Splits for the all config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "all_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "all_splits/split_name": "train"
+        },
+        {
+          "all_splits/split_name": "validation"
+        },
+        {
+          "all_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "all",
+      "name": "all",
+      "description": "AlexBlck/ANAKIN - 'all' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "all/split",
+          "name": "all/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "all/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "all_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/full",
+          "name": "all/full",
+          "description": "Column 'full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "full"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/trimmed",
+          "name": "all/trimmed",
+          "description": "Column 'trimmed' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "trimmed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/edited",
+          "name": "all/edited",
+          "description": "Column 'edited' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "edited"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/masks",
+          "name": "all/masks",
+          "description": "Image column 'masks' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "masks"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/task",
+          "name": "all/task",
+          "description": "Column 'task' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/start-time",
+          "name": "all/start-time",
+          "description": "Column 'start-time' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "start-time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/end-time",
+          "name": "all/end-time",
+          "description": "Column 'end-time' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "end-time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/manipulation-type",
+          "name": "all/manipulation-type",
+          "description": "Column 'manipulation-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "manipulation-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/editor-id",
+          "name": "all/editor-id",
+          "description": "Column 'editor-id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "editor-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "full-masks_splits/split_name"
+      },
+      "@id": "full-masks_splits",
+      "name": "full-masks_splits",
+      "description": "Splits for the full-masks config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "full-masks_splits/split_name": "train"
+        },
+        {
+          "full-masks_splits/split_name": "validation"
+        },
+        {
+          "full-masks_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "full-masks",
+      "name": "full-masks",
+      "description": "AlexBlck/ANAKIN - 'full-masks' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/split",
+          "name": "full-masks/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "full\\-masks/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "full-masks_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/full",
+          "name": "full-masks/full",
+          "description": "Column 'full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "full"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/trimmed",
+          "name": "full-masks/trimmed",
+          "description": "Column 'trimmed' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "trimmed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/edited",
+          "name": "full-masks/edited",
+          "description": "Column 'edited' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "edited"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/masks",
+          "name": "full-masks/masks",
+          "description": "Image column 'masks' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "masks"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/task",
+          "name": "full-masks/task",
+          "description": "Column 'task' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/start-time",
+          "name": "full-masks/start-time",
+          "description": "Column 'start-time' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "start-time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/end-time",
+          "name": "full-masks/end-time",
+          "description": "Column 'end-time' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "end-time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/manipulation-type",
+          "name": "full-masks/manipulation-type",
+          "description": "Column 'manipulation-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "manipulation-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full-masks/editor-id",
+          "name": "full-masks/editor-id",
+          "description": "Column 'editor-id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full-masks"
+            },
+            "extract": {
+              "column": "editor-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "has-masks_splits/split_name"
+      },
+      "@id": "has-masks_splits",
+      "name": "has-masks_splits",
+      "description": "Splits for the has-masks config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "has-masks_splits/split_name": "train"
+        },
+        {
+          "has-masks_splits/split_name": "validation"
+        },
+        {
+          "has-masks_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "has-masks",
+      "name": "has-masks",
+      "description": "AlexBlck/ANAKIN - 'has-masks' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/split",
+          "name": "has-masks/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "has\\-masks/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "has-masks_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/trimmed",
+          "name": "has-masks/trimmed",
+          "description": "Column 'trimmed' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "column": "trimmed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/edited",
+          "name": "has-masks/edited",
+          "description": "Column 'edited' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "column": "edited"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/masks",
+          "name": "has-masks/masks",
+          "description": "Image column 'masks' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "column": "masks"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/task",
+          "name": "has-masks/task",
+          "description": "Column 'task' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/manipulation-type",
+          "name": "has-masks/manipulation-type",
+          "description": "Column 'manipulation-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "column": "manipulation-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "has-masks/editor-id",
+          "name": "has-masks/editor-id",
+          "description": "Column 'editor-id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-has-masks"
+            },
+            "extract": {
+              "column": "editor-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "no-full_splits/split_name"
+      },
+      "@id": "no-full_splits",
+      "name": "no-full_splits",
+      "description": "Splits for the no-full config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "no-full_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "no-full_splits/split_name": "train"
+        },
+        {
+          "no-full_splits/split_name": "validation"
+        },
+        {
+          "no-full_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "no-full",
+      "name": "no-full",
+      "description": "AlexBlck/ANAKIN - 'no-full' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/split",
+          "name": "no-full/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "no\\-full/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "no-full_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/trimmed",
+          "name": "no-full/trimmed",
+          "description": "Column 'trimmed' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "column": "trimmed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/edited",
+          "name": "no-full/edited",
+          "description": "Column 'edited' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "column": "edited"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/masks",
+          "name": "no-full/masks",
+          "description": "Image column 'masks' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "column": "masks"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/task",
+          "name": "no-full/task",
+          "description": "Column 'task' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/manipulation-type",
+          "name": "no-full/manipulation-type",
+          "description": "Column 'manipulation-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "column": "manipulation-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "no-full/editor-id",
+          "name": "no-full/editor-id",
+          "description": "Column 'editor-id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-no-full"
+            },
+            "extract": {
+              "column": "editor-id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "ANAKIN",
+  "description": "ANAKIN is a dataset of mANipulated videos and mAsK annotatIoNs.",
+  "alternateName": [
+    "AlexBlck/ANAKIN",
+    "ANAKIN: manipulated videos and mask annotations"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Alexander Black",
+    "url": "https://huggingface.co/AlexBlck"
+  },
+  "keywords": [
+    "video-classification",
+    "visual-question-answering",
+    "English",
+    "cc-by-4.0",
+    "1K - 10K",
+    "Image",
+    "Text",
+    "Video",
+    "Datasets",
+    "Croissant",
+    "arxiv:2303.13193",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/AlexBlck/ANAKIN"
+}

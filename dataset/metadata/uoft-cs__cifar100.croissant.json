@@ -1,0 +1,208 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/uoft-cs/cifar100/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-cifar100",
+      "name": "parquet-files-for-config-cifar100",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "cifar100/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "cifar100_splits/split_name"
+      },
+      "@id": "cifar100_splits",
+      "name": "cifar100_splits",
+      "description": "Splits for the cifar100 config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cifar100_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "cifar100_splits/split_name": "train"
+        },
+        {
+          "cifar100_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cifar100",
+      "name": "cifar100",
+      "description": "uoft-cs/cifar100 - 'cifar100' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cifar100/split",
+          "name": "cifar100/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cifar100"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "cifar100/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "cifar100_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cifar100/img",
+          "name": "cifar100/img",
+          "description": "Image column 'img' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cifar100"
+            },
+            "extract": {
+              "column": "img"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cifar100/fine_label",
+          "name": "cifar100/fine_label",
+          "description": "ClassLabel column 'fine_label' from the Hugging Face parquet file.\nLabels:\napple (0), aquarium_fish (1), baby (2), bear (3), beaver (4), bed (5), bee (6), beetle (7), bicycle (8), bottle (9), bowl (10), boy (11), bridge (12), bus (13), butterfly (14), camel (15), can (16), castle (17), caterpillar (18), cattle (19), chair (20), chimpanzee (21), clock (22), cloud (23), cockroach (24), couch (25), cra (26), crocodile (27), cup (28), dinosaur (29), dolphin (30), elephant (31), flatfish (32), forest (33), fox (34), girl (35), hamster (36), house (37), kangaroo (38), keyboard (39), lamp (40), lawn_mower (41), leopard (42), lion (43), lizard (44), lobster (45), man (46), maple_tree (47), motorcycle (48), mountain (49), mouse (50), mushroom (51), oak_tree (52), orange (53), orchid (54), otter (55), palm_tree (56), pear (57), pickup_truck (58), pine_tree (59), plain (60), plate (61), poppy (62), porcupine (63), possum (64), rabbit (65), raccoon (66), ray (67), road (68), rocket (69), rose (70), sea (71), seal (72), shark (73), shrew (74), skunk (75), skyscraper (76), snail (77), snake (78), spider (79), squirrel (80), streetcar (81), sunflower (82), sweet_pepper (83), table (84), tank (85), telephone (86), television (87), tiger (88), tractor (89), train (90), trout (91), tulip (92), turtle (93), wardrobe (94), whale (95), willow_tree (96), wolf (97), woman (98), worm (99)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cifar100"
+            },
+            "extract": {
+              "column": "fine_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cifar100/coarse_label",
+          "name": "cifar100/coarse_label",
+          "description": "ClassLabel column 'coarse_label' from the Hugging Face parquet file.\nLabels:\naquatic_mammals (0), fish (1), flowers (2), food_containers (3), fruit_and_vegetables (4), household_electrical_devices (5), household_furniture (6), insects (7), large_carnivores (8), large_man-made_outdoor_things (9), large_natural_outdoor_scenes (10), large_omnivores_and_herbivores (11), medium_mammals (12), non-insect_invertebrates (13), people (14), reptiles (15), small_mammals (16), trees (17), vehicles_1 (18), vehicles_2 (19)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cifar100"
+            },
+            "extract": {
+              "column": "coarse_label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "cifar100",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for CIFAR-100\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThe CIFAR-100 dataset consists of 60000 32x32 colour images in 100 classes, with 600 images\nper class. There are 500 training images and 100 testing images per class. There are 50000 training images and 10000 test images. The 100 classes are grouped into 20 superclasses. \nThere are two labels per image - fine label (actual class) and coarse label (superclass).\n\n\t\n\t\t\n\t\tSupported Tasks and Leaderboards\n\t\n\n\nimage-classification: The\u2026 See the full description on the dataset page: https://huggingface.co/datasets/uoft-cs/cifar100.",
+  "alternateName": [
+    "uoft-cs/cifar100",
+    "Cifar100"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "University of Toronto Computer Science",
+    "url": "https://huggingface.co/uoft-cs"
+  },
+  "keywords": [
+    "image-classification",
+    "crowdsourced",
+    "found",
+    "monolingual",
+    "extended|other-80-Million-Tiny-Images",
+    "English",
+    "unknown",
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "sameAs": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "url": "https://huggingface.co/datasets/uoft-cs/cifar100"
+}

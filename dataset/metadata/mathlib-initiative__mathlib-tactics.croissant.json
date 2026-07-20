@@ -1,0 +1,537 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/mathlib-initiative/mathlib-tactics/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "mathlib-initiative/mathlib-tactics - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/module",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "module"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/startPos",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/startPos/line",
+              "dataType": "cr:UInt64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "startPos"
+                },
+                "transform": {
+                  "jsonPath": "line"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/startPos/column",
+              "dataType": "cr:UInt64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "startPos"
+                },
+                "transform": {
+                  "jsonPath": "column"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/endPos",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/endPos/line_0",
+              "dataType": "cr:UInt64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "endPos"
+                },
+                "transform": {
+                  "jsonPath": "line"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/endPos/column_0",
+              "dataType": "cr:UInt64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "endPos"
+                },
+                "transform": {
+                  "jsonPath": "column"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/nextStartPos",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/nextStartPos/line_0_0",
+              "dataType": "cr:UInt64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nextStartPos"
+                },
+                "transform": {
+                  "jsonPath": "line"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nextStartPos/column_0_0",
+              "dataType": "cr:UInt64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nextStartPos"
+                },
+                "transform": {
+                  "jsonPath": "column"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/goals",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/goals/pp",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "goals"
+                },
+                "transform": {
+                  "jsonPath": "pp"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/goals/ppTerm",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "goals"
+                },
+                "transform": {
+                  "jsonPath": "ppTerm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/goals/assigned",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "goals"
+                },
+                "transform": {
+                  "jsonPath": "assigned"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/goals/usedConstants",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "goals"
+                },
+                "transform": {
+                  "jsonPath": "usedConstants"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/goals/usedFVars",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "goals"
+                },
+                "transform": {
+                  "jsonPath": "usedFVars"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/goals/usedGoals",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/goals/usedGoals/new",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "goals"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "usedGoals"
+                      },
+                      {
+                        "jsonPath": "new"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/goals/usedGoals/index",
+                  "dataType": "cr:UInt64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "goals"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "usedGoals"
+                      },
+                      {
+                        "jsonPath": "index"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/goals/usedGoals/kind",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "goals"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "usedGoals"
+                      },
+                      {
+                        "jsonPath": "kind"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/goals/usedGoals/pp_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "goals"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "usedGoals"
+                      },
+                      {
+                        "jsonPath": "pp"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/goals/usedGoals/ppTerm_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "goals"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "usedGoals"
+                      },
+                      {
+                        "jsonPath": "ppTerm"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/goalsAfter",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "goalsAfter"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/ppTac",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "ppTac"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/elaborator",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "elaborator"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/kind",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "kind"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "mathlib-tactics",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tMathlib Tactics\n\t\n\nThis dataset contains tactic invocations with associated goal states from proofs in Mathlib, the mathematical library for the Lean 4 theorem prover, extracted with lean_scout.\nExtracted from the Mathlib commit with the following hash.\n81a5d257c8e410db227a6665ed08f64fea08e997\n\nThe dataset follows this schema:\nfields:\n- type:\n    datatype: string\n  nullable: true\n  name: module\n- type:\n    datatype: struct\n    children:\n    - type:\n        datatype: nat\u2026 See the full description on the dataset page: https://huggingface.co/datasets/mathlib-initiative/mathlib-tactics.",
+  "alternateName": [
+    "mathlib-initiative/mathlib-tactics",
+    "Mathlib Tactics"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Mathlib Initiative",
+    "url": "https://huggingface.co/mathlib-initiative"
+  },
+  "keywords": [
+    "English",
+    "apache-2.0",
+    "1M - 10M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "lean4",
+    "mathlib",
+    "theorem-proving",
+    "formal-mathematics"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/mathlib-initiative/mathlib-tactics"
+}

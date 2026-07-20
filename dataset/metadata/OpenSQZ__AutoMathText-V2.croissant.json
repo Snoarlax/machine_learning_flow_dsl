@@ -1,0 +1,229 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/OpenSQZ/AutoMathText-V2/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-refinecode",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "refinecode/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "refinecode_splits/split_name"
+      },
+      "@id": "refinecode_splits",
+      "name": "refinecode_splits",
+      "description": "Splits for the refinecode config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "refinecode_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "refinecode",
+      "description": "OpenSQZ/AutoMathText-V2 - 'refinecode' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "refinecode/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "refinecode_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/meta",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "column": "meta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "column": "tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/domain_prefix",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "column": "domain_prefix"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "refinecode/score",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-refinecode"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "AutoMathText-V2",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\t\ud83d\ude80 AutoMathText-V2: A 2.46 Trillion Token AI-Curated STEM Pretraining Dataset\n\t\n\n\n&nbsp;\n\n\n \n\ud83c\udf89 AutoMathText-v2 has surpassed 1.5 million downloads!   We'd love to know how you're using it. Please take 1 minute to fill out our use case survey.   Your feedback will directly shape the future roadmap of this dataset.\ud83d\udc49 Share your use case here\n\ud83d\udcca AutoMathText-V2 consists of 2.46 trillion tokens of high-quality, deduplicated text spanning web content, mathematics, code, reasoning, and\u2026 See the full description on the dataset page: https://huggingface.co/datasets/OpenSQZ/AutoMathText-V2.",
+  "alternateName": [
+    "OpenSQZ/AutoMathText-V2"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "OpenSQZ",
+    "url": "https://huggingface.co/OpenSQZ"
+  },
+  "keywords": [
+    "text-generation",
+    "question-answering",
+    "English",
+    "Chinese",
+    "100M - 1B",
+    "Tabular",
+    "Text",
+    "arxiv:2402.07625",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "LLM",
+    "pretraining",
+    "finetuning",
+    "midtraining",
+    "reasoning",
+    "STEM",
+    "math"
+  ],
+  "url": "https://huggingface.co/datasets/OpenSQZ/AutoMathText-V2"
+}

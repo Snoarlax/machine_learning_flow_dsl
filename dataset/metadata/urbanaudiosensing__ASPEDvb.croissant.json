@@ -1,0 +1,236 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/urbanaudiosensing/ASPEDvb/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-sample_audio",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "sample_audio/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-sample_label",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "sample_label/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "sample_audio_splits/split_name"
+      },
+      "@id": "sample_audio_splits",
+      "name": "sample_audio_splits",
+      "description": "Splits for the sample_audio config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sample_audio_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "sample_audio_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sample_audio",
+      "description": "urbanaudiosensing/ASPEDvb - 'sample_audio' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sample_audio/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sample_audio"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "sample_audio/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "sample_audio_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_audio/audio",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sample_audio"
+            },
+            "extract": {
+              "column": "audio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "sample_label_splits/split_name"
+      },
+      "@id": "sample_label_splits",
+      "name": "sample_label_splits",
+      "description": "Splits for the sample_label config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sample_label_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "sample_label_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sample_label",
+      "description": "urbanaudiosensing/ASPEDvb - 'sample_label' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sample_label/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sample_label"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "sample_label/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "sample_label_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_label/audio",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sample_label"
+            },
+            "extract": {
+              "column": "audio"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ASPEDvb",
+  "description": "\n\t\n\t\t\n\t\tASPED: Audio-Based Pedestrian Detection Dataset Card\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThe Audio Sensing for PEdestrian Detection (ASPED) v.b dataset is a comprehensive, 1,321-hour roadside collection of audio and video recordings designed for the task of pedestrian detection in the presence of vehicular noise. As urban sound emerges as a cost-effective and privacy-preserving alternative to vision-based or GPS-based monitoring, this dataset addresses the key challenge of detecting\u2026 See the full description on the dataset page: https://huggingface.co/datasets/urbanaudiosensing/ASPEDvb.",
+  "alternateName": [
+    "urbanaudiosensing/ASPEDvb"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Urban Audio Sensing",
+    "url": "https://huggingface.co/urbanaudiosensing"
+  },
+  "keywords": [
+    "English",
+    "cc-by-4.0",
+    "< 1K",
+    "soundfolder",
+    "Audio",
+    "Video",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "audio",
+    "video",
+    "multimodal",
+    "event-detection",
+    "urban-sound",
+    "pedestrian-detection"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/urbanaudiosensing/ASPEDvb"
+}

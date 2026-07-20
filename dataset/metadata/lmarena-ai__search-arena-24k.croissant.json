@@ -1,0 +1,1348 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "lmarena-ai/search-arena-24k - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_a",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_b",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model_b"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/winner",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "winner"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/judge",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "judge"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/turn",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "turn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/timestamp",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/messages_a",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages_a/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages_a"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages_a/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages_a"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/messages_b",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages_b/content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages_b"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages_b/role_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages_b"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/system_a_metadata",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/citation_format_standardized",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_a_metadata"
+                },
+                "transform": {
+                  "jsonPath": "citation_format_standardized"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/client_country",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_a_metadata"
+                },
+                "transform": {
+                  "jsonPath": "client_country"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/conv_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_a_metadata"
+                },
+                "transform": {
+                  "jsonPath": "conv_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/formatted_messages",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/formatted_messages/content_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "formatted_messages"
+                      },
+                      {
+                        "jsonPath": "content"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/formatted_messages/role_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "formatted_messages"
+                      },
+                      {
+                        "jsonPath": "role"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/llm_config",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/llm_config/name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "llm_config"
+                      },
+                      {
+                        "jsonPath": "name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/llm_config/params",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_a_metadata/llm_config/params/max_completion_tokens",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_a_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "max_completion_tokens"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_a_metadata/llm_config/params/max_output_tokens",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_a_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "max_output_tokens"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_a_metadata/llm_config/params/max_tokens",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_a_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "max_tokens"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_a_metadata/llm_config/params/temperature",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_a_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "temperature"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_a_metadata/llm_config/params/top_p",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_a_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "top_p"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_a_metadata/llm_config/params/web_search_options",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/system_a_metadata/llm_config/params/web_search_options/search_context_size",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "system_a_metadata"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "llm_config"
+                              },
+                              {
+                                "jsonPath": "params"
+                              },
+                              {
+                                "jsonPath": "web_search_options"
+                              },
+                              {
+                                "jsonPath": "search_context_size"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/system_a_metadata/llm_config/params/web_search_options/user_location",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/system_a_metadata/llm_config/params/web_search_options/user_location/approximate",
+                              "subField": [
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "default/system_a_metadata/llm_config/params/web_search_options/user_location/approximate/country",
+                                  "dataType": "sc:Text",
+                                  "source": {
+                                    "fileSet": {
+                                      "@id": "parquet-files-for-config-default"
+                                    },
+                                    "extract": {
+                                      "column": "system_a_metadata"
+                                    },
+                                    "transform": [
+                                      {
+                                        "jsonPath": "llm_config"
+                                      },
+                                      {
+                                        "jsonPath": "params"
+                                      },
+                                      {
+                                        "jsonPath": "web_search_options"
+                                      },
+                                      {
+                                        "jsonPath": "user_location"
+                                      },
+                                      {
+                                        "jsonPath": "approximate"
+                                      },
+                                      {
+                                        "jsonPath": "country"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/system_a_metadata/llm_config/params/web_search_options/user_location/type",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "system_a_metadata"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "llm_config"
+                                  },
+                                  {
+                                    "jsonPath": "params"
+                                  },
+                                  {
+                                    "jsonPath": "web_search_options"
+                                  },
+                                  {
+                                    "jsonPath": "user_location"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/llm_trace",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/llm_trace/content_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "llm_trace"
+                      },
+                      {
+                        "jsonPath": "content"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/llm_trace/role_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "llm_trace"
+                      },
+                      {
+                        "jsonPath": "role"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/web_search_config",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/web_search_config/context_manager",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "web_search_config"
+                      },
+                      {
+                        "jsonPath": "context_manager"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/web_search_config/scrape_engine",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "web_search_config"
+                      },
+                      {
+                        "jsonPath": "scrape_engine"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_a_metadata/web_search_config/search_engine",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_a_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "web_search_config"
+                      },
+                      {
+                        "jsonPath": "search_engine"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_a_metadata/web_search_trace",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_a_metadata"
+                },
+                "transform": {
+                  "jsonPath": "web_search_trace"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1,-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/system_b_metadata",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/citation_format_standardized_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_b_metadata"
+                },
+                "transform": {
+                  "jsonPath": "citation_format_standardized"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/client_country_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_b_metadata"
+                },
+                "transform": {
+                  "jsonPath": "client_country"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/conv_id_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_b_metadata"
+                },
+                "transform": {
+                  "jsonPath": "conv_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/formatted_messages_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/formatted_messages_0/content_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "formatted_messages"
+                      },
+                      {
+                        "jsonPath": "content"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/formatted_messages_0/role_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "formatted_messages"
+                      },
+                      {
+                        "jsonPath": "role"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/llm_config_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/llm_config_0/name_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "llm_config"
+                      },
+                      {
+                        "jsonPath": "name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/llm_config_0/params_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_b_metadata/llm_config_0/params_0/max_completion_tokens_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_b_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "max_completion_tokens"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_b_metadata/llm_config_0/params_0/max_output_tokens_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_b_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "max_output_tokens"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_b_metadata/llm_config_0/params_0/max_tokens_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_b_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "max_tokens"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_b_metadata/llm_config_0/params_0/temperature_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_b_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "temperature"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_b_metadata/llm_config_0/params_0/top_p_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "system_b_metadata"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "llm_config"
+                          },
+                          {
+                            "jsonPath": "params"
+                          },
+                          {
+                            "jsonPath": "top_p"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/system_b_metadata/llm_config_0/params_0/web_search_options_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/system_b_metadata/llm_config_0/params_0/web_search_options_0/search_context_size_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "system_b_metadata"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "llm_config"
+                              },
+                              {
+                                "jsonPath": "params"
+                              },
+                              {
+                                "jsonPath": "web_search_options"
+                              },
+                              {
+                                "jsonPath": "search_context_size"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/system_b_metadata/llm_config_0/params_0/web_search_options_0/user_location_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/system_b_metadata/llm_config_0/params_0/web_search_options_0/user_location_0/approximate_0",
+                              "subField": [
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "default/system_b_metadata/llm_config_0/params_0/web_search_options_0/user_location_0/approximate_0/country_0",
+                                  "dataType": "sc:Text",
+                                  "source": {
+                                    "fileSet": {
+                                      "@id": "parquet-files-for-config-default"
+                                    },
+                                    "extract": {
+                                      "column": "system_b_metadata"
+                                    },
+                                    "transform": [
+                                      {
+                                        "jsonPath": "llm_config"
+                                      },
+                                      {
+                                        "jsonPath": "params"
+                                      },
+                                      {
+                                        "jsonPath": "web_search_options"
+                                      },
+                                      {
+                                        "jsonPath": "user_location"
+                                      },
+                                      {
+                                        "jsonPath": "approximate"
+                                      },
+                                      {
+                                        "jsonPath": "country"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/system_b_metadata/llm_config_0/params_0/web_search_options_0/user_location_0/type_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "system_b_metadata"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "llm_config"
+                                  },
+                                  {
+                                    "jsonPath": "params"
+                                  },
+                                  {
+                                    "jsonPath": "web_search_options"
+                                  },
+                                  {
+                                    "jsonPath": "user_location"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/llm_trace_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/llm_trace_0/content_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "llm_trace"
+                      },
+                      {
+                        "jsonPath": "content"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/llm_trace_0/role_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "llm_trace"
+                      },
+                      {
+                        "jsonPath": "role"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/web_search_config_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/web_search_config_0/context_manager_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "web_search_config"
+                      },
+                      {
+                        "jsonPath": "context_manager"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/web_search_config_0/scrape_engine_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "web_search_config"
+                      },
+                      {
+                        "jsonPath": "scrape_engine"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/system_b_metadata/web_search_config_0/search_engine_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "system_b_metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "web_search_config"
+                      },
+                      {
+                        "jsonPath": "search_engine"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/system_b_metadata/web_search_trace_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "system_b_metadata"
+                },
+                "transform": {
+                  "jsonPath": "web_search_trace"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1,-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/primary_intent",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "primary_intent"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/secondary_intent",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "secondary_intent"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/languages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "languages"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "search-arena-24k",
+  "description": "\n\t\n\t\t\n\t\tOverview\n\t\n\nThis dataset contains ALL in-the-wild conversation crowdsourced from Search Arena between March 18, 2025 and May 8, 2025. It includes 24,069 multi-turn conversations with search-LLMs across diverse intents, languages, and topics\u2014alongside 12,652 human preference votes. The dataset spans approximately 11,000 users across 136 countries, 13 publicly released models, around 90 languages (including 11% multilingual prompts), and over 5,000 multi-turn sessions.\nWhile user\u2026 See the full description on the dataset page: https://huggingface.co/datasets/lmarena-ai/search-arena-24k.",
+  "alternateName": [
+    "lmarena-ai/search-arena-24k"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Arena",
+    "url": "https://huggingface.co/lmarena-ai"
+  },
+  "keywords": [
+    "10K - 100K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2506.05334",
+    "arxiv:2403.04132",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-24k"
+}

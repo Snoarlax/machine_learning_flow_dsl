@@ -1,0 +1,246 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/FreedomIntelligence/CMB/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-CMB-Clin",
+      "name": "parquet-files-for-config-CMB-Clin",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "CMB-Clin/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "CMB-Clin_splits/split_name"
+      },
+      "@id": "CMB-Clin_splits",
+      "name": "CMB-Clin_splits",
+      "description": "Splits for the CMB-Clin config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "CMB-Clin_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "CMB-Clin_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "CMB-Clin",
+      "name": "CMB-Clin",
+      "description": "FreedomIntelligence/CMB - 'CMB-Clin' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "CMB-Clin/split",
+          "name": "CMB-Clin/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-CMB-Clin"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "CMB\\-Clin/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "CMB-Clin_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "CMB-Clin/title",
+          "name": "CMB-Clin/title",
+          "description": "Column 'title' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-CMB-Clin"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "CMB-Clin/id",
+          "name": "CMB-Clin/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-CMB-Clin"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "CMB-Clin/QA_pairs",
+          "name": "CMB-Clin/QA_pairs",
+          "description": "Column 'QA_pairs' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "CMB-Clin/QA_pairs/answer",
+              "name": "CMB-Clin/QA_pairs/answer",
+              "description": "Column 'QA_pairs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-CMB-Clin"
+                },
+                "extract": {
+                  "column": "QA_pairs"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "CMB-Clin/QA_pairs/question",
+              "name": "CMB-Clin/QA_pairs/question",
+              "description": "Column 'QA_pairs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-CMB-Clin"
+                },
+                "extract": {
+                  "column": "QA_pairs"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "CMB-Clin/description",
+          "name": "CMB-Clin/description",
+          "description": "Column 'description' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-CMB-Clin"
+            },
+            "extract": {
+              "column": "description"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "CMB",
+  "description": "\n\t\n\t\t\n\t\tCMB: A Comprehensive  Medical Benchmark in Chinese\n\t\n\n\n\n   \ud83c\udf10 Github \u2022 \ud83c\udf10 Website \u2022 \ud83e\udd17 HuggingFace\n\n\n\t\n\t\t\n\t\n\t\n\t\t\ud83c\udf08 Update\n\t\n\n\n[2024.02.21] The answers to the CMB-Exam test has been updated and some errors caused by omissions in version management have been fixed.\n[2024.01.08] In order to facilitate testing, we disclose the answers to the CMB-Exam test\n[2023.09.22] CMB is included in OpenCompass.\n[2023.08.21] Paper released.\n[2023.08.01] \ud83c\udf89\ud83c\udf89\ud83c\udf89 CMB is published\uff01\ud83c\udf89\ud83c\udf89\ud83c\udf89\n\n\n\t\n\t\t\n\t\t\ud83c\udf10\u2026 See the full description on the dataset page: https://huggingface.co/datasets/FreedomIntelligence/CMB.",
+  "alternateName": [
+    "FreedomIntelligence/CMB"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "FreedomAI",
+    "url": "https://huggingface.co/FreedomIntelligence"
+  },
+  "keywords": [
+    "question-answering",
+    "text-generation",
+    "Chinese",
+    "apache-2.0",
+    "< 1K",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2308.08833",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "medical",
+    "biology",
+    "chemistry"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/FreedomIntelligence/CMB"
+}

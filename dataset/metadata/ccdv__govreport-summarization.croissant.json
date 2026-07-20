@@ -1,0 +1,189 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ccdv/govreport-summarization/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-document",
+      "name": "parquet-files-for-config-document",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "document/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "document_splits/split_name"
+      },
+      "@id": "document_splits",
+      "name": "document_splits",
+      "description": "Splits for the document config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "document_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "document_splits/split_name": "train"
+        },
+        {
+          "document_splits/split_name": "validation"
+        },
+        {
+          "document_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "document",
+      "name": "document",
+      "description": "ccdv/govreport-summarization - 'document' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "document/split",
+          "name": "document/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-document"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "document/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "document_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "document/report",
+          "name": "document/report",
+          "description": "Column 'report' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-document"
+            },
+            "extract": {
+              "column": "report"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "document/summary",
+          "name": "document/summary",
+          "description": "Column 'summary' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-document"
+            },
+            "extract": {
+              "column": "summary"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "govreport-summarization",
+  "description": "\n\t\n\t\t\n\t\tGovReport dataset for summarization\n\t\n\nDataset for summarization of long documents.Adapted from this repo and this paperThis dataset is compatible with the run_summarization.py script from Transformers if you add this line to the summarization_name_mapping variable:\n\"ccdv/govreport-summarization\": (\"report\", \"summary\")\n\n\n\t\n\t\n\t\n\t\tData Fields\n\t\n\n\nid: paper id\nreport: a string containing the body of the reportsummary: a string containing the summary of the report\n\n\n\t\n\t\t\n\t\tData Splits\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ccdv/govreport-summarization.",
+  "alternateName": [
+    "ccdv/govreport-summarization"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "ccdv",
+    "url": "https://huggingface.co/ccdv"
+  },
+  "keywords": [
+    "summarization",
+    "text-generation",
+    "monolingual",
+    "English",
+    "10K - 100K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2104.02112",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "conditional-text-generation"
+  ],
+  "url": "https://huggingface.co/datasets/ccdv/govreport-summarization"
+}

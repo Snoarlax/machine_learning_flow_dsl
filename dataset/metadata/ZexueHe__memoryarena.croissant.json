@@ -1,0 +1,1026 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ZexueHe/memoryarena/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-bundled_shopping",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "bundled_shopping/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-formal_reasoning_math",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "formal_reasoning_math/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-formal_reasoning_phys",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "formal_reasoning_phys/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-group_travel_planner",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "group_travel_planner/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-progressive_search",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "progressive_search/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "bundled_shopping_splits/split_name"
+      },
+      "@id": "bundled_shopping_splits",
+      "name": "bundled_shopping_splits",
+      "description": "Splits for the bundled_shopping config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "bundled_shopping_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "bundled_shopping_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "bundled_shopping",
+      "description": "ZexueHe/memoryarena - 'bundled_shopping' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "bundled_shopping/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-bundled_shopping"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "bundled_shopping/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "bundled_shopping_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bundled_shopping/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-bundled_shopping"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bundled_shopping/questions",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-bundled_shopping"
+            },
+            "extract": {
+              "column": "questions"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bundled_shopping/answers",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "bundled_shopping/answers/target_asin",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-bundled_shopping"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "target_asin"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "bundled_shopping/answers/attributes",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-bundled_shopping"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "attributes"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bundled_shopping/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-bundled_shopping"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "formal_reasoning_math_splits/split_name"
+      },
+      "@id": "formal_reasoning_math_splits",
+      "name": "formal_reasoning_math_splits",
+      "description": "Splits for the formal_reasoning_math config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "formal_reasoning_math_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "formal_reasoning_math",
+      "description": "ZexueHe/memoryarena - 'formal_reasoning_math' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_math"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "formal_reasoning_math/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "formal_reasoning_math_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_math"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math/paper_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_math"
+            },
+            "extract": {
+              "column": "paper_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math/questions",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_math"
+            },
+            "extract": {
+              "column": "questions"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math/answers",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_math"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_math/backgrounds",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_math"
+            },
+            "extract": {
+              "column": "backgrounds"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "formal_reasoning_phys_splits/split_name"
+      },
+      "@id": "formal_reasoning_phys_splits",
+      "name": "formal_reasoning_phys_splits",
+      "description": "Splits for the formal_reasoning_phys config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "formal_reasoning_phys_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "formal_reasoning_phys",
+      "description": "ZexueHe/memoryarena - 'formal_reasoning_phys' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_phys"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "formal_reasoning_phys/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "formal_reasoning_phys_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_phys"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys/paper_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_phys"
+            },
+            "extract": {
+              "column": "paper_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys/questions",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_phys"
+            },
+            "extract": {
+              "column": "questions"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys/answers",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_phys"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "formal_reasoning_phys/backgrounds",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-formal_reasoning_phys"
+            },
+            "extract": {
+              "column": "backgrounds"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "group_travel_planner_splits/split_name"
+      },
+      "@id": "group_travel_planner_splits",
+      "name": "group_travel_planner_splits",
+      "description": "Splits for the group_travel_planner config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_travel_planner_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "group_travel_planner_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_travel_planner",
+      "description": "ZexueHe/memoryarena - 'group_travel_planner' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_travel_planner/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-group_travel_planner"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "group_travel_planner/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "group_travel_planner_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_travel_planner/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-group_travel_planner"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_travel_planner/base_person",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/base_person/name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "base_person"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/base_person/query",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "base_person"
+                },
+                "transform": {
+                  "jsonPath": "query"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/base_person/daily_plans",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/days",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "days"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/current_city",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "current_city"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/transportation",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "transportation"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/breakfast",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "breakfast"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/attraction",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "attraction"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/lunch",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "lunch"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/dinner",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "dinner"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "group_travel_planner/base_person/daily_plans/accommodation",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-group_travel_planner"
+                    },
+                    "extract": {
+                      "column": "base_person"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "daily_plans"
+                      },
+                      {
+                        "jsonPath": "accommodation"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_travel_planner/questions",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-group_travel_planner"
+            },
+            "extract": {
+              "column": "questions"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_travel_planner/answers",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/days_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "days"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/current_city_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "current_city"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/transportation_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "transportation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/breakfast_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "breakfast"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/attraction_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "attraction"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/lunch_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "lunch"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/dinner_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "dinner"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "group_travel_planner/answers/accommodation_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-group_travel_planner"
+                },
+                "extract": {
+                  "column": "answers"
+                },
+                "transform": {
+                  "jsonPath": "accommodation"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1,-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "progressive_search_splits/split_name"
+      },
+      "@id": "progressive_search_splits",
+      "name": "progressive_search_splits",
+      "description": "Splits for the progressive_search config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "progressive_search_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "progressive_search_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "progressive_search",
+      "description": "ZexueHe/memoryarena - 'progressive_search' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "progressive_search/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-progressive_search"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "progressive_search/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "progressive_search_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "progressive_search/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-progressive_search"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "progressive_search/questions",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-progressive_search"
+            },
+            "extract": {
+              "column": "questions"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "progressive_search/answers",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-progressive_search"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "memoryarena",
+  "description": "\n\t\n\t\t\n\t\tMemoryArena Dataset\n\t\n\n\n\t\n\t\t\n\t\tOverview\n\t\n\nThis dataset contains structured multi-session agentic tasks with question [list], answer [list] with necessary background context. Each row in the jsonl represents a agentic task [dict] with multiple subtasks, their corresponding answers, and background information.\n\n\t\n\t\t\n\t\tDataset Structure\n\t\n\nEach line in the JSONL file is a dictionary with the following fields:\n\nid (int): Unique identifier for each agentic task entry\nquestions (list of\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ZexueHe/memoryarena.",
+  "alternateName": [
+    "ZexueHe/memoryarena"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Zexue He",
+    "url": "https://huggingface.co/ZexueHe"
+  },
+  "keywords": [
+    "< 1K",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2602.16313",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/ZexueHe/memoryarena"
+}

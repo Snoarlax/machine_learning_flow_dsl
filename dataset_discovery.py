@@ -21,18 +21,22 @@ distribution has a direct CSV FileObject that dsl_runner can actually download
 (HF often exposes only auto-converted parquet FileSets, which the runner's
 conservative resolver rejects).
 
-Two subcommands:
+Three subcommands:
 
     index    search the Hub, fetch + store Croissant metadata, (re)build the
              local index, ranked by score.
     search   query the *local* index by keyword and/or category, ranked.
+    crawl    bulk-download EVERY dataset's Croissant metadata, most-downloaded
+             first - rate-limited, resumable, meant to run unattended for hours.
 
-stdlib only (urllib + json), mirroring dsl_runner.py's logging conventions.
+stdlib only (urllib + json) for index/crawl; sentence-transformers + lancedb are
+lazily imported only for semantic search. Mirrors dsl_runner.py's logging.
 
 Usage:
     uv run dataset_discovery.py index --query "grocery price" --limit 25
-    uv run dataset_discovery.py index --category tabular-regression --limit 50
     uv run dataset_discovery.py search "grocery" --category tabular-regression
+    uv run dataset_discovery.py crawl --delay 1.0          # download everything
+    uv run dataset_discovery.py crawl --min-downloads 100  # stop at the long tail
 """
 
 import argparse
@@ -42,7 +46,9 @@ import json
 import math
 import re
 import sys
+import time
 import types
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -128,6 +134,80 @@ def hf_croissant(dataset_id):
     """Fetch the Croissant JSON-LD view of one dataset."""
     url = f"{HF_API}/{dataset_id}/croissant"
     return _http_json(url)
+
+
+# ---------------------------------------------------------------
+# Rate-limited, resumable bulk access (for the `crawl` subcommand)
+# ---------------------------------------------------------------
+_BACKOFF_START = 30.0     # seconds; doubles on each retry
+_BACKOFF_MAX = 600.0
+_RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+def _fetch_json_retry(url, max_retries=8):
+    """
+    GET JSON with polite backoff. Returns (data, headers). On 429/5xx it honours
+    a `Retry-After` header when present, else exponential backoff; on transient
+    network errors it also backs off and retries. Raises only after exhausting
+    retries or on a non-retryable HTTP error.
+    """
+    backoff = _BACKOFF_START
+    for attempt in range(1, max_retries + 1):
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": _UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read()), resp.headers
+        except urllib.error.HTTPError as e:
+            if e.code in _RETRY_CODES and attempt < max_retries:
+                ra = e.headers.get("Retry-After") if e.headers else None
+                wait = float(ra) if (ra and str(ra).isdigit()) else backoff
+                log_warn(f"HTTP {e.code} on {url} - waiting {wait:.0f}s "
+                         f"(attempt {attempt}/{max_retries})")
+                time.sleep(wait)
+                backoff = min(backoff * 2, _BACKOFF_MAX)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt < max_retries:
+                log_warn(f"network error on {url} ({e}) - retrying in {backoff:.0f}s "
+                         f"(attempt {attempt}/{max_retries})")
+                time.sleep(backoff)
+                backoff = min(backoff * 2, _BACKOFF_MAX)
+                continue
+            raise
+    raise RuntimeError(f"gave up fetching {url} after {max_retries} retries")
+
+
+def _parse_next_link(headers):
+    """Cursor pagination: pull the rel="next" URL out of the HTTP Link header."""
+    link = headers.get("Link") or headers.get("link")
+    if not link:
+        return None
+    for part in link.split(","):
+        bits = part.split(";")
+        if len(bits) >= 2 and 'rel="next"' in bits[1]:
+            return bits[0].strip().lstrip("<").rstrip(">")
+    return None
+
+
+def hf_iter_datasets(sort="downloads", direction="-1", page_limit=100, delay=1.0):
+    """Yield every dataset on the Hub in `sort` order, following Link-header
+    cursor pagination, sleeping `delay` seconds between pages."""
+    params = urllib.parse.urlencode({
+        "sort": sort, "direction": direction, "limit": page_limit, "full": "true"})
+    url = f"{HF_API}?{params}"
+    page = 0
+    while url:
+        data, headers = _fetch_json_retry(url)
+        if not isinstance(data, list):
+            raise ValueError(f"unexpected HF list response (not an array): {type(data)}")
+        page += 1
+        for ds in data:
+            yield ds
+        url = _parse_next_link(headers)
+        if url:
+            time.sleep(delay)
 
 
 # ---------------------------------------------------------------
@@ -682,6 +762,103 @@ def cmd_search(args):
 
 
 # ---------------------------------------------------------------
+# Subcommand: crawl - bulk-download every Croissant, most-downloaded first
+# ---------------------------------------------------------------
+def cmd_crawl(args):
+    """
+    Walk the entire Hub in download order and store each dataset's Croissant
+    metadata locally. Designed to run unattended for hours: it is rate-limited
+    (a delay between requests + exponential backoff on 429/5xx), resumable
+    (datasets already saved are skipped), and checkpoints the index periodically
+    and on Ctrl-C so no progress is lost.
+    """
+    store = Path(args.store)
+    meta_dir = metadata_dir(store)
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    index = load_index(store)
+
+    log_info(f"crawling ALL Hub datasets by {args.sort} (desc). "
+             f"delay={args.delay}s  min_downloads={args.min_downloads}  "
+             f"max={args.max or 'unlimited'}")
+    log_info(f"resumable: {len(index)} already indexed will be skipped. "
+             f"Rate-limited + checkpointed; press Ctrl-C to stop and save.")
+
+    seen = added = skipped = failed = 0
+    last_save = time.time()
+
+    def checkpoint():
+        save_index(store, index)
+        log_info(f"checkpoint: index holds {len(index)} datasets "
+                 f"(added={added} skipped={skipped} failed={failed} seen={seen})")
+
+    try:
+        for ds in hf_iter_datasets(sort=args.sort, page_limit=args.page_limit,
+                                   delay=args.delay):
+            seen += 1
+            dataset_id = ds.get("id")
+            if not dataset_id:
+                continue
+            downloads = ds.get("downloads") or 0
+
+            # Sorted by downloads desc: once below the floor, so is everything
+            # after it - stop early rather than crawl the long tail.
+            if args.sort == "downloads" and downloads < args.min_downloads:
+                log_info(f"reached downloads<{args.min_downloads} at {dataset_id} "
+                         f"(dl={downloads}); stopping.")
+                break
+
+            if ds.get("gated") or ds.get("private") or ds.get("disabled"):
+                skipped += 1
+                continue
+
+            meta_file = meta_dir / f"{_safe_stem(dataset_id)}.croissant.json"
+            if dataset_id in index and meta_file.exists() and not args.refresh:
+                skipped += 1
+                continue
+
+            try:
+                croissant, _ = _fetch_json_retry(f"{HF_API}/{dataset_id}/croissant")
+            except Exception as e:
+                log_warn(f"skip {dataset_id}: croissant fetch failed ({e})")
+                failed += 1
+                time.sleep(args.delay)
+                continue
+
+            with open(meta_file, "w") as f:
+                json.dump(croissant, f, indent=2)
+            record = build_record(ds, croissant, str(meta_file))
+            index[dataset_id] = record
+            added += 1
+
+            # One line per Croissant so progress is always visible.
+            ready = (f"{_C['green']}csv{_C['reset']}" if record["runner_ready"]
+                     else f"{_C['dim']}parquet{_C['reset']}")
+            log_ok(f"[+{added}/{seen}] {dataset_id}  dl={downloads}  {ready}")
+
+            if args.log_every and added % args.log_every == 0:
+                log_info(f"... {added} saved, {skipped} skipped, {failed} failed "
+                         f"(latest dl={downloads})")
+            if time.time() - last_save > args.save_every:
+                checkpoint()
+                last_save = time.time()
+            if args.max and added >= args.max:
+                log_ok(f"reached --max {args.max}; stopping.")
+                break
+
+            time.sleep(args.delay)
+    except KeyboardInterrupt:
+        log_warn("interrupted by user - saving progress...")
+    finally:
+        save_index(store, index)
+
+    log_ok(f"crawl finished. index holds {len(index)} datasets -> {index_path(store)}")
+    log_info(f"added={added} skipped={skipped} failed={failed} seen={seen}")
+    log_info("embeddings are NOT built during crawl; run "
+             "`dataset_discovery.py search ... ` after building vectors, or embed later.")
+    return 0
+
+
+# ---------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------
 def main():
@@ -724,6 +901,31 @@ def main():
     p_search.add_argument("--alpha", type=float, default=0.7,
                           help="Hybrid weight: alpha*semantic + (1-alpha)*quality (default: 0.7)")
     p_search.set_defaults(func=cmd_search)
+
+    p_crawl = sub.add_parser(
+        "crawl", help="Bulk-download EVERY dataset's Croissant metadata, most-downloaded "
+                      "first (rate-limited, resumable, runs for hours)")
+    p_crawl.add_argument("--sort", default="downloads",
+                         choices=["downloads", "likes", "lastModified", "trendingScore"],
+                         help="Hub-side order to crawl in (default: downloads)")
+    p_crawl.add_argument("--delay", type=float, default=1.0,
+                         help="Seconds to wait between requests, to avoid rate limits "
+                              "(default: 1.0). Raise it if you see HTTP 429s.")
+    p_crawl.add_argument("--min-downloads", type=int, default=0,
+                         help="Stop once datasets fall below this download count "
+                              "(only meaningful with --sort downloads; default: 0 = all)")
+    p_crawl.add_argument("--max", type=int, default=None,
+                         help="Stop after saving this many new datasets (default: no cap)")
+    p_crawl.add_argument("--page-limit", type=int, default=100,
+                         help="Datasets per Hub listing page (default: 100)")
+    p_crawl.add_argument("--refresh", action="store_true",
+                         help="Re-fetch datasets already saved (default: skip them)")
+    p_crawl.add_argument("--save-every", type=float, default=60.0,
+                         help="Checkpoint the index at least this often, in seconds (default: 60)")
+    p_crawl.add_argument("--log-every", type=int, default=25,
+                         help="Also print a running summary every N saves (per-Croissant "
+                              "lines always show; 0 disables the summary; default: 25)")
+    p_crawl.set_defaults(func=cmd_crawl)
 
     args = parser.parse_args()
     sys.exit(args.func(args))

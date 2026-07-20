@@ -1,0 +1,402 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/wendlerc/RenderedText/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "wendlerc/RenderedText - 'default' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/__key__",
+          "name": "default/__key__",
+          "description": "Column '__key__' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/__url__",
+          "name": "default/__url__",
+          "description": "Column '__url__' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "__url__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/json",
+          "name": "default/json",
+          "description": "Column 'json' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/height",
+              "name": "default/json/height",
+              "description": "Column 'json' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "height"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/ocr_annotation",
+              "name": "default/json/ocr_annotation",
+              "description": "Column 'json' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/bb_character_level",
+                  "name": "default/json/ocr_annotation/bb_character_level",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Float",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/bb_relative",
+                  "name": "default/json/ocr_annotation/bb_relative",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Float",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/bounding_boxes",
+                  "name": "default/json/ocr_annotation/bounding_boxes",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Float",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/char",
+                  "name": "default/json/ocr_annotation/char",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/char_idx",
+                  "name": "default/json/ocr_annotation/char_idx",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/font_color",
+                  "name": "default/json/ocr_annotation/font_color",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/font_path",
+                  "name": "default/json/ocr_annotation/font_path",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": {
+                      "jsonPath": "font_path"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/text",
+                  "name": "default/json/ocr_annotation/text",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    }
+                  },
+                  "repeated": true
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/ocr_annotation/text_rotation_angle",
+                  "name": "default/json/ocr_annotation/text_rotation_angle",
+                  "description": "Column 'json' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": {
+                      "jsonPath": "text_rotation_angle"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/width",
+              "name": "default/json/width",
+              "description": "Column 'json' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "width"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/png",
+          "name": "default/png",
+          "description": "Image column 'png' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "png"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "RenderedText",
+  "description": "This dataset has been created by Stability AI and LAION.\nThis dataset contains 12 million 1024x1024 images of handwritten text written on a digital 3D sheet of paper generated using Blender geometry nodes and rendered using Blender Cycles. The text has varying font size, color, and rotation, and the paper was rendered under random lighting conditions.\nNote that, the first 10 million examples are in the root folder of this dataset repository and the remaining 2 million are in ./remaining (due\u2026 See the full description on the dataset page: https://huggingface.co/datasets/wendlerc/RenderedText.",
+  "alternateName": [
+    "wendlerc/RenderedText"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Chris Wendler",
+    "url": "https://huggingface.co/wendlerc"
+  },
+  "keywords": [
+    "text-to-image",
+    "image-to-text",
+    "English",
+    "10M - 100M",
+    "webdataset",
+    "Image",
+    "Text",
+    "Datasets",
+    "WebDataset",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "OCR",
+    "blender",
+    "LAION",
+    "Stability"
+  ],
+  "url": "https://huggingface.co/datasets/wendlerc/RenderedText"
+}

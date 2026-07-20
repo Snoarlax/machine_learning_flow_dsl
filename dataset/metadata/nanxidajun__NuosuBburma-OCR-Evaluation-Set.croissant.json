@@ -1,0 +1,182 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/nanxidajun/NuosuBburma-OCR-Evaluation-Set/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "nanxidajun/NuosuBburma-OCR-Evaluation-Set - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "NuosuBburma-OCR-Evaluation-Set",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tNuosuBburma OCR Evaluation Set\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u89c4\u8303\u5f5d\u6587 OCR \u8bc4\u4f30\u96c6\n\t\n\n\n\u7528\u4e8e\u89c4\u8303\u5f5d\u6587\uff08NuosuBburma\uff09\u7684\u6a21\u578b\u6027\u80fd\u8bc4\u4f30\u4e0e\u9519\u8bef\u5206\u6790\u3002\n\u5185\u5bb9\u6db5\u76d6\u7eaf\u5f5d\u6587\u3001\u5f5d\u6c49\u6df7\u6392\u53ca\u5c11\u91cf\u542b\u62c9\u4e01\u5b57\u6bcd\u7684\u6df7\u6392\u6587\u672c\uff1b\u573a\u666f\u8986\u76d6\u4e66\u7c4d\u3001\u624b\u5199\u3001\u5c4f\u5e55\u548c\u5b9e\u62cd\u3002\n\u771f\u5b9e\u6027\u58f0\u660e\uff1a\u5168\u90e8\u8bc4\u4f30\u6837\u672c\u6765\u81ea\u771f\u5b9e\u626b\u63cf\u6216\u5b9e\u9645\u62cd\u6444\uff0c\u4e0d\u542b\u5408\u6210\u8bc4\u4f30\u6570\u636e\u3002\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u8bc4\u4f30\u4efb\u52a1\n\t\n\n\u8f93\u5165\u4e3a\u5355\u5f20\u5305\u542b\u89c4\u8303\u5f5d\u6587\u3001\u5f5d\u6c49\u6df7\u6392\u53ca\u5c11\u91cf\u62c9\u4e01\u5b57\u6bcd\u3001\u6570\u5b57\u6216\u6807\u70b9\u7684\u56fe\u50cf\u3002\u6a21\u578b\u6309\u7167\u56fe\u50cf\u4e2d\u7684\u89c6\u89c9\u9605\u8bfb\u987a\u5e8f\u8f6c\u5199\u53ef\u89c1\u6587\u5b57\uff0c\u4fdd\u7559\u5fc5\u8981\u7684\u884c\u7ed3\u6784\u548c\u539f\u6709\u5b57\u7b26\uff0c\u4e0d\u8fdb\u884c\u7ffb\u8bd1\u3001\u6539\u5199\u6216\u6587\u672c\u8865\u5168\u3002\u8bc4\u4f30\u91cd\u70b9\u662f\u590d\u6742\u7248\u5f0f\u3001\u6df7\u6392\u6587\u5b57\u548c\u771f\u5b9e\u62cd\u6444\u5e72\u6270\u6761\u4ef6\u4e0b\u7684\u6587\u5b57\u8bc6\u522b\u80fd\u529b\u3002\n\n\t\n\t\t\n\t\n\t\n\t\t\u5728\u7ebf\u53ef\u89c6\u5316\n\t\n\n\u67e5\u770b\u8bc4\u4f30\u96c6\u5206\u5e03\u4e0e\u56fe\u50cf\u2014\u6807\u51c6\u7b54\u6848\u5bf9\u7167\n\n\t\n\t\t\n\t\n\t\n\t\t\u5185\u5bb9\u7edf\u8ba1\n\t\n\n\n\t\n\t\t\n\u9879\u76ee\n\u6570\u91cf\n\n\n\t\t\n\u6837\u672c / \u56fe\u7247\n1030 / 1030\n\n\n\u6587\u6863\u9875 / OCR \u5b9e\u4f8b\n519 / 511\n\n\n\t\n\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u56fe\u50cf\u7c7b\u522b\n\t\n\n\n\t\n\t\t\n\u7c7b\u522b\n\u6570\u636e\u5f62\u6001\n\u4e3b\u8981\u5e72\u6270\n\u8bc4\u4f30\u91cd\u70b9\u2026 See the full description on the dataset page: https://huggingface.co/datasets/nanxidajun/NuosuBburma-OCR-Evaluation-Set.",
+  "alternateName": [
+    "nanxidajun/NuosuBburma-OCR-Evaluation-Set",
+    "NuosuBburma OCR Evaluation Set"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "NanxDajun",
+    "url": "https://huggingface.co/nanxidajun"
+  },
+  "keywords": [
+    "image-to-text",
+    "Nuosu",
+    "Chinese",
+    "other",
+    "1K - 10K",
+    "imagefolder",
+    "Image",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "OCR",
+    "Nuosu",
+    "Yi",
+    "Chinese",
+    "evaluation",
+    "PaddleOCR-VL"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/nanxidajun/NuosuBburma-OCR-Evaluation-Set"
+}

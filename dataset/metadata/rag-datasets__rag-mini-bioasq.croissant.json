@@ -1,0 +1,313 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/rag-datasets/rag-mini-bioasq/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-question-answer-passages",
+      "name": "parquet-files-for-config-question-answer-passages",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "question-answer-passages/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-text-corpus",
+      "name": "parquet-files-for-config-text-corpus",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "text-corpus/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "question-answer-passages_splits/split_name"
+      },
+      "@id": "question-answer-passages_splits",
+      "name": "question-answer-passages_splits",
+      "description": "Splits for the question-answer-passages config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "question-answer-passages_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "question-answer-passages_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "question-answer-passages",
+      "name": "question-answer-passages",
+      "description": "rag-datasets/rag-mini-bioasq - 'question-answer-passages' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "question-answer-passages/split",
+          "name": "question-answer-passages/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-question-answer-passages"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "question\\-answer\\-passages/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "question-answer-passages_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "question-answer-passages/question",
+          "name": "question-answer-passages/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-question-answer-passages"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "question-answer-passages/answer",
+          "name": "question-answer-passages/answer",
+          "description": "Column 'answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-question-answer-passages"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "question-answer-passages/relevant_passage_ids",
+          "name": "question-answer-passages/relevant_passage_ids",
+          "description": "Column 'relevant_passage_ids' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-question-answer-passages"
+            },
+            "extract": {
+              "column": "relevant_passage_ids"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "question-answer-passages/id",
+          "name": "question-answer-passages/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-question-answer-passages"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "text-corpus_splits/split_name"
+      },
+      "@id": "text-corpus_splits",
+      "name": "text-corpus_splits",
+      "description": "Splits for the text-corpus config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text-corpus_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "text-corpus_splits/split_name": "passages"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "text-corpus",
+      "name": "text-corpus",
+      "description": "rag-datasets/rag-mini-bioasq - 'text-corpus' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text-corpus/split",
+          "name": "text-corpus/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-corpus"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "text\\-corpus/(?:partial-)?(passages)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "text-corpus_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-corpus/passage",
+          "name": "text-corpus/passage",
+          "description": "Column 'passage' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-corpus"
+            },
+            "extract": {
+              "column": "passage"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-corpus/id",
+          "name": "text-corpus/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-corpus"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "rag-mini-bioasq",
+  "description": "See here for an updated version without nans in text-corpus.\nIn this huggingface discussion you can share what you used the dataset for.\nDerives from http://participants-area.bioasq.org/Tasks/11b/trainingDataset/ we generated our own subset using generate.py.\n",
+  "alternateName": [
+    "rag-datasets/rag-mini-bioasq"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "RAG Datasets",
+    "url": "https://huggingface.co/rag-datasets"
+  },
+  "keywords": [
+    "question-answering",
+    "sentence-similarity",
+    "English",
+    "cc-by-2.5",
+    "10K - 100K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "rag",
+    "dpr",
+    "information-retrieval",
+    "question-answering",
+    "biomedical"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-2.5/",
+  "url": "https://huggingface.co/datasets/rag-datasets/rag-mini-bioasq"
+}

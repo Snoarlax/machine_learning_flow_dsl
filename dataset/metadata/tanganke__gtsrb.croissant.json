@@ -1,0 +1,209 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tanganke/gtsrb/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "test"
+        },
+        {
+          "default_splits/split_name": "contrast"
+        },
+        {
+          "default_splits/split_name": "gaussian_noise"
+        },
+        {
+          "default_splits/split_name": "impulse_noise"
+        },
+        {
+          "default_splits/split_name": "jpeg_compression"
+        },
+        {
+          "default_splits/split_name": "motion_blur"
+        },
+        {
+          "default_splits/split_name": "pixelate"
+        },
+        {
+          "default_splits/split_name": "spatter"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "tanganke/gtsrb - 'default' subset\n\nAdditional information:\n- 9 splits: train, test, contrast, gaussian_noise, impulse_noise, jpeg_compression, motion_blur, pixelate, spatter",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|test|contrast|gaussian_noise|impulse_noise|jpeg_compression|motion_blur|pixelate|spatter)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nred and white circle 20 kph speed limit (0), red and white circle 30 kph speed limit (1), red and white circle 50 kph speed limit (2), red and white circle 60 kph speed limit (3), red and white circle 70 kph speed limit (4), red and white circle 80 kph speed limit (5), end / de-restriction of 80 kph speed limit (6), red and white circle 100 kph speed limit (7), red and white circle 120 kph speed limit (8), red and white circle red car and black car no passing (9), red and white circle red truck and black car no passing (10), red and white triangle road intersection warning (11), white and yellow diamond priority road (12), red and white upside down triangle yield right-of-way (13), stop (14), empty red and white circle (15), red and white circle no truck entry (16), red circle with white horizonal stripe no entry (17), red and white triangle with exclamation mark warning (18), red and white triangle with black left curve approaching warning (19), red and white triangle with black right curve approaching warning (20), red and white triangle with black double curve approaching warning (21), red and white triangle rough / bumpy road warning (22), red and white triangle car skidding / slipping warning (23), red and white triangle with merging / narrow lanes warning (24), red and white triangle with person digging / construction / road work warning (25), red and white triangle with traffic light approaching warning (26), red and white triangle with person walking warning (27), red and white triangle with child and person walking warning (28), red and white triangle with bicyle warning (29), red and white triangle with snowflake / ice warning (30), red and white triangle with deer warning (31), white circle with gray strike bar no speed limit (32), blue circle with white right turn arrow mandatory (33), blue circle with white left turn arrow mandatory (34), blue circle with white forward arrow mandatory (35), blue circle with white forward or right turn arrow mandatory (36), blue circle with white forward or left turn arrow mandatory (37), blue circle with white keep right arrow mandatory (38), blue circle with white keep left arrow mandatory (39), blue circle with white arrows indicating a traffic circle (40), white circle with gray strike bar indicating no passing for cars has ended (41), white circle with gray strike bar indicating no passing for trucks has ended (42)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "gtsrb",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for German Traffic Sign Recognition Benchmark\n\t\n\nThis dataset contains images of 43 classes of traffic signs. It is intended for developing and benchmarking traffic sign recognition systems.\n\n\t\n\t\t\n\t\tDataset Details\n\t\n\n\n\t\n\t\t\n\t\tDataset Description\n\t\n\nThe German Traffic Sign Recognition Benchmark (GTSRB) is a multi-class classification dataset featuring 43 classes of traffic signs. \nThe images were cropped from a larger set of images to focus on the traffic sign and eliminate\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tanganke/gtsrb.",
+  "alternateName": [
+    "tanganke/gtsrb"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Anke Tang",
+    "url": "https://huggingface.co/tanganke"
+  },
+  "keywords": [
+    "image-classification",
+    "English",
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2310.02575",
+    "arxiv:2312.06173",
+    "arxiv:2402.00433",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/tanganke/gtsrb"
+}

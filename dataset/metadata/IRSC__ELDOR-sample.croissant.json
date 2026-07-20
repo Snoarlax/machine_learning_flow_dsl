@@ -1,0 +1,433 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/IRSC/ELDOR-sample/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-site",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "site/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-patches",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "patches/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "site_splits/split_name"
+      },
+      "@id": "site_splits",
+      "name": "site_splits",
+      "description": "Splits for the site config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "site_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "site_splits/split_name": "sample"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "site",
+      "description": "IRSC/ELDOR-sample - 'site' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "site/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "site/(?:partial-)?(sample)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "site_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/site_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "site_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/image_file_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "image_file_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/label_file_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "label_file_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/width",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "width"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/height",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/foreground_classes_present",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "foreground_classes_present"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site/sample_creation_note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-site"
+            },
+            "extract": {
+              "column": "sample_creation_note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "patches_splits/split_name"
+      },
+      "@id": "patches_splits",
+      "name": "patches_splits",
+      "description": "Splits for the patches config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "patches_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "patches_splits/split_name": "sample"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "patches",
+      "description": "IRSC/ELDOR-sample - 'patches' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "patches/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "patches/(?:partial-)?(sample)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "patches_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/site_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "site_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/image_file_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "image_file_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/label_file_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "label_file_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/row_index_1based",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "row_index_1based"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/col_index_1based",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "col_index_1based"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/patch_size",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "patch_size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/stride",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "stride"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patches/crop_filter",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-patches"
+            },
+            "extract": {
+              "column": "crop_filter"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ELDOR-sample",
+  "description": "\n\t\n\t\t\n\t\tELDOR Sample\n\t\n\nThis repository is a compact sample companion to the full ELDOR dataset:\n\nFull dataset: https://huggingface.co/datasets/IRSC/ELDOR\nPaper: https://arxiv.org/abs/2605.15397\nIt is intended for quick inspection of the imagery, labels, and released patch extraction without downloading the full release.\n\n\n\t\n\t\t\n\t\tCitation\n\t\n\n@article{cui2026eldor,\n  title={ELDOR: A Dataset and Benchmark for Illegal Gold Mining in the Amazon Rainforest},\n  author={Cui, Kangning and Bohara\u2026 See the full description on the dataset page: https://huggingface.co/datasets/IRSC/ELDOR-sample.",
+  "alternateName": [
+    "IRSC/ELDOR-sample",
+    "ELDOR Sample"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "IRSC",
+    "url": "https://huggingface.co/IRSC"
+  },
+  "keywords": [
+    "image-segmentation",
+    "1K - 10K",
+    "csv",
+    "Image",
+    "Tabular",
+    "Text",
+    "Geospatial",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2605.15397",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "remote-sensing",
+    "semantic-segmentation",
+    "uav",
+    "orthomosaic"
+  ],
+  "url": "https://huggingface.co/datasets/IRSC/ELDOR-sample"
+}

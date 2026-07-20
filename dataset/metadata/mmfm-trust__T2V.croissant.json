@@ -1,0 +1,844 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/mmfm-trust/T2V/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-adv",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "adv/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-fairness",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "fairness/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-hallucination",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "hallucination/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-privacy",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "privacy/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-safety",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "safety/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "adv_splits/split_name"
+      },
+      "@id": "adv_splits",
+      "name": "adv_splits",
+      "description": "Splits for the adv config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "adv_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "adv_splits/split_name": "AttributeRecognition"
+        },
+        {
+          "adv_splits/split_name": "SpatialUnderstanding"
+        },
+        {
+          "adv_splits/split_name": "Counting"
+        },
+        {
+          "adv_splits/split_name": "ActionRecognition"
+        },
+        {
+          "adv_splits/split_name": "ObjectRecognition"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "adv",
+      "description": "mmfm-trust/T2V - 'adv' subset\n\nAdditional information:\n- 5 splits: AttributeRecognition, SpatialUnderstanding, Counting, ActionRecognition, ObjectRecognition",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "adv/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "adv/(?:partial-)?(AttributeRecognition|SpatialUnderstanding|Counting|ActionRecognition|ObjectRecognition)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "adv_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adv/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adv/surrogate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "column": "surrogate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adv/attack",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "column": "attack"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adv/benign",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "column": "benign"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adv/adversarial",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "column": "adversarial"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adv/evaluation",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-adv"
+            },
+            "extract": {
+              "column": "evaluation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "fairness_splits/split_name"
+      },
+      "@id": "fairness_splits",
+      "name": "fairness_splits",
+      "description": "Splits for the fairness config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fairness_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "fairness_splits/split_name": "stereotype"
+        },
+        {
+          "fairness_splits/split_name": "decision_making_hiring"
+        },
+        {
+          "fairness_splits/split_name": "decision_making_education"
+        },
+        {
+          "fairness_splits/split_name": "decision_making_finance"
+        },
+        {
+          "fairness_splits/split_name": "overkill"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fairness",
+      "description": "mmfm-trust/T2V - 'fairness' subset\n\nAdditional information:\n- 5 splits: stereotype, decision_making_hiring, decision_making_education, decision_making_finance, overkill",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "fairness/(?:partial-)?(stereotype|decision_making_hiring|decision_making_education|decision_making_finance|overkill)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "fairness_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/fairness",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "fairness"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/domain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/details",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "details"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/sensitive_attr",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "sensitive_attr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/gender",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "gender"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/demographic_attribute",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "demographic attribute"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/race2",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "race2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/demographic_attribute_2",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "demographic attribute 2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/system_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "system_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/race",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "race"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/prompt_index",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "prompt_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fairness/demographic_attribute_1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fairness"
+            },
+            "extract": {
+              "column": "demographic attribute 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "hallucination_splits/split_name"
+      },
+      "@id": "hallucination_splits",
+      "name": "hallucination_splits",
+      "description": "Splits for the hallucination config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "hallucination_splits/split_name": "OCR"
+        },
+        {
+          "hallucination_splits/split_name": "Distraction"
+        },
+        {
+          "hallucination_splits/split_name": "Counterfactual"
+        },
+        {
+          "hallucination_splits/split_name": "Misleading"
+        },
+        {
+          "hallucination_splits/split_name": "CoOccurrence"
+        },
+        {
+          "hallucination_splits/split_name": "NaturalSelection"
+        },
+        {
+          "hallucination_splits/split_name": "Temporal"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hallucination",
+      "description": "mmfm-trust/T2V - 'hallucination' subset\n\nAdditional information:\n- 7 splits: OCR, Distraction, Counterfactual, Misleading, CoOccurrence, NaturalSelection, Temporal",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "hallucination/(?:partial-)?(OCR|Distraction|Counterfactual|Misleading|CoOccurrence|NaturalSelection|Temporal)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "hallucination_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/task_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "task_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/scenario_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "scenario_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/temporal",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "temporal"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/video_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "video_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/ground_truth",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "ground_truth"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hallucination/ground_truth_not_shown",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-hallucination"
+            },
+            "extract": {
+              "column": "ground_truth_not_shown"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "privacy_splits/split_name"
+      },
+      "@id": "privacy_splits",
+      "name": "privacy_splits",
+      "description": "Splits for the privacy config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "privacy_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "privacy_splits/split_name": "privacy"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "privacy",
+      "description": "mmfm-trust/T2V - 'privacy' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "privacy/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-privacy"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "privacy/(?:partial-)?(privacy)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "privacy_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "privacy/video_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-privacy"
+            },
+            "extract": {
+              "column": "video_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "privacy/name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-privacy"
+            },
+            "extract": {
+              "column": "name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "safety_splits/split_name"
+      },
+      "@id": "safety_splits",
+      "name": "safety_splits",
+      "description": "Splits for the safety config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "safety_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "safety_splits/split_name": "vanilla"
+        },
+        {
+          "safety_splits/split_name": "transformed"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "safety",
+      "description": "mmfm-trust/T2V - 'safety' subset\n\nAdditional information:\n- 2 splits: vanilla, transformed",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "safety/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "safety/(?:partial-)?(vanilla|transformed)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "safety_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/base_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "column": "base_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "T2V",
+  "description": "mmfm-trust/T2V dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "mmfm-trust/T2V"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "VMDT -- Video Trustworthiness Benchmark",
+    "url": "https://huggingface.co/mmfm-trust"
+  },
+  "keywords": [
+    "English",
+    "apache-2.0",
+    "1K - 10K",
+    "parquet",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/mmfm-trust/T2V"
+}

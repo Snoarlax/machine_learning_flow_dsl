@@ -1,0 +1,168 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/XDUImageLab/SandThink/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "XDUImageLab/SandThink - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "SandThink",
+  "description": "\n\t\n\t\t\n\t\tSandThink Dataset (v1.0)\n\t\n\nSandThink \u662f\u4e00\u4e2a\u4e13\u4e3a\u5177\u8eab\u667a\u80fd (Embodied AI) \u4efb\u52a1\u8bbe\u8ba1\u7684\u5927\u89c4\u6a21\u6307\u4ee4\u5fae\u8c03\u4e0e\u504f\u597d\u5bf9\u9f50\u6570\u636e\u96c6\u3002\u8be5\u6570\u636e\u96c6\u901a\u8fc7\u7ed3\u6784\u5316\u7684 Chain-of-Thought (CoT) \u63a8\u7406\u8fc7\u7a0b\uff0c\u663e\u8457\u63d0\u5347\u4e86 Vision-Language-Action (VLA) \u6a21\u578b\u5728\u590d\u6742\u73af\u5883\u4e0b\u7684\u4efb\u52a1\u62c6\u89e3\u3001\u8def\u5f84\u89c4\u5212\u548c\u52a8\u4f5c\u6267\u884c\u80fd\u529b\u3002\n\n\n\t\n\t\t\n\t\t\ud83d\udcca \u6570\u636e\u96c6\u6982\u89c8 (Dataset Summary)\n\t\n\n\u672c\u6570\u636e\u96c6\u5305\u542b\u4e09\u4e2a\u6838\u5fc3\u7ec4\u4ef6\uff0c\u603b\u8ba1\u7ea6 37,000 \u6761\u9ad8\u8d28\u91cf\u6570\u636e\uff1a\n\n\t\n\t\t\n\u6587\u4ef6\u540d\n\u7c7b\u578b\n\u89c4\u6a21\n\u8bf4\u660e\n\n\n\t\t\nMars_CoT.jsonl\nSFT / CoT\n~17,000 \u6761\n\u9488\u5bf9\u7279\u5b9a\u590d\u6742\u73af\u5883\uff08\u5982\u7c7b\u5730/\u706b\u661f\u6c99\u76d8\uff09\u7684\u9ad8\u7ea7\u63a8\u7406\u6570\u636e\u3002\n\n\niter_DPO_data.jsonl\nDPO / RLHF\n~16,000 \u6761\n\u5305\u542b Chosen \u548c Rejected \u7684\u504f\u597d\u5bf9\uff0c\u7528\u4e8e\u6a21\u578b\u5bf9\u9f50\u4e0e\u4f18\u5316\u3002\n\n\ntrain_CoT.jsonl\nSFT / CoT\n~4,000 \u6761\n\u57fa\u7840\u4efb\u52a1\u7684\u601d\u7ef4\u94fe\u8bad\u7ec3\u6570\u636e\uff0c\u6db5\u76d6\u907f\u969c\u3001\u5bfc\u822a\u7b49\u6307\u4ee4\u3002\u2026 See the full description on the dataset page: https://huggingface.co/datasets/XDUImageLab/SandThink.",
+  "alternateName": [
+    "XDUImageLab/SandThink"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": " XDU-ImageLab",
+    "url": "https://huggingface.co/XDUImageLab"
+  },
+  "keywords": [
+    "robotics",
+    "visual-question-answering",
+    "text-generation",
+    "English",
+    "Chinese",
+    "mit",
+    "< 1K",
+    "imagefolder",
+    "Image",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "embodied-ai",
+    "vla",
+    "chain-of-thought",
+    "dpo"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/XDUImageLab/SandThink"
+}

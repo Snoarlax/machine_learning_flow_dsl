@@ -1,0 +1,373 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tianyang/repobench_python_v1.1/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "cross_file_first"
+        },
+        {
+          "default_splits/split_name": "cross_file_random"
+        },
+        {
+          "default_splits/split_name": "in_file"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "tianyang/repobench_python_v1.1 - 'default' subset\n\nAdditional information:\n- 3 splits: cross_file_first, cross_file_random, in_file",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(cross_file_first|cross_file_random|in_file)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/repo_name",
+          "name": "default/repo_name",
+          "description": "Column 'repo_name' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "repo_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/file_path",
+          "name": "default/file_path",
+          "description": "Column 'file_path' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "file_path"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/context",
+          "name": "default/context",
+          "description": "Column 'context' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/context/identifier",
+              "name": "default/context/identifier",
+              "description": "Column 'context' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "context"
+                },
+                "transform": {
+                  "jsonPath": "identifier"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/context/path",
+              "name": "default/context/path",
+              "description": "Column 'context' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "context"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/context/snippet",
+              "name": "default/context/snippet",
+              "description": "Column 'context' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "context"
+                },
+                "transform": {
+                  "jsonPath": "snippet"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/import_statement",
+          "name": "default/import_statement",
+          "description": "Column 'import_statement' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "import_statement"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/token_num",
+          "name": "default/token_num",
+          "description": "Column 'token_num' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "token_num"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/cropped_code",
+          "name": "default/cropped_code",
+          "description": "Column 'cropped_code' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "cropped_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/all_code",
+          "name": "default/all_code",
+          "description": "Column 'all_code' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "all_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/next_line",
+          "name": "default/next_line",
+          "description": "Column 'next_line' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "next_line"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/gold_snippet_index",
+          "name": "default/gold_snippet_index",
+          "description": "Column 'gold_snippet_index' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "gold_snippet_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/created_at",
+          "name": "default/created_at",
+          "description": "Column 'created_at' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "created_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/level",
+          "name": "default/level",
+          "description": "Column 'level' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "level"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "repobench_python_v1.1",
+  "description": "\n\t\n\t\t\n\t\tRepoBench v1.1 (Python)\n\t\n\n\n\t\n\t\t\n\t\tIntroduction\n\t\n\nThis dataset presents the Python portion of RepoBench v1.1 (ICLR 2024). The data encompasses a collection from GitHub, spanning the period from October 6th to December 31st, 2023. With a commitment to data integrity, we've implemented a deduplication process based on file content against the Stack v2 dataset (coming soon), aiming to mitigate data leakage and memorization concerns.\n\n\t\n\t\t\n\t\n\t\n\t\tResources and Links\n\t\n\n\nPaper\nGitHub\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tianyang/repobench_python_v1.1.",
+  "alternateName": [
+    "tianyang/repobench_python_v1.1"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Tianyang Liu",
+    "url": "https://huggingface.co/tianyang"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "cc",
+    "10K - 100K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2306.03091",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "code"
+  ],
+  "license": "https://choosealicense.com/licenses/cc/",
+  "url": "https://huggingface.co/datasets/tianyang/repobench_python_v1.1"
+}

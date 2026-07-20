@@ -1,0 +1,393 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-additional_data",
+      "name": "parquet-files-for-config-additional_data",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "additional_data/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-main_data",
+      "name": "parquet-files-for-config-main_data",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "main_data/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "additional_data_splits/split_name"
+      },
+      "@id": "additional_data_splits",
+      "name": "additional_data_splits",
+      "description": "Splits for the additional_data config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "additional_data_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "additional_data_splits/split_name": "train"
+        },
+        {
+          "additional_data_splits/split_name": "dev"
+        },
+        {
+          "additional_data_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "additional_data",
+      "name": "additional_data",
+      "description": "abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k - 'additional_data' subset\n\nAdditional information:\n- 3 splits: train, dev, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "additional_data/split",
+          "name": "additional_data/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional_data"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "additional_data/(?:partial-)?(train|dev|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "additional_data_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional_data/text",
+          "name": "additional_data/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional_data"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "additional_data/label",
+          "name": "additional_data/label",
+          "description": "Column 'label' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-additional_data"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "main_data_splits/split_name"
+      },
+      "@id": "main_data_splits",
+      "name": "main_data_splits",
+      "description": "Splits for the main_data config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main_data_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "main_data_splits/split_name": "base"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "main_data",
+      "name": "main_data",
+      "description": "abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k - 'main_data' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/split",
+          "name": "main_data/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "main_data/(?:partial-)?(base)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "main_data_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/id",
+          "name": "main_data/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/game",
+          "name": "main_data/game",
+          "description": "Column 'game' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "game"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/review",
+          "name": "main_data/review",
+          "description": "Column 'review' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "review"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/author_playtime_at_review",
+          "name": "main_data/author_playtime_at_review",
+          "description": "Column 'author_playtime_at_review' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "author_playtime_at_review"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/voted_up",
+          "name": "main_data/voted_up",
+          "description": "Column 'voted_up' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "voted_up"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/votes_up",
+          "name": "main_data/votes_up",
+          "description": "Column 'votes_up' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "votes_up"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/votes_funny",
+          "name": "main_data/votes_funny",
+          "description": "Column 'votes_funny' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "votes_funny"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main_data/constructive",
+          "name": "main_data/constructive",
+          "description": "Column 'constructive' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main_data"
+            },
+            "extract": {
+              "column": "constructive"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "steam-reviews-constructiveness-binary-label-annotations-1.5k",
+  "description": "\n\n\n    \n\n\n\n\n\n\n\n    1.5K Steam Reviews Binary Labeled for Constructiveness\n\n\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThis dataset contains 1,461 Steam reviews from 10 of the most reviewed games. Each game has about the same amount of reviews. Each review is annotated with a binary label indicating whether the review is constructive or not. The dataset is designed to support tasks related to text classification, particularly constructiveness detection tasks in the gaming domain.\n\nAlso available as\u2026 See the full description on the dataset page: https://huggingface.co/datasets/abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k.",
+  "alternateName": [
+    "abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k",
+    "1.5K Steam Reviews Binary Labeled for Constructiveness"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Samuel Bullard",
+    "url": "https://huggingface.co/abullard1"
+  },
+  "keywords": [
+    "text-classification",
+    "expert-generated",
+    "found",
+    "monolingual",
+    "extended",
+    "English",
+    "mit",
+    "1K - 10K",
+    "csv",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "gaming",
+    "annotations",
+    "binary",
+    "classification",
+    "labels",
+    "steam",
+    "reviews",
+    "steam-reviews",
+    "BERT",
+    "ROBERTA",
+    "constructiveness",
+    "constructivity",
+    "sentiment-analysis",
+    "nlp"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k"
+}

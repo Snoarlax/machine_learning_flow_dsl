@@ -1,0 +1,320 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b-Logprob/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-stage1",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "stage1/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-stage2",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "stage2/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "stage1_splits/split_name"
+      },
+      "@id": "stage1_splits",
+      "name": "stage1_splits",
+      "description": "Splits for the stage1 config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "stage1_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "stage1_splits/split_name": "math"
+        },
+        {
+          "stage1_splits/split_name": "code"
+        },
+        {
+          "stage1_splits/split_name": "science"
+        },
+        {
+          "stage1_splits/split_name": "instruction_following"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "stage1",
+      "description": "Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b-Logprob - 'stage1' subset\n\nAdditional information:\n- 4 splits: math, code, science, instruction_following",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "stage1/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage1"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "stage1/(?:partial-)?(math|code|science|instruction_following)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "stage1_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "stage1/sample_uuid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage1"
+            },
+            "extract": {
+              "column": "sample_uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "stage1/token_ids",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage1"
+            },
+            "extract": {
+              "column": "token_ids"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "stage1/logprobs",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage1"
+            },
+            "extract": {
+              "column": "logprobs"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "stage2_splits/split_name"
+      },
+      "@id": "stage2_splits",
+      "name": "stage2_splits",
+      "description": "Splits for the stage2 config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "stage2_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "stage2_splits/split_name": "math"
+        },
+        {
+          "stage2_splits/split_name": "code"
+        },
+        {
+          "stage2_splits/split_name": "science"
+        },
+        {
+          "stage2_splits/split_name": "instruction_following"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "stage2",
+      "description": "Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b-Logprob - 'stage2' subset\n\nAdditional information:\n- 4 splits: math, code, science, instruction_following",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "stage2/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage2"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "stage2/(?:partial-)?(math|code|science|instruction_following)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "stage2_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "stage2/sample_uuid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage2"
+            },
+            "extract": {
+              "column": "sample_uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "stage2/token_ids",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage2"
+            },
+            "extract": {
+              "column": "token_ids"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "stage2/logprobs",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-stage2"
+            },
+            "extract": {
+              "column": "logprobs"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Superior-Reasoning-SFT-gpt-oss-120b-Logprob",
+  "description": "\n\t\n\t\t\n\t\tSuperior-Reasoning-SFT-gpt-oss-120b-Logprob\n\t\n\n\n\n\n\n\u00a0\n\n\u00a0\n\u00a0\n\u00a0\n\u00a0\n\n\t\n\t\t\n\t\n\t\n\t\t\ud83d\ude80 Overview\n\t\n\nThis dataset contains the token-level log-probabilities generated by the teacher model (gpt-oss-120b) for the reasoning samples in the main Superior-Reasoning-SFT-gpt-oss-120b Dataset.\n\n\t\n\t\n\t\n\t\t\ud83d\udd17 Relationship to Main Dataset\n\t\n\nThis dataset is a companion to the main Superior-Reasoning-SFT-gpt-oss-120bdataset. Records are linked via a unique sample_uuid.\n\nMain Dataset: Contains the text (prompts\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b-Logprob.",
+  "alternateName": [
+    "Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b-Logprob"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Alibaba Cloud Apsara Lab ",
+    "url": "https://huggingface.co/Alibaba-Apsara"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "cc-by-4.0",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "arxiv:2601.09088",
+    "arxiv:2512.20908",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "code",
+    "math",
+    "scientific-qa",
+    "instruction-following",
+    "reasoning",
+    "thinking",
+    "gpt-oss-120b",
+    "distill"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b-Logprob"
+}

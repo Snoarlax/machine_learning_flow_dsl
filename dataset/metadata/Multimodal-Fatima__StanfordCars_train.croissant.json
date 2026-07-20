@@ -1,0 +1,476 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Multimodal-Fatima/StanfordCars_train/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "Multimodal-Fatima/StanfordCars_train - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nam general hummer suv 2000 (0), acura rl sedan 2012 (1), acura tl sedan 2012 (2), acura tl type-s 2008 (3), acura tsx sedan 2012 (4), acura integra type r 2001 (5), acura zdx hatchback 2012 (6), aston martin v8 vantage convertible 2012 (7), aston martin v8 vantage coupe 2012 (8), aston martin virage convertible 2012 (9), aston martin virage coupe 2012 (10), audi rs 4 convertible 2008 (11), audi a5 coupe 2012 (12), audi tts coupe 2012 (13), audi r8 coupe 2012 (14), audi v8 sedan 1994 (15), audi 100 sedan 1994 (16), audi 100 wagon 1994 (17), audi tt hatchback 2011 (18), audi s6 sedan 2011 (19), audi s5 convertible 2012 (20), audi s5 coupe 2012 (21), audi s4 sedan 2012 (22), audi s4 sedan 2007 (23), audi tt rs coupe 2012 (24), bmw activehybrid 5 sedan 2012 (25), bmw 1 series convertible 2012 (26), bmw 1 series coupe 2012 (27), bmw 3 series sedan 2012 (28), bmw 3 series wagon 2012 (29), bmw 6 series convertible 2007 (30), bmw x5 suv 2007 (31), bmw x6 suv 2012 (32), bmw m3 coupe 2012 (33), bmw m5 sedan 2010 (34), bmw m6 convertible 2010 (35), bmw x3 suv 2012 (36), bmw z4 convertible 2012 (37), bentley continental supersports conv. convertible 2012 (38), bentley arnage sedan 2009 (39), bentley mulsanne sedan 2011 (40), bentley continental gt coupe 2012 (41), bentley continental gt coupe 2007 (42), bentley continental flying spur sedan 2007 (43), bugatti veyron 16.4 convertible 2009 (44), bugatti veyron 16.4 coupe 2009 (45), buick regal gs 2012 (46), buick rainier suv 2007 (47), buick verano sedan 2012 (48), buick enclave suv 2012 (49), cadillac cts-v sedan 2012 (50), cadillac srx suv 2012 (51), cadillac escalade ext crew cab 2007 (52), chevrolet silverado 1500 hybrid crew cab 2012 (53), chevrolet corvette convertible 2012 (54), chevrolet corvette zr1 2012 (55), chevrolet corvette ron fellows edition z06 2007 (56), chevrolet traverse suv 2012 (57), chevrolet camaro convertible 2012 (58), chevrolet hhr ss 2010 (59), chevrolet impala sedan 2007 (60), chevrolet tahoe hybrid suv 2012 (61), chevrolet sonic sedan 2012 (62), chevrolet express cargo van 2007 (63), chevrolet avalanche crew cab 2012 (64), chevrolet cobalt ss 2010 (65), chevrolet malibu hybrid sedan 2010 (66), chevrolet trailblazer ss 2009 (67), chevrolet silverado 2500hd regular cab 2012 (68), chevrolet silverado 1500 classic extended cab 2007 (69), chevrolet express van 2007 (70), chevrolet monte carlo coupe 2007 (71), chevrolet malibu sedan 2007 (72), chevrolet silverado 1500 extended cab 2012 (73), chevrolet silverado 1500 regular cab 2012 (74), chrysler aspen suv 2009 (75), chrysler sebring convertible 2010 (76), chrysler town and country minivan 2012 (77), chrysler 300 srt-8 2010 (78), chrysler crossfire convertible 2008 (79), chrysler pt cruiser convertible 2008 (80), daewoo nubira wagon 2002 (81), dodge caliber wagon 2012 (82), dodge caliber wagon 2007 (83), dodge caravan minivan 1997 (84), dodge ram pickup 3500 crew cab 2010 (85), dodge ram pickup 3500 quad cab 2009 (86), dodge sprinter cargo van 2009 (87), dodge journey suv 2012 (88), dodge dakota crew cab 2010 (89), dodge dakota club cab 2007 (90), dodge magnum wagon 2008 (91), dodge challenger srt8 2011 (92), dodge durango suv 2012 (93), dodge durango suv 2007 (94), dodge charger sedan 2012 (95), dodge charger srt-8 2009 (96), eagle talon hatchback 1998 (97), fiat 500 abarth 2012 (98), fiat 500 convertible 2012 (99), ferrari ff coupe 2012 (100), ferrari california convertible 2012 (101), ferrari 458 italia convertible 2012 (102), ferrari 458 italia coupe 2012 (103), fisker karma sedan 2012 (104), ford f-450 super duty crew cab 2012 (105), ford mustang convertible 2007 (106), ford freestar minivan 2007 (107), ford expedition el suv 2009 (108), ford edge suv 2012 (109), ford ranger supercab 2011 (110), ford gt coupe 2006 (111), ford f-150 regular cab 2012 (112), ford f-150 regular cab 2007 (113), ford focus sedan 2007 (114), ford e-series wagon van 2012 (115), ford fiesta sedan 2012 (116), gmc terrain suv 2012 (117), gmc savana van 2012 (118), gmc yukon hybrid suv 2012 (119), gmc acadia suv 2012 (120), gmc canyon extended cab 2012 (121), geo metro convertible 1993 (122), hummer h3t crew cab 2010 (123), hummer h2 sut crew cab 2009 (124), honda odyssey minivan 2012 (125), honda odyssey minivan 2007 (126), honda accord coupe 2012 (127), honda accord sedan 2012 (128), hyundai veloster hatchback 2012 (129), hyundai santa fe suv 2012 (130), hyundai tucson suv 2012 (131), hyundai veracruz suv 2012 (132), hyundai sonata hybrid sedan 2012 (133), hyundai elantra sedan 2007 (134), hyundai accent sedan 2012 (135), hyundai genesis sedan 2012 (136), hyundai sonata sedan 2012 (137), hyundai elantra touring hatchback 2012 (138), hyundai azera sedan 2012 (139), infiniti g coupe ipl 2012 (140), infiniti qx56 suv 2011 (141), isuzu ascender suv 2008 (142), jaguar xk xkr 2012 (143), jeep patriot suv 2012 (144), jeep wrangler suv 2012 (145), jeep liberty suv 2012 (146), jeep grand cherokee suv 2012 (147), jeep compass suv 2012 (148), lamborghini reventon coupe 2008 (149), lamborghini aventador coupe 2012 (150), lamborghini gallardo lp 570-4 superleggera 2012 (151), lamborghini diablo coupe 2001 (152), land rover range rover suv 2012 (153), land rover lr2 suv 2012 (154), lincoln town car sedan 2011 (155), mini cooper roadster convertible 2012 (156), maybach landaulet convertible 2012 (157), mazda tribute suv 2011 (158), mclaren mp4-12c coupe 2012 (159), mercedes-benz 300-class convertible 1993 (160), mercedes-benz c-class sedan 2012 (161), mercedes-benz sl-class coupe 2009 (162), mercedes-benz e-class sedan 2012 (163), mercedes-benz s-class sedan 2012 (164), mercedes-benz sprinter van 2012 (165), mitsubishi lancer sedan 2012 (166), nissan leaf hatchback 2012 (167), nissan nv passenger van 2012 (168), nissan juke hatchback 2012 (169), nissan 240sx coupe 1998 (170), plymouth neon coupe 1999 (171), porsche panamera sedan 2012 (172), ram c/v cargo van minivan 2012 (173), rolls-royce phantom drophead coupe convertible 2012 (174), rolls-royce ghost sedan 2012 (175), rolls-royce phantom sedan 2012 (176), scion xd hatchback 2012 (177), spyker c8 convertible 2009 (178), spyker c8 coupe 2009 (179), suzuki aerio sedan 2007 (180), suzuki kizashi sedan 2012 (181), suzuki sx4 hatchback 2012 (182), suzuki sx4 sedan 2012 (183), tesla model s sedan 2012 (184), toyota sequoia suv 2012 (185), toyota camry sedan 2012 (186), toyota corolla sedan 2012 (187), toyota 4runner suv 2012 (188), volkswagen golf hatchback 2012 (189), volkswagen golf hatchback 1991 (190), volkswagen beetle hatchback 2012 (191), volvo c30 hatchback 2012 (192), volvo 240 sedan 1993 (193), volvo xc90 suv 2007 (194), smart fortwo convertible 2012 (195)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id",
+          "name": "default/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14",
+          "name": "default/clip_tags_ViT_L_14",
+          "description": "Column 'clip_tags_ViT_L_14' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/LLM_Description_gpt3_downstream_tasks_ViT_L_14",
+          "name": "default/LLM_Description_gpt3_downstream_tasks_ViT_L_14",
+          "description": "Column 'LLM_Description_gpt3_downstream_tasks_ViT_L_14' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "LLM_Description_gpt3_downstream_tasks_ViT_L_14"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14",
+          "name": "default/LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14",
+          "description": "Column 'LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/blip_caption_beam_5",
+          "name": "default/blip_caption_beam_5",
+          "description": "Column 'blip_caption_beam_5' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "blip_caption_beam_5"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_ViT_L_14_text_davinci_003_full",
+          "name": "default/Attributes_ViT_L_14_text_davinci_003_full",
+          "description": "Column 'Attributes_ViT_L_14_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_ViT_L_14_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_ViT_L_14_text_davinci_003_stanfordcars",
+          "name": "default/Attributes_ViT_L_14_text_davinci_003_stanfordcars",
+          "description": "Column 'Attributes_ViT_L_14_text_davinci_003_stanfordcars' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_ViT_L_14_text_davinci_003_stanfordcars"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14_with_openai_classes",
+          "name": "default/clip_tags_ViT_L_14_with_openai_classes",
+          "description": "Column 'clip_tags_ViT_L_14_with_openai_classes' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14_with_openai_classes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14_wo_openai_classes",
+          "name": "default/clip_tags_ViT_L_14_wo_openai_classes",
+          "description": "Column 'clip_tags_ViT_L_14_wo_openai_classes' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14_wo_openai_classes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14_simple_specific",
+          "name": "default/clip_tags_ViT_L_14_simple_specific",
+          "description": "Column 'clip_tags_ViT_L_14_simple_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14_simple_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_L_14_ensemble_specific",
+          "name": "default/clip_tags_ViT_L_14_ensemble_specific",
+          "description": "Column 'clip_tags_ViT_L_14_ensemble_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_L_14_ensemble_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_B_16_simple_specific",
+          "name": "default/clip_tags_ViT_B_16_simple_specific",
+          "description": "Column 'clip_tags_ViT_B_16_simple_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_B_16_simple_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_B_16_ensemble_specific",
+          "name": "default/clip_tags_ViT_B_16_ensemble_specific",
+          "description": "Column 'clip_tags_ViT_B_16_ensemble_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_B_16_ensemble_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_ViT_B_32_ensemble_specific",
+          "name": "default/clip_tags_ViT_B_32_ensemble_specific",
+          "description": "Column 'clip_tags_ViT_B_32_ensemble_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_ViT_B_32_ensemble_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_ViT_B_16_descriptors_text_davinci_003_full",
+          "name": "default/Attributes_ViT_B_16_descriptors_text_davinci_003_full",
+          "description": "Column 'Attributes_ViT_B_16_descriptors_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_ViT_B_16_descriptors_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full",
+          "name": "default/Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full",
+          "description": "Column 'Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_LAION_ViT_H_14_2B_descriptors_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_LAION_ViT_H_14_2B_simple_specific",
+          "name": "default/clip_tags_LAION_ViT_H_14_2B_simple_specific",
+          "description": "Column 'clip_tags_LAION_ViT_H_14_2B_simple_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_LAION_ViT_H_14_2B_simple_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clip_tags_LAION_ViT_H_14_2B_ensemble_specific",
+          "name": "default/clip_tags_LAION_ViT_H_14_2B_ensemble_specific",
+          "description": "Column 'clip_tags_LAION_ViT_H_14_2B_ensemble_specific' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clip_tags_LAION_ViT_H_14_2B_ensemble_specific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/Attributes_ViT_L_14_descriptors_text_davinci_003_full",
+          "name": "default/Attributes_ViT_L_14_descriptors_text_davinci_003_full",
+          "description": "Column 'Attributes_ViT_L_14_descriptors_text_davinci_003_full' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "Attributes_ViT_L_14_descriptors_text_davinci_003_full"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "StanfordCars_train",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for \"StanfordCars_train\"\n\t\n\nMore Information needed\n",
+  "alternateName": [
+    "Multimodal-Fatima/StanfordCars_train"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "CV as NLP",
+    "url": "https://huggingface.co/Multimodal-Fatima"
+  },
+  "keywords": [
+    "1K - 10K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/Multimodal-Fatima/StanfordCars_train"
+}

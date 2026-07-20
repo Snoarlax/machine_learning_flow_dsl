@@ -1,0 +1,398 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/clinc/clinc_oos/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-imbalanced",
+      "name": "parquet-files-for-config-imbalanced",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "imbalanced/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-plus",
+      "name": "parquet-files-for-config-plus",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "plus/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-small",
+      "name": "parquet-files-for-config-small",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "small/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "imbalanced_splits/split_name"
+      },
+      "@id": "imbalanced_splits",
+      "name": "imbalanced_splits",
+      "description": "Splits for the imbalanced config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "imbalanced_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "imbalanced_splits/split_name": "train"
+        },
+        {
+          "imbalanced_splits/split_name": "validation"
+        },
+        {
+          "imbalanced_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "imbalanced",
+      "name": "imbalanced",
+      "description": "clinc/clinc_oos - 'imbalanced' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "imbalanced/split",
+          "name": "imbalanced/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-imbalanced"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "imbalanced/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "imbalanced_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "imbalanced/text",
+          "name": "imbalanced/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-imbalanced"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "imbalanced/intent",
+          "name": "imbalanced/intent",
+          "description": "ClassLabel column 'intent' from the Hugging Face parquet file.\nLabels:\nrestaurant_reviews (0), nutrition_info (1), account_blocked (2), oil_change_how (3), time (4), weather (5), redeem_rewards (6), interest_rate (7), gas_type (8), accept_reservations (9), smart_home (10), user_name (11), report_lost_card (12), repeat (13), whisper_mode (14), what_are_your_hobbies (15), order (16), jump_start (17), schedule_meeting (18), meeting_schedule (19), freeze_account (20), what_song (21), meaning_of_life (22), restaurant_reservation (23), traffic (24), make_call (25), text (26), bill_balance (27), improve_credit_score (28), change_language (29), no (30), measurement_conversion (31), timer (32), flip_coin (33), do_you_have_pets (34), balance (35), tell_joke (36), last_maintenance (37), exchange_rate (38), uber (39), car_rental (40), credit_limit (41), oos (42), shopping_list (43), expiration_date (44), routing (45), meal_suggestion (46), tire_change (47), todo_list (48), card_declined (49), rewards_balance (50), change_accent (51), vaccines (52), reminder_update (53), food_last (54), change_ai_name (55), bill_due (56), who_do_you_work_for (57), share_location (58), international_visa (59), calendar (60), translate (61), carry_on (62), book_flight (63), insurance_change (64), todo_list_update (65), timezone (66), cancel_reservation (67), transactions (68), credit_score (69), report_fraud (70), spending_history (71), directions (72), spelling (73), insurance (74), what_is_your_name (75), reminder (76), where_are_you_from (77), distance (78), payday (79), flight_status (80), find_phone (81), greeting (82), alarm (83), order_status (84), confirm_reservation (85), cook_time (86), damaged_card (87), reset_settings (88), pin_change (89), replacement_card_duration (90), new_card (91), roll_dice (92), income (93), taxes (94), date (95), who_made_you (96), pto_request (97), tire_pressure (98), how_old_are_you (99), rollover_401k (100), pto_request_status (101), how_busy (102), application_status (103), recipe (104), calendar_update (105), play_music (106), yes (107), direct_deposit (108), credit_limit_change (109), gas (110), pay_bill (111), ingredients_list (112), lost_luggage (113), goodbye (114), what_can_i_ask_you (115), book_hotel (116), are_you_a_bot (117), next_song (118), change_speed (119), plug_type (120), maybe (121), w2 (122), oil_change_when (123), thank_you (124), shopping_list_update (125), pto_balance (126), order_checks (127), travel_alert (128), fun_fact (129), sync_device (130), schedule_maintenance (131), apr (132), transfer (133), ingredient_substitution (134), calories (135), current_location (136), international_fees (137), calculator (138), definition (139), next_holiday (140), update_playlist (141), mpg (142), min_payment (143), change_user_name (144), restaurant_suggestion (145), travel_notification (146), cancel (147), pto_used (148), travel_suggestion (149), change_volume (150)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-imbalanced"
+            },
+            "extract": {
+              "column": "intent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "plus_splits/split_name"
+      },
+      "@id": "plus_splits",
+      "name": "plus_splits",
+      "description": "Splits for the plus config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "plus_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "plus_splits/split_name": "train"
+        },
+        {
+          "plus_splits/split_name": "validation"
+        },
+        {
+          "plus_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "plus",
+      "name": "plus",
+      "description": "clinc/clinc_oos - 'plus' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "plus/split",
+          "name": "plus/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plus"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "plus/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "plus_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plus/text",
+          "name": "plus/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plus"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plus/intent",
+          "name": "plus/intent",
+          "description": "ClassLabel column 'intent' from the Hugging Face parquet file.\nLabels:\nrestaurant_reviews (0), nutrition_info (1), account_blocked (2), oil_change_how (3), time (4), weather (5), redeem_rewards (6), interest_rate (7), gas_type (8), accept_reservations (9), smart_home (10), user_name (11), report_lost_card (12), repeat (13), whisper_mode (14), what_are_your_hobbies (15), order (16), jump_start (17), schedule_meeting (18), meeting_schedule (19), freeze_account (20), what_song (21), meaning_of_life (22), restaurant_reservation (23), traffic (24), make_call (25), text (26), bill_balance (27), improve_credit_score (28), change_language (29), no (30), measurement_conversion (31), timer (32), flip_coin (33), do_you_have_pets (34), balance (35), tell_joke (36), last_maintenance (37), exchange_rate (38), uber (39), car_rental (40), credit_limit (41), oos (42), shopping_list (43), expiration_date (44), routing (45), meal_suggestion (46), tire_change (47), todo_list (48), card_declined (49), rewards_balance (50), change_accent (51), vaccines (52), reminder_update (53), food_last (54), change_ai_name (55), bill_due (56), who_do_you_work_for (57), share_location (58), international_visa (59), calendar (60), translate (61), carry_on (62), book_flight (63), insurance_change (64), todo_list_update (65), timezone (66), cancel_reservation (67), transactions (68), credit_score (69), report_fraud (70), spending_history (71), directions (72), spelling (73), insurance (74), what_is_your_name (75), reminder (76), where_are_you_from (77), distance (78), payday (79), flight_status (80), find_phone (81), greeting (82), alarm (83), order_status (84), confirm_reservation (85), cook_time (86), damaged_card (87), reset_settings (88), pin_change (89), replacement_card_duration (90), new_card (91), roll_dice (92), income (93), taxes (94), date (95), who_made_you (96), pto_request (97), tire_pressure (98), how_old_are_you (99), rollover_401k (100), pto_request_status (101), how_busy (102), application_status (103), recipe (104), calendar_update (105), play_music (106), yes (107), direct_deposit (108), credit_limit_change (109), gas (110), pay_bill (111), ingredients_list (112), lost_luggage (113), goodbye (114), what_can_i_ask_you (115), book_hotel (116), are_you_a_bot (117), next_song (118), change_speed (119), plug_type (120), maybe (121), w2 (122), oil_change_when (123), thank_you (124), shopping_list_update (125), pto_balance (126), order_checks (127), travel_alert (128), fun_fact (129), sync_device (130), schedule_maintenance (131), apr (132), transfer (133), ingredient_substitution (134), calories (135), current_location (136), international_fees (137), calculator (138), definition (139), next_holiday (140), update_playlist (141), mpg (142), min_payment (143), change_user_name (144), restaurant_suggestion (145), travel_notification (146), cancel (147), pto_used (148), travel_suggestion (149), change_volume (150)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plus"
+            },
+            "extract": {
+              "column": "intent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "small_splits/split_name"
+      },
+      "@id": "small_splits",
+      "name": "small_splits",
+      "description": "Splits for the small config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "small_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "small_splits/split_name": "train"
+        },
+        {
+          "small_splits/split_name": "validation"
+        },
+        {
+          "small_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "small",
+      "name": "small",
+      "description": "clinc/clinc_oos - 'small' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "small/split",
+          "name": "small/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-small"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "small/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "small_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "small/text",
+          "name": "small/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-small"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "small/intent",
+          "name": "small/intent",
+          "description": "ClassLabel column 'intent' from the Hugging Face parquet file.\nLabels:\nrestaurant_reviews (0), nutrition_info (1), account_blocked (2), oil_change_how (3), time (4), weather (5), redeem_rewards (6), interest_rate (7), gas_type (8), accept_reservations (9), smart_home (10), user_name (11), report_lost_card (12), repeat (13), whisper_mode (14), what_are_your_hobbies (15), order (16), jump_start (17), schedule_meeting (18), meeting_schedule (19), freeze_account (20), what_song (21), meaning_of_life (22), restaurant_reservation (23), traffic (24), make_call (25), text (26), bill_balance (27), improve_credit_score (28), change_language (29), no (30), measurement_conversion (31), timer (32), flip_coin (33), do_you_have_pets (34), balance (35), tell_joke (36), last_maintenance (37), exchange_rate (38), uber (39), car_rental (40), credit_limit (41), oos (42), shopping_list (43), expiration_date (44), routing (45), meal_suggestion (46), tire_change (47), todo_list (48), card_declined (49), rewards_balance (50), change_accent (51), vaccines (52), reminder_update (53), food_last (54), change_ai_name (55), bill_due (56), who_do_you_work_for (57), share_location (58), international_visa (59), calendar (60), translate (61), carry_on (62), book_flight (63), insurance_change (64), todo_list_update (65), timezone (66), cancel_reservation (67), transactions (68), credit_score (69), report_fraud (70), spending_history (71), directions (72), spelling (73), insurance (74), what_is_your_name (75), reminder (76), where_are_you_from (77), distance (78), payday (79), flight_status (80), find_phone (81), greeting (82), alarm (83), order_status (84), confirm_reservation (85), cook_time (86), damaged_card (87), reset_settings (88), pin_change (89), replacement_card_duration (90), new_card (91), roll_dice (92), income (93), taxes (94), date (95), who_made_you (96), pto_request (97), tire_pressure (98), how_old_are_you (99), rollover_401k (100), pto_request_status (101), how_busy (102), application_status (103), recipe (104), calendar_update (105), play_music (106), yes (107), direct_deposit (108), credit_limit_change (109), gas (110), pay_bill (111), ingredients_list (112), lost_luggage (113), goodbye (114), what_can_i_ask_you (115), book_hotel (116), are_you_a_bot (117), next_song (118), change_speed (119), plug_type (120), maybe (121), w2 (122), oil_change_when (123), thank_you (124), shopping_list_update (125), pto_balance (126), order_checks (127), travel_alert (128), fun_fact (129), sync_device (130), schedule_maintenance (131), apr (132), transfer (133), ingredient_substitution (134), calories (135), current_location (136), international_fees (137), calculator (138), definition (139), next_holiday (140), update_playlist (141), mpg (142), min_payment (143), change_user_name (144), restaurant_suggestion (145), travel_notification (146), cancel (147), pto_used (148), travel_suggestion (149), change_volume (150)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-small"
+            },
+            "extract": {
+              "column": "intent"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "clinc_oos",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for CLINC150\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nTask-oriented dialog systems need to know when a query falls outside their range of supported intents, but current text classification corpora only define label sets that cover every example. We introduce a new dataset that includes queries that are out-of-scope (OOS), i.e., queries that do not fall into any of the system's supported intents. This poses a new challenge because models cannot assume that every query at inference\u2026 See the full description on the dataset page: https://huggingface.co/datasets/clinc/clinc_oos.",
+  "alternateName": [
+    "clinc/clinc_oos",
+    "CLINC150"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Clinc: Conversational AI Technology",
+    "url": "https://huggingface.co/clinc"
+  },
+  "keywords": [
+    "text-classification",
+    "intent-classification",
+    "expert-generated",
+    "crowdsourced",
+    "monolingual",
+    "original",
+    "English",
+    "cc-by-3.0",
+    "10K - 100K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-3.0/",
+  "sameAs": "https://github.com/clinc/oos-eval/",
+  "url": "https://huggingface.co/datasets/clinc/clinc_oos"
+}

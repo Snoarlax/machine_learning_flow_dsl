@@ -1,0 +1,640 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/allenai/swag/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-regular",
+      "name": "parquet-files-for-config-regular",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "regular/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-full",
+      "name": "parquet-files-for-config-full",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "full/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "regular_splits/split_name"
+      },
+      "@id": "regular_splits",
+      "name": "regular_splits",
+      "description": "Splits for the regular config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "regular_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "regular_splits/split_name": "train"
+        },
+        {
+          "regular_splits/split_name": "validation"
+        },
+        {
+          "regular_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "regular",
+      "name": "regular",
+      "description": "allenai/swag - 'regular' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "regular/split",
+          "name": "regular/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "regular/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "regular_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/video-id",
+          "name": "regular/video-id",
+          "description": "Column 'video-id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "video-id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/fold-ind",
+          "name": "regular/fold-ind",
+          "description": "Column 'fold-ind' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "fold-ind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/startphrase",
+          "name": "regular/startphrase",
+          "description": "Column 'startphrase' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "startphrase"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/sent1",
+          "name": "regular/sent1",
+          "description": "Column 'sent1' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "sent1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/sent2",
+          "name": "regular/sent2",
+          "description": "Column 'sent2' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "sent2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/gold-source",
+          "name": "regular/gold-source",
+          "description": "Column 'gold-source' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "gold-source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/ending0",
+          "name": "regular/ending0",
+          "description": "Column 'ending0' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "ending0"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/ending1",
+          "name": "regular/ending1",
+          "description": "Column 'ending1' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "ending1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/ending2",
+          "name": "regular/ending2",
+          "description": "Column 'ending2' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "ending2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/ending3",
+          "name": "regular/ending3",
+          "description": "Column 'ending3' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "ending3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "regular/label",
+          "name": "regular/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\n0 (0), 1 (1), 2 (2), 3 (3)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-regular"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "full_splits/split_name"
+      },
+      "@id": "full_splits",
+      "name": "full_splits",
+      "description": "Splits for the full config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "full_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "full_splits/split_name": "train"
+        },
+        {
+          "full_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "full",
+      "name": "full",
+      "description": "allenai/swag - 'full' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "full/split",
+          "name": "full/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "full/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "full_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/video-id",
+          "name": "full/video-id",
+          "description": "Column 'video-id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "video-id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/fold-ind",
+          "name": "full/fold-ind",
+          "description": "Column 'fold-ind' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "fold-ind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/startphrase",
+          "name": "full/startphrase",
+          "description": "Column 'startphrase' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "startphrase"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/gold-ending",
+          "name": "full/gold-ending",
+          "description": "Column 'gold-ending' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "gold-ending"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-0",
+          "name": "full/distractor-0",
+          "description": "Column 'distractor-0' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-0"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-1",
+          "name": "full/distractor-1",
+          "description": "Column 'distractor-1' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-2",
+          "name": "full/distractor-2",
+          "description": "Column 'distractor-2' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-3",
+          "name": "full/distractor-3",
+          "description": "Column 'distractor-3' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/gold-source",
+          "name": "full/gold-source",
+          "description": "Column 'gold-source' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "gold-source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/gold-type",
+          "name": "full/gold-type",
+          "description": "Column 'gold-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "gold-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-0-type",
+          "name": "full/distractor-0-type",
+          "description": "Column 'distractor-0-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-0-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-1-type",
+          "name": "full/distractor-1-type",
+          "description": "Column 'distractor-1-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-1-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-2-type",
+          "name": "full/distractor-2-type",
+          "description": "Column 'distractor-2-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-2-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/distractor-3-type",
+          "name": "full/distractor-3-type",
+          "description": "Column 'distractor-3-type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "distractor-3-type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/sent1",
+          "name": "full/sent1",
+          "description": "Column 'sent1' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "sent1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "full/sent2",
+          "name": "full/sent2",
+          "description": "Column 'sent2' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-full"
+            },
+            "extract": {
+              "column": "sent2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "swag",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for Situations With Adversarial Generations\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nGiven a partial description like \"she opened the hood of the car,\"\nhumans can reason about the situation and anticipate what might come\nnext (\"then, she examined the engine\"). SWAG (Situations With Adversarial Generations)\nis a large-scale dataset for this task of grounded commonsense\ninference, unifying natural language inference and physically grounded reasoning.\nThe dataset consists of 113k\u2026 See the full description on the dataset page: https://huggingface.co/datasets/allenai/swag.",
+  "alternateName": [
+    "allenai/swag",
+    "Situations With Adversarial Generations"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Ai2",
+    "url": "https://huggingface.co/allenai"
+  },
+  "keywords": [
+    "text-classification",
+    "natural-language-inference",
+    "crowdsourced",
+    "machine-generated",
+    "found",
+    "monolingual",
+    "original",
+    "English",
+    "unknown",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:1808.05326",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "sameAs": "https://rowanzellers.com/swag/",
+  "url": "https://huggingface.co/datasets/allenai/swag"
+}

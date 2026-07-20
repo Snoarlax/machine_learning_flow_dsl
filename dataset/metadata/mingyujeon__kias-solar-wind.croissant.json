@@ -1,0 +1,181 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/mingyujeon/kias-solar-wind/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "mingyujeon/kias-solar-wind - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "kias-solar-wind",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tKIAS Solar Wind Dataset\n\t\n\nSDO/AIA 193\u00c5 FITS \uc774\ubbf8\uc9c0\uc640 \uc2dc\uac01\ud654 PNG\ub97c \ud3ec\ud568\ud55c \ud0dc\uc591\ud48d \uc608\uce21 \ub370\uc774\ud130\uc14b\uc785\ub2c8\ub2e4.\n\ucf54\ub4dc, CSV \ub370\uc774\ud130, \ubb38\uc11c\ub294 GitHub \uc800\uc7a5\uc18c\ub97c \ucc38\uace0\ud558\uc138\uc694.\nGitHub: mgjeon/kias-solar-wind\n\n\n\t\n\t\t\n\t\n\t\n\t\t\ub370\uc774\ud130\uc14b \uad6c\uc131\n\t\n\n\n\t\n\t\t\n\ud3f4\ub354\n\ub0b4\uc6a9\n\ud06c\uae30\n\n\n\t\t\naia193_download/\nSDO/AIA 193\u00c5 synoptic FITS (\uc77c\ubcc4, 2011\u20132025)\n6.1 GB\n\n\naia193_plot/\n\ucf54\ub85c\ub0a0 \ud640 \ud0d0\uc9c0 \uc2dc\uac01\ud654 PNG (\uc77c\ubcc4, 2011\u20132025)\n5.1 GB\n\n\n\t\n\nCSV \ub370\uc774\ud130(solar_wind-public.csv, solar_wind-private.csv, solar_wind_data.csv)\ub294 GitHub \uc800\uc7a5\uc18c\uc5d0 \ud3ec\ud568\ub418\uc5b4 \uc788\uc2b5\ub2c8\ub2e4.\n\n\n\t\n\t\t\n\t\n\t\n\t\t\ub2e4\uc6b4\ub85c\ub4dc\n\t\n\n# \uc804\uccb4 \ub2e4\uc6b4\ub85c\ub4dc\nuvx hf download\u2026 See the full description on the dataset page: https://huggingface.co/datasets/mingyujeon/kias-solar-wind.",
+  "alternateName": [
+    "mingyujeon/kias-solar-wind"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Mingyu Jeon",
+    "url": "https://huggingface.co/mingyujeon"
+  },
+  "keywords": [
+    "time-series-forecasting",
+    "Korean",
+    "cc-by-4.0",
+    "10K - 100K",
+    "imagefolder",
+    "Image",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "solar-wind",
+    "space-weather",
+    "coronal-hole",
+    "SDO",
+    "AIA",
+    "OMNI",
+    "astronomy"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/mingyujeon/kias-solar-wind"
+}

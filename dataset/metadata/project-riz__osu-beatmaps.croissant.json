@@ -1,0 +1,2143 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/project-riz/osu-beatmaps/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-compressed",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "compressed/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-original",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "original/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "compressed_splits/split_name"
+      },
+      "@id": "compressed_splits",
+      "name": "compressed_splits",
+      "description": "Splits for the compressed config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "compressed_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "compressed_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "compressed",
+      "description": "project-riz/osu-beatmaps - 'compressed' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "compressed/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-compressed"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "compressed/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "compressed_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compressed/json",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "compressed/json/audio_hash",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-compressed"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "audio_hash"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "compressed/json/audio_length",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-compressed"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "audio_length"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "compressed/json/beatmaps",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/approved",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "approved"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/approved_date",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "approved_date"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/artist",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "artist"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/artist_unicode",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "artist_unicode"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/audio_unavailable",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "audio_unavailable"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/beatmap_id",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "beatmap_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/beatmapset_id",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "beatmapset_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/bpm",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "bpm"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/content",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "content"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/count_normal",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "count_normal"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/count_slider",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "count_slider"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/count_spinner",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "count_spinner"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/creator",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "creator"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/creator_id",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "creator_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/diff_aim",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_aim"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/diff_approach",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_approach"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/diff_drain",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_drain"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/diff_overall",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_overall"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/diff_size",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_size"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/diff_speed",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_speed"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/difficultyrating",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "difficultyrating"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/download_unavailable",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "download_unavailable"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/favourite_count",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "favourite_count"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/genre_id",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "genre_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/hit_length",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "hit_length"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/language_id",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "language_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/last_update",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "last_update"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/max_combo",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "max_combo"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/mode",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "mode"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/packs",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "packs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/passcount",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "passcount"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/playcount",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "playcount"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/rating",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "rating"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/source",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "source"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/storyboard",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "storyboard"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/submit_date",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "submit_date"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/tags",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "tags"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/title",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "title"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/title_unicode",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "title_unicode"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/total_length",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "total_length"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/version",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "version"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "compressed/json/beatmaps/video",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-compressed"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "video"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compressed/opus",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-compressed"
+            },
+            "extract": {
+              "column": "opus"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compressed/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-compressed"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compressed/__url__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-compressed"
+            },
+            "extract": {
+              "column": "__url__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "original_splits/split_name"
+      },
+      "@id": "original_splits",
+      "name": "original_splits",
+      "description": "Splits for the original config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "original_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "original_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "original",
+      "description": "project-riz/osu-beatmaps - 'original' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "original/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-original"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "original/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "original_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "original/json",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "original/json/audio_hash_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-original"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "audio_hash"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "original/json/audio_length_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-original"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "audio_length"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "original/json/beatmaps_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/approved_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "approved"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/approved_date_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "approved_date"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/artist_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "artist"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/artist_unicode_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "artist_unicode"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/audio_unavailable_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "audio_unavailable"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/beatmap_id_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "beatmap_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/beatmapset_id_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "beatmapset_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/bpm_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "bpm"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/content_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "content"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/count_normal_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "count_normal"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/count_slider_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "count_slider"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/count_spinner_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "count_spinner"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/creator_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "creator"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/creator_id_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "creator_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/diff_aim_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_aim"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/diff_approach_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_approach"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/diff_drain_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_drain"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/diff_overall_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_overall"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/diff_size_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_size"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/diff_speed_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "diff_speed"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/difficultyrating_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "difficultyrating"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/download_unavailable_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "download_unavailable"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/favourite_count_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "favourite_count"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/genre_id_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "genre_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/hit_length_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "hit_length"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/language_id_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "language_id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/last_update_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "last_update"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/max_combo_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "max_combo"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/mode_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "mode"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/packs_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "packs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/passcount_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "passcount"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/playcount_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "playcount"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/rating_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "rating"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/source_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "source"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/storyboard_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "storyboard"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/submit_date_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "submit_date"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/tags_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "tags"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/title_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "title"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/title_unicode_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "title_unicode"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/total_length_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "total_length"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/version_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "version"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "original/json/beatmaps_0/video_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-original"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "beatmaps"
+                      },
+                      {
+                        "jsonPath": "video"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "original/mp3",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-original"
+            },
+            "extract": {
+              "column": "mp3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "original/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-original"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "original/__url__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-original"
+            },
+            "extract": {
+              "column": "__url__"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "osu-beatmaps",
+  "description": "\n\t\n\t\t\n\t\tosu! Beatmaps Dataset (WebDataset)\n\t\n\nA collection of ranked/loved osu! beatmaps with audio and chart data, in WebDataset format.\n\n\t\n\t\t\n\t\tDataset Variants\n\t\n\n\n\t\n\t\t\nVariant\nAudio Format\nDescription\n\n\n\t\t\noriginal\nMP3/OGG/WAV\nFull quality original audio files\n\n\ncompressed\n64kbps Mono Opus\nCompressed audio for smaller download\n\n\n\t\n\nfrom datasets import load_dataset\n\n# Load original audio variant\nds = load_dataset(\"project-riz/osu-beatmaps\", \"original\", streaming=True)\n\n# Load compressed\u2026 See the full description on the dataset page: https://huggingface.co/datasets/project-riz/osu-beatmaps.",
+  "alternateName": [
+    "project-riz/osu-beatmaps"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Project Riz",
+    "url": "https://huggingface.co/project-riz"
+  },
+  "keywords": [
+    "audio-classification",
+    "other",
+    "10K - 100K",
+    "webdataset",
+    "Audio",
+    "Text",
+    "Datasets",
+    "WebDataset",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "music",
+    "rhythm-game",
+    "beatmaps",
+    "osu"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/project-riz/osu-beatmaps"
+}

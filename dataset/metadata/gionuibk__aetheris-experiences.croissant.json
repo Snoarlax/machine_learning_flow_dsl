@@ -1,0 +1,1145 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/gionuibk/aetheris-experiences/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "gionuibk/aetheris-experiences - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/validated_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "validated_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/strategy",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "strategy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/per_expert",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/per_expert/status",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "per_expert"
+                },
+                "transform": {
+                  "jsonPath": "status"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/per_expert/error",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "per_expert"
+                },
+                "transform": {
+                  "jsonPath": "error"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/walk_forward",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/walk_forward/status_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "walk_forward"
+                },
+                "transform": {
+                  "jsonPath": "status"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/walk_forward/n_folds",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "walk_forward"
+                },
+                "transform": {
+                  "jsonPath": "n_folds"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/walk_forward/folds_passed",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "walk_forward"
+                },
+                "transform": {
+                  "jsonPath": "folds_passed"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/walk_forward/avg_sharpe",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "walk_forward"
+                },
+                "transform": {
+                  "jsonPath": "avg_sharpe"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/walk_forward/avg_win_rate",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "walk_forward"
+                },
+                "transform": {
+                  "jsonPath": "avg_win_rate"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/walk_forward/fold_details",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/fold",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "fold"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/n_train",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "n_train"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/n_test",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "n_test"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/acc",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "acc"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/sharpe",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "sharpe"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/win_rate",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "win_rate"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/walk_forward/fold_details/passed",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "walk_forward"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "fold_details"
+                      },
+                      {
+                        "jsonPath": "passed"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/regime",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/regime/TRENDING",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/TRENDING/n",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "TRENDING"
+                      },
+                      {
+                        "jsonPath": "n"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/TRENDING/accuracy",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "TRENDING"
+                      },
+                      {
+                        "jsonPath": "accuracy"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/TRENDING/sharpe_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "TRENDING"
+                      },
+                      {
+                        "jsonPath": "sharpe"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/TRENDING/win_rate_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "TRENDING"
+                      },
+                      {
+                        "jsonPath": "win_rate"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/TRENDING/n_signals",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "TRENDING"
+                      },
+                      {
+                        "jsonPath": "n_signals"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/regime/RANGING",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/RANGING/status_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "RANGING"
+                      },
+                      {
+                        "jsonPath": "status"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/RANGING/n_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "RANGING"
+                      },
+                      {
+                        "jsonPath": "n"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/regime/VOLATILE",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/VOLATILE/status_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "VOLATILE"
+                      },
+                      {
+                        "jsonPath": "status"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/VOLATILE/n_0_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "VOLATILE"
+                      },
+                      {
+                        "jsonPath": "n"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/regime/QUIET",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/QUIET/status_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "QUIET"
+                      },
+                      {
+                        "jsonPath": "status"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/regime/QUIET/n_0_0_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "regime"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "QUIET"
+                      },
+                      {
+                        "jsonPath": "n"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/benchmark",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/model_acc",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "model_acc"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/random_acc",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "random_acc"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/buyhold_acc",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "buyhold_acc"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/edge_vs_random",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "edge_vs_random"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/edge_vs_buyhold",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "edge_vs_buyhold"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/signal_rate",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "signal_rate"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/win_rate_0_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "win_rate"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/benchmark/passes_edge_gate",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "benchmark"
+                },
+                "transform": {
+                  "jsonPath": "passes_edge_gate"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/paper_trading",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/status_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "status"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/initial_capital",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "initial_capital"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/final_capital",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "final_capital"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/total_return",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "total_return"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/sharpe_0_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "sharpe"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/max_drawdown",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "max_drawdown"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/win_rate_0_0_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "win_rate"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/profit_factor",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "profit_factor"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/n_trades",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "n_trades"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/n_wins",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "n_wins"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/paper_trading/n_losses",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "paper_trading"
+                },
+                "transform": {
+                  "jsonPath": "n_losses"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/promotion",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/promotion/promote",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "promotion"
+                },
+                "transform": {
+                  "jsonPath": "promote"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/promotion/checks",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/promotion/checks/wf_pass",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "promotion"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "checks"
+                      },
+                      {
+                        "jsonPath": "wf_pass"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/promotion/checks/edge_vs_random_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "promotion"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "checks"
+                      },
+                      {
+                        "jsonPath": "edge_vs_random"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/promotion/checks/paper_pass",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "promotion"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "checks"
+                      },
+                      {
+                        "jsonPath": "paper_pass"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/promotion/checks/expert_sharpe",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "promotion"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "checks"
+                      },
+                      {
+                        "jsonPath": "expert_sharpe"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "aetheris-experiences",
+  "description": "gionuibk/aetheris-experiences dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "gionuibk/aetheris-experiences"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Black Sun",
+    "url": "https://huggingface.co/gionuibk"
+  },
+  "keywords": [
+    "1K - 10K",
+    "Text",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/gionuibk/aetheris-experiences"
+}

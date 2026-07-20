@@ -1,0 +1,1186 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/bigai-nlco/VideoHallucer/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-external_factual",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "external_factual/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-external_nonfactual",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "external_nonfactual/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-fact_detect",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "fact_detect/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-object_relation",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "object_relation/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-semantic_detail",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "semantic_detail/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-temporal",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "temporal/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "external_factual_splits/split_name"
+      },
+      "@id": "external_factual_splits",
+      "name": "external_factual_splits",
+      "description": "Splits for the external_factual config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "external_factual_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "external_factual_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "external_factual",
+      "description": "bigai-nlco/VideoHallucer - 'external_factual' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "external_factual/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-external_factual"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "external_factual/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "external_factual_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "external_factual/basic",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/basic/answer",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/basic/question",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/basic/video",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "external_factual/hallucination",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/hallucination/answer_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/hallucination/explanation",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "explanation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/hallucination/question_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_factual/hallucination/video_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_factual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "external_factual/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-external_factual"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "external_nonfactual_splits/split_name"
+      },
+      "@id": "external_nonfactual_splits",
+      "name": "external_nonfactual_splits",
+      "description": "Splits for the external_nonfactual config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "external_nonfactual_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "external_nonfactual_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "external_nonfactual",
+      "description": "bigai-nlco/VideoHallucer - 'external_nonfactual' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "external_nonfactual/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-external_nonfactual"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "external_nonfactual/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "external_nonfactual_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "external_nonfactual/basic",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "external_nonfactual/basic/answer_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_nonfactual"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_nonfactual/basic/question_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_nonfactual"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_nonfactual/basic/video_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_nonfactual"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "external_nonfactual/hallucination",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "external_nonfactual/hallucination/answer_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_nonfactual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_nonfactual/hallucination/question_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_nonfactual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "external_nonfactual/hallucination/video_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-external_nonfactual"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "external_nonfactual/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-external_nonfactual"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "fact_detect_splits/split_name"
+      },
+      "@id": "fact_detect_splits",
+      "name": "fact_detect_splits",
+      "description": "Splits for the fact_detect config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_detect_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "fact_detect_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_detect",
+      "description": "bigai-nlco/VideoHallucer - 'fact_detect' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_detect/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fact_detect"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "fact_detect/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "fact_detect_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_detect/basic",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "fact_detect/basic/answer_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-fact_detect"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "fact_detect/basic/question_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-fact_detect"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "fact_detect/basic/video_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-fact_detect"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_detect/hallucination",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "fact_detect/hallucination/answer_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-fact_detect"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "fact_detect/hallucination/question_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-fact_detect"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "fact_detect/hallucination/video_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-fact_detect"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_detect/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-fact_detect"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "object_relation_splits/split_name"
+      },
+      "@id": "object_relation_splits",
+      "name": "object_relation_splits",
+      "description": "Splits for the object_relation config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "object_relation_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "object_relation_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "object_relation",
+      "description": "bigai-nlco/VideoHallucer - 'object_relation' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "object_relation/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-object_relation"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "object_relation/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "object_relation_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "object_relation/basic",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "object_relation/basic/answer_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-object_relation"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "object_relation/basic/question_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-object_relation"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "object_relation/basic/video_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-object_relation"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "object_relation/hallucination",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "object_relation/hallucination/answer_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-object_relation"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "object_relation/hallucination/question_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-object_relation"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "object_relation/hallucination/video_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-object_relation"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "object_relation/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-object_relation"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "semantic_detail_splits/split_name"
+      },
+      "@id": "semantic_detail_splits",
+      "name": "semantic_detail_splits",
+      "description": "Splits for the semantic_detail config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "semantic_detail_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "semantic_detail_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "semantic_detail",
+      "description": "bigai-nlco/VideoHallucer - 'semantic_detail' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "semantic_detail/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-semantic_detail"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "semantic_detail/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "semantic_detail_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "semantic_detail/basic",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "semantic_detail/basic/answer_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-semantic_detail"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "semantic_detail/basic/question_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-semantic_detail"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "semantic_detail/basic/video_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-semantic_detail"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "semantic_detail/hallucination",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "semantic_detail/hallucination/answer_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-semantic_detail"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "semantic_detail/hallucination/question_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-semantic_detail"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "semantic_detail/hallucination/video_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-semantic_detail"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "semantic_detail/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-semantic_detail"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "temporal_splits/split_name"
+      },
+      "@id": "temporal_splits",
+      "name": "temporal_splits",
+      "description": "Splits for the temporal config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "temporal_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "temporal_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "temporal",
+      "description": "bigai-nlco/VideoHallucer - 'temporal' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "temporal/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-temporal"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "temporal/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "temporal_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal/basic",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "temporal/basic/answer_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-temporal"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "temporal/basic/question_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-temporal"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "temporal/basic/video_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-temporal"
+                },
+                "extract": {
+                  "column": "basic"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal/hallucination",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "temporal/hallucination/answer_0_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-temporal"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "temporal/hallucination/question_0_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-temporal"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "question"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "temporal/hallucination/video_0_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-temporal"
+                },
+                "extract": {
+                  "column": "hallucination"
+                },
+                "transform": {
+                  "jsonPath": "video"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-temporal"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "VideoHallucer",
+  "description": "\n\t\n\t\t\n\t\tVideoHallucer\n\t\n\nPaper: https://huggingface.co/papers/2406.16338\n\nThis work introduces VideoHallucer, the first comprehensive benchmark for hallucination detection in large video-language models (LVLMs). VideoHallucer categorizes hallucinations into two main types: intrinsic and extrinsic, offering further subcategories for detailed analysis, including object-relation, temporal, semantic detail, extrinsic factual, and extrinsic non-factual hallucinations. We adopt an adversarial binary\u2026 See the full description on the dataset page: https://huggingface.co/datasets/bigai-nlco/VideoHallucer.",
+  "alternateName": [
+    "bigai-nlco/VideoHallucer"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "BIGAI NLCo",
+    "url": "https://huggingface.co/bigai-nlco"
+  },
+  "keywords": [
+    "question-answering",
+    "English",
+    "mit",
+    "1K - 10K",
+    "json",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2406.16338",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/bigai-nlco/VideoHallucer"
+}

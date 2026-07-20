@@ -1,0 +1,463 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/mrqa-workshop/mrqa/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-plain_text",
+      "name": "parquet-files-for-config-plain_text",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "plain_text/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "plain_text_splits/split_name"
+      },
+      "@id": "plain_text_splits",
+      "name": "plain_text_splits",
+      "description": "Splits for the plain_text config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "plain_text_splits/split_name": "train"
+        },
+        {
+          "plain_text_splits/split_name": "validation"
+        },
+        {
+          "plain_text_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "plain_text",
+      "name": "plain_text",
+      "description": "mrqa-workshop/mrqa - 'plain_text' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/split",
+          "name": "plain_text/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plain_text"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "plain_text/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "plain_text_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/subset",
+          "name": "plain_text/subset",
+          "description": "Column 'subset' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plain_text"
+            },
+            "extract": {
+              "column": "subset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/context",
+          "name": "plain_text/context",
+          "description": "Column 'context' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plain_text"
+            },
+            "extract": {
+              "column": "context"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/context_tokens",
+          "name": "plain_text/context_tokens",
+          "description": "Column 'context_tokens' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/context_tokens/tokens",
+              "name": "plain_text/context_tokens/tokens",
+              "description": "Column 'context_tokens' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-plain_text"
+                },
+                "extract": {
+                  "column": "context_tokens"
+                },
+                "transform": {
+                  "jsonPath": "tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/context_tokens/offsets",
+              "name": "plain_text/context_tokens/offsets",
+              "description": "Column 'context_tokens' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-plain_text"
+                },
+                "extract": {
+                  "column": "context_tokens"
+                },
+                "transform": {
+                  "jsonPath": "offsets"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/qid",
+          "name": "plain_text/qid",
+          "description": "Column 'qid' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plain_text"
+            },
+            "extract": {
+              "column": "qid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/question",
+          "name": "plain_text/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plain_text"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/question_tokens",
+          "name": "plain_text/question_tokens",
+          "description": "Column 'question_tokens' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/question_tokens/tokens",
+              "name": "plain_text/question_tokens/tokens",
+              "description": "Column 'question_tokens' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-plain_text"
+                },
+                "extract": {
+                  "column": "question_tokens"
+                },
+                "transform": {
+                  "jsonPath": "tokens"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/question_tokens/offsets",
+              "name": "plain_text/question_tokens/offsets",
+              "description": "Column 'question_tokens' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-plain_text"
+                },
+                "extract": {
+                  "column": "question_tokens"
+                },
+                "transform": {
+                  "jsonPath": "offsets"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/detected_answers",
+          "name": "plain_text/detected_answers",
+          "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/detected_answers/text",
+              "name": "plain_text/detected_answers/text",
+              "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-plain_text"
+                },
+                "extract": {
+                  "column": "detected_answers"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/detected_answers/char_spans",
+              "name": "plain_text/detected_answers/char_spans",
+              "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "plain_text/detected_answers/char_spans/start",
+                  "name": "plain_text/detected_answers/char_spans/start",
+                  "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-plain_text"
+                    },
+                    "extract": {
+                      "column": "detected_answers"
+                    },
+                    "transform": {
+                      "jsonPath": "start"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "plain_text/detected_answers/char_spans/end",
+                  "name": "plain_text/detected_answers/char_spans/end",
+                  "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-plain_text"
+                    },
+                    "extract": {
+                      "column": "detected_answers"
+                    },
+                    "transform": {
+                      "jsonPath": "end"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "plain_text/detected_answers/token_spans",
+              "name": "plain_text/detected_answers/token_spans",
+              "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "plain_text/detected_answers/token_spans/start",
+                  "name": "plain_text/detected_answers/token_spans/start",
+                  "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-plain_text"
+                    },
+                    "extract": {
+                      "column": "detected_answers"
+                    },
+                    "transform": {
+                      "jsonPath": "start"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "plain_text/detected_answers/token_spans/end",
+                  "name": "plain_text/detected_answers/token_spans/end",
+                  "description": "Column 'detected_answers' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-plain_text"
+                    },
+                    "extract": {
+                      "column": "detected_answers"
+                    },
+                    "transform": {
+                      "jsonPath": "end"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "plain_text/answers",
+          "name": "plain_text/answers",
+          "description": "Column 'answers' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-plain_text"
+            },
+            "extract": {
+              "column": "answers"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "mrqa",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for MRQA 2019\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThe MRQA 2019 Shared Task focuses on generalization in question answering. An effective question answering system should do more than merely interpolate from the training set to answer test examples drawn from the same distribution: it should also be able to extrapolate to out-of-distribution examples \u2014 a significantly harder challenge.\nThe dataset is a collection of 18 existing QA dataset (carefully selected subset of them) and\u2026 See the full description on the dataset page: https://huggingface.co/datasets/mrqa-workshop/mrqa.",
+  "alternateName": [
+    "mrqa-workshop/mrqa",
+    "MRQA 2019"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Machine Reading for Question Answering Workshop",
+    "url": "https://huggingface.co/mrqa-workshop"
+  },
+  "keywords": [
+    "question-answering",
+    "extractive-qa",
+    "found",
+    "found",
+    "monolingual",
+    "extended|drop",
+    "extended|hotpot_qa",
+    "extended|natural_questions",
+    "extended|race",
+    "extended|search_qa",
+    "extended|squad",
+    "extended|trivia_qa",
+    "English",
+    "unknown",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:1910.09753",
+    "arxiv:1606.05250",
+    "arxiv:1611.09830",
+    "arxiv:1705.03551",
+    "arxiv:1704.05179",
+    "arxiv:1809.09600",
+    "arxiv:1903.00161",
+    "arxiv:1804.07927",
+    "arxiv:1704.04683",
+    "arxiv:1706.04115",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "sameAs": "https://mrqa.github.io/2019/shared.html",
+  "url": "https://huggingface.co/datasets/mrqa-workshop/mrqa"
+}

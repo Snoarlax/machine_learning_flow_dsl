@@ -1,0 +1,185 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tanganke/sun397/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "tanganke/sun397 - 'default' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nabbey (0), airplane cabin (1), airport terminal (2), alley (3), amphitheater (4), amusement arcade (5), amusement park (6), anechoic chamber (7), apartment building outdoor (8), apse indoor (9), aquarium (10), aqueduct (11), arch (12), archive (13), arrival gate outdoor (14), art gallery (15), art school (16), art studio (17), assembly line (18), athletic field outdoor (19), atrium public (20), attic (21), auditorium (22), auto factory (23), badlands (24), badminton court indoor (25), baggage claim (26), bakery shop (27), balcony exterior (28), balcony interior (29), ball pit (30), ballroom (31), bamboo forest (32), banquet hall (33), bar (34), barn (35), barndoor (36), baseball field (37), basement (38), basilica (39), basketball court outdoor (40), bathroom (41), batters box (42), bayou (43), bazaar indoor (44), bazaar outdoor (45), beach (46), beauty salon (47), bedroom (48), berth (49), biology laboratory (50), bistro indoor (51), boardwalk (52), boat deck (53), boathouse (54), bookstore (55), booth indoor (56), botanical garden (57), bow window indoor (58), bow window outdoor (59), bowling alley (60), boxing ring (61), brewery indoor (62), bridge (63), building facade (64), bullring (65), burial chamber (66), bus interior (67), butchers shop (68), butte (69), cabin outdoor (70), cafeteria (71), campsite (72), campus (73), canal natural (74), canal urban (75), candy store (76), canyon (77), car interior backseat (78), car interior frontseat (79), carrousel (80), casino indoor (81), castle (82), catacomb (83), cathedral indoor (84), cathedral outdoor (85), cavern indoor (86), cemetery (87), chalet (88), cheese factory (89), chemistry lab (90), chicken coop indoor (91), chicken coop outdoor (92), childs room (93), church indoor (94), church outdoor (95), classroom (96), clean room (97), cliff (98), cloister indoor (99), closet (100), clothing store (101), coast (102), cockpit (103), coffee shop (104), computer room (105), conference center (106), conference room (107), construction site (108), control room (109), control tower outdoor (110), corn field (111), corral (112), corridor (113), cottage garden (114), courthouse (115), courtroom (116), courtyard (117), covered bridge exterior (118), creek (119), crevasse (120), crosswalk (121), cubicle office (122), dam (123), delicatessen (124), dentists office (125), desert sand (126), desert vegetation (127), diner indoor (128), diner outdoor (129), dinette home (130), dinette vehicle (131), dining car (132), dining room (133), discotheque (134), dock (135), doorway outdoor (136), dorm room (137), driveway (138), driving range outdoor (139), drugstore (140), electrical substation (141), elevator door (142), elevator interior (143), elevator shaft (144), engine room (145), escalator indoor (146), excavation (147), factory indoor (148), fairway (149), fastfood restaurant (150), field cultivated (151), field wild (152), fire escape (153), fire station (154), firing range indoor (155), fishpond (156), florist shop indoor (157), food court (158), forest broadleaf (159), forest needleleaf (160), forest path (161), forest road (162), formal garden (163), fountain (164), galley (165), game room (166), garage indoor (167), garbage dump (168), gas station (169), gazebo exterior (170), general store indoor (171), general store outdoor (172), gift shop (173), golf course (174), greenhouse indoor (175), greenhouse outdoor (176), gymnasium indoor (177), hangar indoor (178), hangar outdoor (179), harbor (180), hayfield (181), heliport (182), herb garden (183), highway (184), hill (185), home office (186), hospital (187), hospital room (188), hot spring (189), hot tub outdoor (190), hotel outdoor (191), hotel room (192), house (193), hunting lodge outdoor (194), ice cream parlor (195), ice floe (196), ice shelf (197), ice skating rink indoor (198), ice skating rink outdoor (199), iceberg (200), igloo (201), industrial area (202), inn outdoor (203), islet (204), jacuzzi indoor (205), jail cell (206), jail indoor (207), jewelry shop (208), kasbah (209), kennel indoor (210), kennel outdoor (211), kindergarden classroom (212), kitchen (213), kitchenette (214), labyrinth outdoor (215), lake natural (216), landfill (217), landing deck (218), laundromat (219), lecture room (220), library indoor (221), library outdoor (222), lido deck outdoor (223), lift bridge (224), lighthouse (225), limousine interior (226), living room (227), lobby (228), lock chamber (229), locker room (230), mansion (231), manufactured home (232), market indoor (233), market outdoor (234), marsh (235), martial arts gym (236), mausoleum (237), medina (238), moat water (239), monastery outdoor (240), mosque indoor (241), mosque outdoor (242), motel (243), mountain (244), mountain snowy (245), movie theater indoor (246), museum indoor (247), music store (248), music studio (249), nuclear power plant outdoor (250), nursery (251), oast house (252), observatory outdoor (253), ocean (254), office (255), office building (256), oil refinery outdoor (257), oilrig (258), operating room (259), orchard (260), outhouse outdoor (261), pagoda (262), palace (263), pantry (264), park (265), parking garage indoor (266), parking garage outdoor (267), parking lot (268), parlor (269), pasture (270), patio (271), pavilion (272), pharmacy (273), phone booth (274), physics laboratory (275), picnic area (276), pilothouse indoor (277), planetarium outdoor (278), playground (279), playroom (280), plaza (281), podium indoor (282), podium outdoor (283), pond (284), poolroom establishment (285), poolroom home (286), power plant outdoor (287), promenade deck (288), pub indoor (289), pulpit (290), putting green (291), racecourse (292), raceway (293), raft (294), railroad track (295), rainforest (296), reception (297), recreation room (298), residential neighborhood (299), restaurant (300), restaurant kitchen (301), restaurant patio (302), rice paddy (303), riding arena (304), river (305), rock arch (306), rope bridge (307), ruin (308), runway (309), sandbar (310), sandbox (311), sauna (312), schoolhouse (313), sea cliff (314), server room (315), shed (316), shoe shop (317), shopfront (318), shopping mall indoor (319), shower (320), skatepark (321), ski lodge (322), ski resort (323), ski slope (324), sky (325), skyscraper (326), slum (327), snowfield (328), squash court (329), stable (330), stadium baseball (331), stadium football (332), stage indoor (333), staircase (334), street (335), subway interior (336), subway station platform (337), supermarket (338), sushi bar (339), swamp (340), swimming pool indoor (341), swimming pool outdoor (342), synagogue indoor (343), synagogue outdoor (344), television studio (345), temple east asia (346), temple south asia (347), tennis court indoor (348), tennis court outdoor (349), tent outdoor (350), theater indoor procenium (351), theater indoor seats (352), thriftshop (353), throne room (354), ticket booth (355), toll plaza (356), topiary garden (357), tower (358), toyshop (359), track outdoor (360), train railway (361), train station platform (362), tree farm (363), tree house (364), trench (365), underwater coral reef (366), utility room (367), valley (368), van interior (369), vegetable garden (370), veranda (371), veterinarians office (372), viaduct (373), videostore (374), village (375), vineyard (376), volcano (377), volleyball court indoor (378), volleyball court outdoor (379), waiting room (380), warehouse indoor (381), water tower (382), waterfall block (383), waterfall fan (384), waterfall plunge (385), watering hole (386), wave (387), wet bar (388), wheat field (389), wind farm (390), windmill (391), wine cellar barrel storage (392), wine cellar bottle storage (393), wrestling ring indoor (394), yard (395), youth hostel (396)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "sun397",
+  "description": "\n\t\n\t\t\n\t\tSUN397 dataset\n\t\n\nThe database contains 397 categories subset from the SUN dataset for Scene Recognition used in the following paper. \nThe number of images varies across categories, but there are at least 100 images per category, and 108,754 images in total. \nAll images are in jpg format. The images provided here are for research purposes only.\nThe file ClassName.txt contains the name list for the 397 categories.\nPlease cite the following paper if you use this dataset in your research.\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tanganke/sun397.",
+  "alternateName": [
+    "tanganke/sun397"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Anke Tang",
+    "url": "https://huggingface.co/tanganke"
+  },
+  "keywords": [
+    "image-classification",
+    "English",
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/tanganke/sun397"
+}

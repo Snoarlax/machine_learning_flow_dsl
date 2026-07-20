@@ -1,0 +1,282 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/piushorn/pdf-parse-bench/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-2026-q1-formulas-only",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "2026-q1-formulas-only/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-2026-q1-tables-only",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "2026-q1-tables-only/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "2026-q1-formulas-only_splits/split_name"
+      },
+      "@id": "2026-q1-formulas-only_splits",
+      "name": "2026-q1-formulas-only_splits",
+      "description": "Splits for the 2026-q1-formulas-only config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-formulas-only_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "2026-q1-formulas-only_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "2026-q1-formulas-only",
+      "description": "piushorn/pdf-parse-bench - '2026-q1-formulas-only' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-formulas-only/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-2026-q1-formulas-only"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "2026\\-q1\\-formulas\\-only/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "2026-q1-formulas-only_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-formulas-only/pdf",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-2026-q1-formulas-only"
+            },
+            "extract": {
+              "column": "pdf"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-formulas-only/ground_truth",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "2026-q1-formulas-only/ground_truth/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-2026-q1-formulas-only"
+                },
+                "extract": {
+                  "column": "ground_truth"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "2026-q1-formulas-only/ground_truth/data",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-2026-q1-formulas-only"
+                },
+                "extract": {
+                  "column": "ground_truth"
+                },
+                "transform": {
+                  "jsonPath": "data"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "2026-q1-tables-only_splits/split_name"
+      },
+      "@id": "2026-q1-tables-only_splits",
+      "name": "2026-q1-tables-only_splits",
+      "description": "Splits for the 2026-q1-tables-only config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-tables-only_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "2026-q1-tables-only_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "2026-q1-tables-only",
+      "description": "piushorn/pdf-parse-bench - '2026-q1-tables-only' subset\n\nAdditional information:\n- 1 skipped column: ground_truth",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-tables-only/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-2026-q1-tables-only"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "2026\\-q1\\-tables\\-only/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "2026-q1-tables-only_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "2026-q1-tables-only/pdf",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-2026-q1-tables-only"
+            },
+            "extract": {
+              "column": "pdf"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "pdf-parse-bench",
+  "description": "\n\t\n\t\t\n\t\tPDF Parse Bench\n\t\n\n\n\n\n\nBenchmark for evaluating how effectively PDF parsing solutions extract mathematical formulas and tables from documents.\nWe generate synthetic PDFs with diverse formatting scenarios, parse them with different parsers, and score the extracted content using LLM-as-a-Judge. This semantic evaluation approach substantially outperforms traditional metrics in agreement with human judgment.\n\n\t\n\t\t\n\t\tLeaderboard (2026-Q1)\n\t\n\nResults are based on two benchmark datasets, each\u2026 See the full description on the dataset page: https://huggingface.co/datasets/piushorn/pdf-parse-bench.",
+  "alternateName": [
+    "piushorn/pdf-parse-bench"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Pius Horn",
+    "url": "https://huggingface.co/piushorn"
+  },
+  "keywords": [
+    "image-to-text",
+    "document-question-answering",
+    "English",
+    "mit",
+    "< 1K",
+    "json",
+    "Document",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2512.09874",
+    "arxiv:2603.18652",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "pdf-parsing",
+    "ocr",
+    "benchmark",
+    "mathematical-formulas",
+    "tables",
+    "llm-as-a-judge"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/piushorn/pdf-parse-bench"
+}

@@ -1,0 +1,1878 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/gradients-io-tournaments/WildChat-4.8M-filtered-gpt-4/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "gradients-io-tournaments/WildChat-4.8M-filtered-gpt-4 - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversation_hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "conversation_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/timestamp",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversation",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversation/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/turn",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "turn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/language",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "language"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/openai_moderation",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/openai_moderation/categories",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/harassment",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "harassment"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/harassment_threatening",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['harassment/threatening']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/harassment_threatening_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "harassment_threatening"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/hate",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "hate"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/hate_threatening",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['hate/threatening']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/hate_threatening_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "hate_threatening"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/illicit",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "illicit"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/illicit_violent",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['illicit/violent']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/illicit_violent_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "illicit_violent"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/self-harm",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['self-harm']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/self-harm_instructions",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['self-harm/instructions']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/self-harm_intent",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['self-harm/intent']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/self_harm",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "self_harm"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/self_harm_instructions",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "self_harm_instructions"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/self_harm_intent",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "self_harm_intent"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/sexual",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "sexual"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/sexual_minors",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['sexual/minors']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/sexual_minors_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "sexual_minors"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/violence",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "violence"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/violence_graphic",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "['violence/graphic']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/categories/violence_graphic_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "categories"
+                      },
+                      {
+                        "jsonPath": "violence_graphic"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/openai_moderation/category_applied_input_types",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/harassment_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "harassment"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/harassment_threatening_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['harassment/threatening']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/harassment_threatening_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "harassment_threatening"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/hate_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "hate"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/hate_threatening_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['hate/threatening']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/hate_threatening_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "hate_threatening"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/illicit_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "illicit"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/illicit_violent_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['illicit/violent']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/illicit_violent_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "illicit_violent"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/self-harm_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['self-harm']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/self-harm_instructions_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['self-harm/instructions']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/self-harm_intent_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['self-harm/intent']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/self_harm_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "self_harm"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/self_harm_instructions_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "self_harm_instructions"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/self_harm_intent_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "self_harm_intent"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/sexual_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "sexual"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/sexual_minors_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['sexual/minors']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/sexual_minors_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "sexual_minors"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/violence_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "violence"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/violence_graphic_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "['violence/graphic']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_applied_input_types/violence_graphic_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_applied_input_types"
+                      },
+                      {
+                        "jsonPath": "violence_graphic"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/openai_moderation/category_scores",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/harassment_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "harassment"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/harassment_threatening_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['harassment/threatening']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/harassment_threatening_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "harassment_threatening"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/hate_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "hate"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/hate_threatening_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['hate/threatening']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/hate_threatening_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "hate_threatening"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/illicit_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "illicit"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/illicit_violent_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['illicit/violent']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/illicit_violent_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "illicit_violent"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/self-harm_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['self-harm']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/self-harm_instructions_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['self-harm/instructions']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/self-harm_intent_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['self-harm/intent']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/self_harm_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "self_harm"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/self_harm_instructions_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "self_harm_instructions"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/self_harm_intent_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "self_harm_intent"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/sexual_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "sexual"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/sexual_minors_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['sexual/minors']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/sexual_minors_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "sexual_minors"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/violence_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "violence"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/violence_graphic_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "['violence/graphic']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/openai_moderation/category_scores/violence_graphic_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "openai_moderation"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "category_scores"
+                      },
+                      {
+                        "jsonPath": "violence_graphic"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/openai_moderation/flagged",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "openai_moderation"
+                },
+                "transform": {
+                  "jsonPath": "flagged"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/detoxify_moderation",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/identity_attack",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "identity_attack"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/insult",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "insult"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/obscene",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "obscene"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/severe_toxicity",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "severe_toxicity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/sexual_explicit",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "sexual_explicit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/threat",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "threat"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detoxify_moderation/toxicity",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detoxify_moderation"
+                },
+                "transform": {
+                  "jsonPath": "toxicity"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/toxic",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "toxic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/redacted",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "redacted"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/state",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "state"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/country",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "country"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/hashed_ip",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "hashed_ip"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/header",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/header/accept-language",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "header"
+                },
+                "transform": {
+                  "jsonPath": "['accept-language']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/header/user-agent",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "header"
+                },
+                "transform": {
+                  "jsonPath": "['user-agent']"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "WildChat-4.8M-filtered-gpt-4",
+  "description": "gradients-io-tournaments/WildChat-4.8M-filtered-gpt-4 dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "gradients-io-tournaments/WildChat-4.8M-filtered-gpt-4"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Grads",
+    "url": "https://huggingface.co/gradients-io-tournaments"
+  },
+  "keywords": [
+    "1M - 10M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/gradients-io-tournaments/WildChat-4.8M-filtered-gpt-4"
+}

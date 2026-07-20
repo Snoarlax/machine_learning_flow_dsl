@@ -1,0 +1,441 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/mnemoraorg/usgs-global-earthquake-catalog/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-dataset",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "dataset/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "dataset_splits/split_name"
+      },
+      "@id": "dataset_splits",
+      "name": "dataset_splits",
+      "description": "Splits for the dataset config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dataset_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "dataset_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dataset",
+      "description": "mnemoraorg/usgs-global-earthquake-catalog - 'dataset' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "dataset/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "dataset_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/time",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/latitude",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "latitude"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/longitude",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "longitude"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/depth",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "depth"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/mag",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "mag"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/magType",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "magType"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/nst",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "nst"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/gap",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "gap"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/dmin",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "dmin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/rms",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "rms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/net",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "net"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/updated",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "updated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/place",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "place"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/horizontalError",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "horizontalError"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/depthError",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "depthError"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/magError",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "magError"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/magNst",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "magNst"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/locationSource",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "locationSource"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dataset/magSource",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dataset"
+            },
+            "extract": {
+              "column": "magSource"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "usgs-global-earthquake-catalog",
+  "description": "\n\t\n\t\t\n\t\tUSGS Global Earthquake Catalog\n\t\n\nProvides historical data on global seismic events, sourced directly from the U.S. Geological Survey (USGS) Earthquake Hazards Program via its FDSN Event Web Service.\nEach record represents a single seismic event (primarily earthquakes) and contains detailed information, including:\n\nEvent Time & Location: Precise timestamp, geographic coordinates (latitude, longitude), and depth of the event.\n\nMagnitude: The magnitude of the event (mag) and the method\u2026 See the full description on the dataset page: https://huggingface.co/datasets/mnemoraorg/usgs-global-earthquake-catalog.",
+  "alternateName": [
+    "mnemoraorg/usgs-global-earthquake-catalog",
+    "USGS Global Earthquake Catalog"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Mnemora",
+    "url": "https://huggingface.co/mnemoraorg"
+  },
+  "keywords": [
+    "text-classification",
+    "English",
+    "ecl-2.0",
+    "1M - 10M",
+    "csv",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "public",
+    "text",
+    "education",
+    "predictive-analysis",
+    "seismological analysis",
+    "monitoring geological events"
+  ],
+  "license": "https://choosealicense.com/licenses/ecl-2.0/",
+  "url": "https://huggingface.co/datasets/mnemoraorg/usgs-global-earthquake-catalog"
+}

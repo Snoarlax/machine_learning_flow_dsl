@@ -1,0 +1,588 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/lmms-lab/ScienceQA/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-ScienceQA-FULL",
+      "name": "parquet-files-for-config-ScienceQA-FULL",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "ScienceQA-FULL/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-ScienceQA-IMG",
+      "name": "parquet-files-for-config-ScienceQA-IMG",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "ScienceQA-IMG/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "ScienceQA-FULL_splits/split_name"
+      },
+      "@id": "ScienceQA-FULL_splits",
+      "name": "ScienceQA-FULL_splits",
+      "description": "Splits for the ScienceQA-FULL config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "ScienceQA-FULL_splits/split_name": "validation"
+        },
+        {
+          "ScienceQA-FULL_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ScienceQA-FULL",
+      "name": "ScienceQA-FULL",
+      "description": "lmms-lab/ScienceQA - 'ScienceQA-FULL' subset\n\nAdditional information:\n- 2 splits: validation, test\n- 1 skipped column: answer",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/split",
+          "name": "ScienceQA-FULL/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "ScienceQA\\-FULL/(?:partial-)?(validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "ScienceQA-FULL_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/image",
+          "name": "ScienceQA-FULL/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/question",
+          "name": "ScienceQA-FULL/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/choices",
+          "name": "ScienceQA-FULL/choices",
+          "description": "Column 'choices' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "choices"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/hint",
+          "name": "ScienceQA-FULL/hint",
+          "description": "Column 'hint' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "hint"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/task",
+          "name": "ScienceQA-FULL/task",
+          "description": "Column 'task' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/grade",
+          "name": "ScienceQA-FULL/grade",
+          "description": "Column 'grade' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "grade"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/subject",
+          "name": "ScienceQA-FULL/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/topic",
+          "name": "ScienceQA-FULL/topic",
+          "description": "Column 'topic' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/category",
+          "name": "ScienceQA-FULL/category",
+          "description": "Column 'category' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/skill",
+          "name": "ScienceQA-FULL/skill",
+          "description": "Column 'skill' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "skill"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/lecture",
+          "name": "ScienceQA-FULL/lecture",
+          "description": "Column 'lecture' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "lecture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-FULL/solution",
+          "name": "ScienceQA-FULL/solution",
+          "description": "Column 'solution' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-FULL"
+            },
+            "extract": {
+              "column": "solution"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "ScienceQA-IMG_splits/split_name"
+      },
+      "@id": "ScienceQA-IMG_splits",
+      "name": "ScienceQA-IMG_splits",
+      "description": "Splits for the ScienceQA-IMG config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "ScienceQA-IMG_splits/split_name": "validation"
+        },
+        {
+          "ScienceQA-IMG_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ScienceQA-IMG",
+      "name": "ScienceQA-IMG",
+      "description": "lmms-lab/ScienceQA - 'ScienceQA-IMG' subset\n\nAdditional information:\n- 2 splits: validation, test\n- 1 skipped column: answer",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/split",
+          "name": "ScienceQA-IMG/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "ScienceQA\\-IMG/(?:partial-)?(validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "ScienceQA-IMG_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/image",
+          "name": "ScienceQA-IMG/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/question",
+          "name": "ScienceQA-IMG/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/choices",
+          "name": "ScienceQA-IMG/choices",
+          "description": "Column 'choices' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "choices"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/hint",
+          "name": "ScienceQA-IMG/hint",
+          "description": "Column 'hint' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "hint"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/task",
+          "name": "ScienceQA-IMG/task",
+          "description": "Column 'task' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/grade",
+          "name": "ScienceQA-IMG/grade",
+          "description": "Column 'grade' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "grade"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/subject",
+          "name": "ScienceQA-IMG/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/topic",
+          "name": "ScienceQA-IMG/topic",
+          "description": "Column 'topic' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/category",
+          "name": "ScienceQA-IMG/category",
+          "description": "Column 'category' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/skill",
+          "name": "ScienceQA-IMG/skill",
+          "description": "Column 'skill' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "skill"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/lecture",
+          "name": "ScienceQA-IMG/lecture",
+          "description": "Column 'lecture' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "lecture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ScienceQA-IMG/solution",
+          "name": "ScienceQA-IMG/solution",
+          "description": "Column 'solution' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-ScienceQA-IMG"
+            },
+            "extract": {
+              "column": "solution"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "ScienceQA",
+  "description": "\n\n\n\n\n\t\n\t\t\n\t\tLarge-scale Multi-modality Models Evaluation Suite\n\t\n\n\nAccelerating the development of large-scale multi-modality models (LMMs) with lmms-eval\n\n\ud83c\udfe0 Homepage | \ud83d\udcda Documentation | \ud83e\udd17 Huggingface Datasets\n\n\t\n\t\t\n\t\n\t\n\t\tThis Dataset\n\t\n\nThis is a formatted version of derek-thomas/ScienceQA. It is used in our lmms-eval pipeline to allow for one-click evaluations of large multi-modality models.\n@inproceedings{lu2022learn,\n    title={Learn to Explain: Multimodal Reasoning via Thought Chains\u2026 See the full description on the dataset page: https://huggingface.co/datasets/lmms-lab/ScienceQA.",
+  "alternateName": [
+    "lmms-lab/ScienceQA"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "LMMs-Lab",
+    "url": "https://huggingface.co/lmms-lab"
+  },
+  "keywords": [
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/lmms-lab/ScienceQA"
+}

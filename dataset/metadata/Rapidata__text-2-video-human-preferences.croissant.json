@@ -1,0 +1,803 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "Rapidata/text-2-video-human-preferences - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/video1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "video1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/video2",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "video2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/weighted_results1_Alignment",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "weighted_results1_Alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/weighted_results2_Alignment",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "weighted_results2_Alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/detailedResults_Alignment",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/detailedResults_Alignment/userDetails",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Alignment/userDetails/age",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Alignment"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "age"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Alignment/userDetails/country",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Alignment"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "country"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Alignment/userDetails/gender",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Alignment"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "gender"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Alignment/userDetails/language",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Alignment"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "language"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Alignment/userDetails/occupation",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Alignment"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "occupation"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Alignment/userDetails/userScore",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Alignment"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "userScore"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detailedResults_Alignment/votedFor",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detailedResults_Alignment"
+                },
+                "transform": {
+                  "jsonPath": "votedFor"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/weighted_results1_Coherence",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "weighted_results1_Coherence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/weighted_results2_Coherence",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "weighted_results2_Coherence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/detailedResults_Coherence",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/detailedResults_Coherence/userDetails",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Coherence/userDetails/age",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Coherence"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "age"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Coherence/userDetails/country",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Coherence"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "country"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Coherence/userDetails/gender",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Coherence"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "gender"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Coherence/userDetails/language",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Coherence"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "language"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Coherence/userDetails/occupation",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Coherence"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "occupation"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Coherence/userDetails/userScore",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Coherence"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "userScore"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detailedResults_Coherence/votedFor",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detailedResults_Coherence"
+                },
+                "transform": {
+                  "jsonPath": "votedFor"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/weighted_results1_Preference",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "weighted_results1_Preference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/weighted_results2_Preference",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "weighted_results2_Preference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/detailedResults_Preference",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/detailedResults_Preference/userDetails",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Preference/userDetails/age",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Preference"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "age"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Preference/userDetails/country",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Preference"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "country"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Preference/userDetails/gender",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Preference"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "gender"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Preference/userDetails/language",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Preference"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "language"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Preference/userDetails/occupation",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Preference"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "occupation"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/detailedResults_Preference/userDetails/userScore",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "detailedResults_Preference"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "userDetails"
+                      },
+                      {
+                        "jsonPath": "userScore"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/detailedResults_Preference/votedFor",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "detailedResults_Preference"
+                },
+                "transform": {
+                  "jsonPath": "votedFor"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/file_name1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "file_name1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/file_name2",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "file_name2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model2",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "text-2-video-human-preferences",
+  "description": "\n\t\n\t\t\n\t\tRapidata Video Generation Preference Dataset\n\t\n\n\n\n\n\n\n\n\nThis dataset was collected in ~12 hours using the Rapidata Python API, accessible to anyone and ideal for large scale data annotation.\nThe data collected in this dataset informs our text-2-video model benchmark. We just started so currently only two models are represented in this set:\n\nSora\nHunyouan\nPika 2.0\nRunway ML Alpha\nLuma Ray 2\n\nExplore our latest model rankings on our website.\nIf you get value from this dataset and would\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences.",
+  "alternateName": [
+    "Rapidata/text-2-video-human-preferences",
+    "Human Preferences for Text to Video Models"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Rapidata",
+    "url": "https://huggingface.co/Rapidata"
+  },
+  "keywords": [
+    "text-to-video",
+    "video-classification",
+    "English",
+    "apache-2.0",
+    "1K - 10K",
+    "parquet",
+    "Image",
+    "Tabular",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "human",
+    "preferences",
+    "coherence",
+    "plausibilty",
+    "style",
+    "alignment",
+    "luma",
+    "ray2",
+    "runway",
+    "alpha",
+    "sora",
+    "openai",
+    "hunyuan",
+    "pika"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences"
+}

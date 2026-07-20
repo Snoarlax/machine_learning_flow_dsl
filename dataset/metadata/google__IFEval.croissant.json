@@ -1,0 +1,636 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/google/IFEval/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "google/IFEval - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/key",
+          "name": "default/key",
+          "description": "Column 'key' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/prompt",
+          "name": "default/prompt",
+          "description": "Column 'prompt' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/instruction_id_list",
+          "name": "default/instruction_id_list",
+          "description": "Column 'instruction_id_list' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "instruction_id_list"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/kwargs",
+          "name": "default/kwargs",
+          "description": "Column 'kwargs' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_highlights",
+              "name": "default/kwargs/num_highlights",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_highlights"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/relation",
+              "name": "default/kwargs/relation",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "relation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_words",
+              "name": "default/kwargs/num_words",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_words"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_placeholders",
+              "name": "default/kwargs/num_placeholders",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_placeholders"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/prompt_to_repeat",
+              "name": "default/kwargs/prompt_to_repeat",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "prompt_to_repeat"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_bullets",
+              "name": "default/kwargs/num_bullets",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_bullets"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/section_spliter",
+              "name": "default/kwargs/section_spliter",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "section_spliter"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_sections",
+              "name": "default/kwargs/num_sections",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_sections"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/capital_relation",
+              "name": "default/kwargs/capital_relation",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "capital_relation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/capital_frequency",
+              "name": "default/kwargs/capital_frequency",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "capital_frequency"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/keywords",
+              "name": "default/kwargs/keywords",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_paragraphs",
+              "name": "default/kwargs/num_paragraphs",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_paragraphs"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/language",
+              "name": "default/kwargs/language",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "language"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/let_relation",
+              "name": "default/kwargs/let_relation",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "let_relation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/letter",
+              "name": "default/kwargs/letter",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "letter"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/let_frequency",
+              "name": "default/kwargs/let_frequency",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "let_frequency"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/end_phrase",
+              "name": "default/kwargs/end_phrase",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "end_phrase"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/forbidden_words",
+              "name": "default/kwargs/forbidden_words",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/keyword",
+              "name": "default/kwargs/keyword",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "keyword"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/frequency",
+              "name": "default/kwargs/frequency",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "frequency"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/num_sentences",
+              "name": "default/kwargs/num_sentences",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "num_sentences"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/postscript_marker",
+              "name": "default/kwargs/postscript_marker",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "postscript_marker"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/first_word",
+              "name": "default/kwargs/first_word",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "first_word"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/kwargs/nth_paragraph",
+              "name": "default/kwargs/nth_paragraph",
+              "description": "Column 'kwargs' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "kwargs"
+                },
+                "transform": {
+                  "jsonPath": "nth_paragraph"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "IFEval",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for IFEval\n\t\n\n\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThis dataset contains the prompts used in the Instruction-Following Eval (IFEval) benchmark for large language models. It contains around 500 \"verifiable instructions\" such as \"write in more than 400 words\" and \"mention the keyword of AI at least 3 times\" which can be verified by heuristics. To load the dataset, run:\nfrom datasets import load_dataset\n\nifeval = load_dataset(\"google/IFEval\")\n\n\n\t\n\t\t\n\t\n\t\n\t\tSupported Tasks and\u2026 See the full description on the dataset page: https://huggingface.co/datasets/google/IFEval.",
+  "alternateName": [
+    "google/IFEval",
+    "IFEval"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Google",
+    "url": "https://huggingface.co/google"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "apache-2.0",
+    "< 1K",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2311.07911",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/google/IFEval"
+}

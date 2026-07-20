@@ -1,0 +1,4359 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/trl-internal-testing/toolcall/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-language_modeling",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "language_modeling/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-messages",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "messages/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-preference",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "preference/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "trl-internal-testing/toolcall - 'default' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages/name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/messages/tool_calls",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/messages/tool_calls/function",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/messages/tool_calls/function/arguments",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/artist",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "artist"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/city",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "city"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/date",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "date"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/duration",
+                          "dataType": "cr:Int64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "duration"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/location",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "location"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/note",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "note"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/room",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "room"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/state",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "state"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/time",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/title",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "title"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/messages/tool_calls/function/arguments/unit",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "unit"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/messages/tool_calls/function/name_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "messages"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "tool_calls"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/messages/tool_calls/type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "messages"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "tool_calls"
+                      },
+                      {
+                        "jsonPath": "type"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/tools",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/tools/function_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/tools/function_0/description",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "tools"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "function"
+                      },
+                      {
+                        "jsonPath": "description"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/tools/function_0/name_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "tools"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "function"
+                      },
+                      {
+                        "jsonPath": "name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/tools/function_0/parameters",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/tools/function_0/parameters/properties",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/artist_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/artist_0/description_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "artist"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/artist_0/type_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "artist"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/city_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/city_0/description_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "city"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/city_0/type_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "city"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/date_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/date_0/description_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "date"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/date_0/type_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "date"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/duration_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/duration_0/description_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "duration"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/duration_0/type_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "duration"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/location_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/location_0/description_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "location"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/location_0/type_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "location"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/note_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/note_0/description_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "note"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/note_0/type_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "note"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/room_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/room_0/description_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "room"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/room_0/type_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "room"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/state_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/state_0/description_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "state"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/state_0/type_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "state"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/time_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/time_0/description_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "time"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/time_0/type_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "time"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/title_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/title_0/description_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "title"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/title_0/type_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "title"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/parameters/properties/unit_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/unit_0/description_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "unit"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "default/tools/function_0/parameters/properties/unit_0/type_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-default"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "unit"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/tools/function_0/parameters/required",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "parameters"
+                          },
+                          {
+                            "jsonPath": "required"
+                          }
+                        ]
+                      },
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/tools/function_0/parameters/type_0_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "parameters"
+                          },
+                          {
+                            "jsonPath": "type"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/tools/function_0/return",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/tools/function_0/return/description_0_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "return"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/tools/function_0/return/prefixItems",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/tools/function_0/return/prefixItems/type_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "tools"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "return"
+                              },
+                              {
+                                "jsonPath": "prefixItems"
+                              },
+                              {
+                                "jsonPath": "type"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/tools/function_0/return/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "return"
+                          },
+                          {
+                            "jsonPath": "type"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/tools/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "tools"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "language_modeling_splits/split_name"
+      },
+      "@id": "language_modeling_splits",
+      "name": "language_modeling_splits",
+      "description": "Splits for the language_modeling config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "language_modeling_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "language_modeling_splits/split_name": "train"
+        },
+        {
+          "language_modeling_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "language_modeling",
+      "description": "trl-internal-testing/toolcall - 'language_modeling' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "language_modeling/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-language_modeling"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "language_modeling/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "language_modeling_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "language_modeling/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "language_modeling/messages/content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-language_modeling"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "language_modeling/messages/name_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-language_modeling"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "language_modeling/messages/role_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-language_modeling"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "language_modeling/messages/tool_calls_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "language_modeling/messages/tool_calls_0/function_0_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/artist_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "artist"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/city_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "city"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/date_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "date"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/duration_0_0",
+                          "dataType": "cr:Int64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "duration"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/location_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "location"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/note_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "note"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/room_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "room"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/state_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "state"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/time_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/title_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "title"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "language_modeling/messages/tool_calls_0/function_0_0/arguments_0/unit_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-language_modeling"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "unit"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "language_modeling/messages/tool_calls_0/function_0_0/name_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-language_modeling"
+                        },
+                        "extract": {
+                          "column": "messages"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "tool_calls"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "language_modeling/messages/tool_calls_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-language_modeling"
+                    },
+                    "extract": {
+                      "column": "messages"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "tool_calls"
+                      },
+                      {
+                        "jsonPath": "type"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "language_modeling/tools",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-language_modeling"
+            },
+            "extract": {
+              "column": "tools"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "messages_splits/split_name"
+      },
+      "@id": "messages_splits",
+      "name": "messages_splits",
+      "description": "Splits for the messages config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "messages_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "messages_splits/split_name": "train"
+        },
+        {
+          "messages_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "messages",
+      "description": "trl-internal-testing/toolcall - 'messages' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "messages/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-messages"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "messages/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "messages_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "messages/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "messages/messages/content_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-messages"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "messages/messages/name_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-messages"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "messages/messages/role_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-messages"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "messages/messages/tool_calls_0_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "messages/messages/tool_calls_0_0/function_0_0_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/artist_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "artist"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/city_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "city"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/date_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "date"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/duration_0_0_0",
+                          "dataType": "cr:Int64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "duration"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/location_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "location"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/note_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "note"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/room_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "room"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/state_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "state"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/time_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/title_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "title"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/messages/tool_calls_0_0/function_0_0_0/arguments_0_0/unit_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "messages"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "unit"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/messages/tool_calls_0_0/function_0_0_0/name_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-messages"
+                        },
+                        "extract": {
+                          "column": "messages"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "tool_calls"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "messages/messages/tool_calls_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-messages"
+                    },
+                    "extract": {
+                      "column": "messages"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "tool_calls"
+                      },
+                      {
+                        "jsonPath": "type"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "messages/tools",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "messages/tools/function_0_0_0_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "messages/tools/function_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-messages"
+                    },
+                    "extract": {
+                      "column": "tools"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "function"
+                      },
+                      {
+                        "jsonPath": "description"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "messages/tools/function_0_0_0_0/name_0_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-messages"
+                    },
+                    "extract": {
+                      "column": "tools"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "function"
+                      },
+                      {
+                        "jsonPath": "name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "messages/tools/function_0_0_0_0/parameters_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/artist_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/artist_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "artist"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/artist_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "artist"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/city_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/city_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "city"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/city_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "city"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/date_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/date_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "date"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/date_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "date"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/duration_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/duration_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "duration"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/duration_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "duration"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/location_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/location_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "location"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/location_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "location"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/note_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/note_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "note"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/note_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "note"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/room_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/room_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "room"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/room_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "room"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/state_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/state_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "state"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/state_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "state"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/time_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/time_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "time"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/time_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "time"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/title_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/title_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "title"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/title_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "title"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/unit_0_0_0_0",
+                          "subField": [
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/unit_0_0_0_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "unit"
+                                  },
+                                  {
+                                    "jsonPath": "description"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "messages/tools/function_0_0_0_0/parameters_0/properties_0/unit_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-messages"
+                                },
+                                "extract": {
+                                  "column": "tools"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "function"
+                                  },
+                                  {
+                                    "jsonPath": "parameters"
+                                  },
+                                  {
+                                    "jsonPath": "properties"
+                                  },
+                                  {
+                                    "jsonPath": "unit"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/tools/function_0_0_0_0/parameters_0/required_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-messages"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "parameters"
+                          },
+                          {
+                            "jsonPath": "required"
+                          }
+                        ]
+                      },
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/tools/function_0_0_0_0/parameters_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-messages"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "parameters"
+                          },
+                          {
+                            "jsonPath": "type"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "messages/tools/function_0_0_0_0/return_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/tools/function_0_0_0_0/return_0/description_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-messages"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "return"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/tools/function_0_0_0_0/return_0/prefixItems_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "messages/tools/function_0_0_0_0/return_0/prefixItems_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-messages"
+                            },
+                            "extract": {
+                              "column": "tools"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "return"
+                              },
+                              {
+                                "jsonPath": "prefixItems"
+                              },
+                              {
+                                "jsonPath": "type"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "messages/tools/function_0_0_0_0/return_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-messages"
+                        },
+                        "extract": {
+                          "column": "tools"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "return"
+                          },
+                          {
+                            "jsonPath": "type"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "messages/tools/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-messages"
+                },
+                "extract": {
+                  "column": "tools"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "preference_splits/split_name"
+      },
+      "@id": "preference_splits",
+      "name": "preference_splits",
+      "description": "Splits for the preference config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "preference_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "preference_splits/split_name": "train"
+        },
+        {
+          "preference_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "preference",
+      "description": "trl-internal-testing/toolcall - 'preference' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "preference/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preference"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "preference/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "preference_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preference/prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "preference/prompt/content_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "prompt"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/prompt/role_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "prompt"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preference/chosen",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "preference/chosen/content_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "chosen"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/chosen/name_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "chosen"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/chosen/role_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "chosen"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/chosen/tool_calls_0_0_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/artist_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "artist"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/city_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "city"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/date_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "date"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/duration_0_0_0_0_0",
+                          "dataType": "cr:Int64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "duration"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/location_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "location"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/note_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "note"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/room_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "room"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/state_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "state"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/time_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/title_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "title"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/arguments_0_0_0/unit_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "chosen"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "unit"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "preference/chosen/tool_calls_0_0_0/function_0_0_0_0_0/name_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-preference"
+                        },
+                        "extract": {
+                          "column": "chosen"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "tool_calls"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "preference/chosen/tool_calls_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-preference"
+                    },
+                    "extract": {
+                      "column": "chosen"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "tool_calls"
+                      },
+                      {
+                        "jsonPath": "type"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preference/rejected",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "preference/rejected/content_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "rejected"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/rejected/name_0_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "rejected"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/rejected/role_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-preference"
+                },
+                "extract": {
+                  "column": "rejected"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "preference/rejected/tool_calls_0_0_0_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/artist_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "artist"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/city_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "city"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/date_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "date"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/duration_0_0_0_0_0_0",
+                          "dataType": "cr:Int64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "duration"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/location_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "location"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/note_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "note"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/room_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "room"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/state_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "state"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/time_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/arguments_0_0_0_0/title_0_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-preference"
+                            },
+                            "extract": {
+                              "column": "rejected"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tool_calls"
+                              },
+                              {
+                                "jsonPath": "function"
+                              },
+                              {
+                                "jsonPath": "arguments"
+                              },
+                              {
+                                "jsonPath": "title"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "preference/rejected/tool_calls_0_0_0_0/function_0_0_0_0_0_0/name_0_0_0_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-preference"
+                        },
+                        "extract": {
+                          "column": "rejected"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "tool_calls"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "preference/rejected/tool_calls_0_0_0_0/type_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-preference"
+                    },
+                    "extract": {
+                      "column": "rejected"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "tool_calls"
+                      },
+                      {
+                        "jsonPath": "type"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preference/tools",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preference"
+            },
+            "extract": {
+              "column": "tools"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "toolcall",
+  "description": "trl-internal-testing/toolcall dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "trl-internal-testing/toolcall"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "trl internal testing",
+    "url": "https://huggingface.co/trl-internal-testing"
+  },
+  "keywords": [
+    "< 1K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/trl-internal-testing/toolcall"
+}

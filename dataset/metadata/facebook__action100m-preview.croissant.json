@@ -1,0 +1,591 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/facebook/action100m-preview/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "facebook/action100m-preview - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/video_uid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "video_uid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/title",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/description",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/view_count",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "view_count"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/like_count",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "like_count"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/duration",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "duration"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/upload_date",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "upload_date"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata/transcript",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metadata/transcript/time",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "transcript"
+                      },
+                      {
+                        "jsonPath": "time"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/metadata/transcript/text",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "transcript"
+                      },
+                      {
+                        "jsonPath": "text"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/nodes",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/node_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "node_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/parent_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "parent_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/level",
+              "dataType": "cr:Int16",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "level"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/start",
+              "dataType": "cr:Float32",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "start"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/end",
+              "dataType": "cr:Float32",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "end"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/plm_action",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "plm_action"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/plm_caption",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "plm_caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/llama3_caption",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "nodes"
+                },
+                "transform": {
+                  "jsonPath": "llama3_caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/nodes/gpt",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/nodes/gpt/summary",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/nodes/gpt/summary/brief",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "nodes"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "gpt"
+                          },
+                          {
+                            "jsonPath": "summary"
+                          },
+                          {
+                            "jsonPath": "brief"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/nodes/gpt/summary/detailed",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "nodes"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "gpt"
+                          },
+                          {
+                            "jsonPath": "summary"
+                          },
+                          {
+                            "jsonPath": "detailed"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/nodes/gpt/action",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/nodes/gpt/action/brief_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "nodes"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "gpt"
+                          },
+                          {
+                            "jsonPath": "action"
+                          },
+                          {
+                            "jsonPath": "brief"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/nodes/gpt/action/detailed_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "nodes"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "gpt"
+                          },
+                          {
+                            "jsonPath": "action"
+                          },
+                          {
+                            "jsonPath": "detailed"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/nodes/gpt/action/actor",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-default"
+                        },
+                        "extract": {
+                          "column": "nodes"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "gpt"
+                          },
+                          {
+                            "jsonPath": "action"
+                          },
+                          {
+                            "jsonPath": "actor"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "action100m-preview",
+  "description": "\n\t\n\t\t\n\t\tAction100M: A Large-scale Video Action Dataset\n\t\n\nPaper | GitHub\nAction100M is a large-scale dataset constructed from 1.2M Internet instructional videos (14.6 years of duration), yielding ~100 million temporally localized segments with open-vocabulary action supervision and rich captions. It serves as a foundation for scalable research in video understanding and world modeling.\n\n\t\n\t\t\n\t\n\t\n\t\tLoad Action100M Annotations\n\t\n\nOur data can be loaded from the \ud83e\udd17 huggingface repo at\u2026 See the full description on the dataset page: https://huggingface.co/datasets/facebook/action100m-preview.",
+  "alternateName": [
+    "facebook/action100m-preview"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "AI at Meta",
+    "url": "https://huggingface.co/facebook"
+  },
+  "keywords": [
+    "video-classification",
+    "video-text-to-text",
+    "English",
+    "fair-noncommercial-research-license",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Video",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "arxiv:2601.10592",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "video",
+    "action"
+  ],
+  "license": "https://choosealicense.com/licenses/fair-noncommercial-research-license/",
+  "url": "https://huggingface.co/datasets/facebook/action100m-preview"
+}

@@ -1,0 +1,397 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/lbox/kcl/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-kcl_essay",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "kcl_essay/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-kcl_mcqa",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "kcl_mcqa/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "kcl_essay_splits/split_name"
+      },
+      "@id": "kcl_essay_splits",
+      "name": "kcl_essay_splits",
+      "description": "Splits for the kcl_essay config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "kcl_essay_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "kcl_essay",
+      "description": "lbox/kcl - 'kcl_essay' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_essay"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "kcl_essay/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "kcl_essay_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay/meta",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_essay"
+            },
+            "extract": {
+              "column": "meta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay/question",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_essay"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay/rubrics",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_essay"
+            },
+            "extract": {
+              "column": "rubrics"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay/score",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_essay"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_essay/supporting_precedents",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_essay"
+            },
+            "extract": {
+              "column": "supporting_precedents"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "kcl_mcqa_splits/split_name"
+      },
+      "@id": "kcl_mcqa_splits",
+      "name": "kcl_mcqa_splits",
+      "description": "Splits for the kcl_mcqa config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "kcl_mcqa_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "kcl_mcqa",
+      "description": "lbox/kcl - 'kcl_mcqa' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "kcl_mcqa/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "kcl_mcqa_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/meta",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "meta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/question",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/A",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "A"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/B",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "B"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/C",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/D",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "D"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/E",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "E"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/label",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kcl_mcqa/supporting_precedents",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-kcl_mcqa"
+            },
+            "extract": {
+              "column": "supporting_precedents"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "kcl",
+  "description": "\n\t\n\t\t\n\t\tKCL\n\t\n\nThis repository hosts the Korean Canonical Legal Benchmark (KCL) datasets.  \n \n\n\t\n\t\t\n\t\tWhy KCL?\n\t\n\nKCL is designed to disentangle knowledge coverage from evidence-grounded reasoning.   \nKCL supports two complementary evaluation axes:\n\nKnowledge Coverage: performance without extra context.  \nEvidence-Grounded Reasoning: performance with per-question supporting precedents provided in-context.\n\nFor essay questions, KCL further offers instance-level rubrics to enable LLM-as-a-Judge\u2026 See the full description on the dataset page: https://huggingface.co/datasets/lbox/kcl.",
+  "alternateName": [
+    "lbox/kcl"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "LBox",
+    "url": "https://huggingface.co/lbox"
+  },
+  "keywords": [
+    "question-answering",
+    "Korean",
+    "cc-by-nc-4.0",
+    "< 1K",
+    "parquet",
+    "optimized-parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2512.24572",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "legal"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-4.0/",
+  "url": "https://huggingface.co/datasets/lbox/kcl"
+}

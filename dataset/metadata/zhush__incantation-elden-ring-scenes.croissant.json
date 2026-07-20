@@ -1,0 +1,1818 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/zhush/incantation-elden-ring-scenes/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-crucible_knight",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "crucible_knight/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-margit",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "margit/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "crucible_knight_splits/split_name"
+      },
+      "@id": "crucible_knight_splits",
+      "name": "crucible_knight_splits",
+      "description": "Splits for the crucible_knight config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "crucible_knight_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "crucible_knight",
+      "description": "zhush/incantation-elden-ring-scenes - 'crucible_knight' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-crucible_knight"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "crucible_knight/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "crucible_knight_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight/video",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-crucible_knight"
+            },
+            "extract": {
+              "column": "video"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight/verified",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-crucible_knight"
+            },
+            "extract": {
+              "column": "verified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight/prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "crucible_knight/prompt/scene_clarity",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-crucible_knight"
+                },
+                "extract": {
+                  "column": "prompt"
+                },
+                "transform": {
+                  "jsonPath": "scene_clarity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "crucible_knight/prompt/global_caption",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/global_caption/short_caption",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-crucible_knight"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "short_caption"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/global_caption/long_caption",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-crucible_knight"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "long_caption"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/global_caption/visible_objects",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-crucible_knight"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "visible_objects"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/global_caption/start_time",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-crucible_knight"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "start_time"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/global_caption/end_time",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-crucible_knight"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "end_time"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "crucible_knight/prompt/participants",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/participants/person_1",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/person_1/short_description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "short_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/person_1/long_description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "long_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/person_1/start_time_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "start_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/person_1/end_time_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "end_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/person_1/timeline",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/person_1/timeline/start_time_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "start_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/person_1/timeline/end_time_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "end_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/person_1/timeline/short_caption_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "short_caption"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/person_1/timeline/long_caption_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "long_caption"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/person_1/timeline/distinguishing_feature",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "distinguishing_feature"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/person_1/timeline/is_interaction",
+                          "dataType": "sc:Boolean",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "is_interaction"
+                              }
+                            ]
+                          }
+                        },
+                        null
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "crucible_knight/prompt/participants/boss_1",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/boss_1/short_description_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "short_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/boss_1/long_description_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "long_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/boss_1/start_time_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "start_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/boss_1/end_time_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-crucible_knight"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "end_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "crucible_knight/prompt/participants/boss_1/timeline_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/start_time_0_0_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "start_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/end_time_0_0_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "end_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/short_caption_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "short_caption"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/long_caption_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "long_caption"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/distinguishing_feature_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "distinguishing_feature"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/is_interaction_0",
+                          "dataType": "sc:Boolean",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "is_interaction"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "crucible_knight/prompt/participants/boss_1/timeline_0/interaction_with_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-crucible_knight"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "interaction_with"
+                              }
+                            ]
+                          },
+                          "isArray": true,
+                          "arrayShape": "-1"
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight/statistics",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "crucible_knight/statistics/max_events_count",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-crucible_knight"
+                },
+                "extract": {
+                  "column": "statistics"
+                },
+                "transform": {
+                  "jsonPath": "max_events_count"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "crucible_knight/statistics/has_boss_interaction",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-crucible_knight"
+                },
+                "extract": {
+                  "column": "statistics"
+                },
+                "transform": {
+                  "jsonPath": "has_boss_interaction"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "crucible_knight/context_used",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-crucible_knight"
+            },
+            "extract": {
+              "column": "context_used"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "margit_splits/split_name"
+      },
+      "@id": "margit_splits",
+      "name": "margit_splits",
+      "description": "Splits for the margit config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "margit_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "margit_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "margit",
+      "description": "zhush/incantation-elden-ring-scenes - 'margit' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "margit/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-margit"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "margit/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "margit_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "margit/video",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-margit"
+            },
+            "extract": {
+              "column": "video"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "margit/verified",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-margit"
+            },
+            "extract": {
+              "column": "verified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "margit/prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "margit/prompt/scene_clarity_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-margit"
+                },
+                "extract": {
+                  "column": "prompt"
+                },
+                "transform": {
+                  "jsonPath": "scene_clarity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "margit/prompt/global_caption_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/global_caption_0/short_caption_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-margit"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "short_caption"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/global_caption_0/long_caption_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-margit"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "long_caption"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/global_caption_0/visible_objects_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-margit"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "visible_objects"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/global_caption_0/start_time_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-margit"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "start_time"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/global_caption_0/end_time_0_0_0_0_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-margit"
+                    },
+                    "extract": {
+                      "column": "prompt"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "global_caption"
+                      },
+                      {
+                        "jsonPath": "end_time"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "margit/prompt/participants_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/participants_0/person_1_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/person_1_0/short_description_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "short_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/person_1_0/long_description_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "long_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/person_1_0/start_time_0_0_0_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "start_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/person_1_0/end_time_0_0_0_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "person_1"
+                          },
+                          {
+                            "jsonPath": "end_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0/distinguishing_feature_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "distinguishing_feature"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0/start_time_0_0_0_0_0_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "start_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0/end_time_0_0_0_0_0_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "end_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0/is_interaction_0_0",
+                          "dataType": "sc:Boolean",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "is_interaction"
+                              }
+                            ]
+                          }
+                        },
+                        null,
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0/short_caption_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "short_caption"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/person_1_0/timeline_0_0/long_caption_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "person_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "long_caption"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "margit/prompt/participants_0/boss_1_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/boss_1_0/short_description_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "short_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/boss_1_0/long_description_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "long_description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/boss_1_0/start_time_0_0_0_0_0_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "start_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/boss_1_0/end_time_0_0_0_0_0_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-margit"
+                        },
+                        "extract": {
+                          "column": "prompt"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "participants"
+                          },
+                          {
+                            "jsonPath": "boss_1"
+                          },
+                          {
+                            "jsonPath": "end_time"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/distinguishing_feature_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "distinguishing_feature"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/start_time_0_0_0_0_0_0_0_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "start_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/end_time_0_0_0_0_0_0_0_0_0",
+                          "dataType": "cr:Float64",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "end_time"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/is_interaction_0_0_0",
+                          "dataType": "sc:Boolean",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "is_interaction"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/interaction_with_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "interaction_with"
+                              }
+                            ]
+                          },
+                          "isArray": true,
+                          "arrayShape": "-1"
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/short_caption_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "short_caption"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "margit/prompt/participants_0/boss_1_0/timeline_0_0_0/long_caption_0_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-margit"
+                            },
+                            "extract": {
+                              "column": "prompt"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "participants"
+                              },
+                              {
+                                "jsonPath": "boss_1"
+                              },
+                              {
+                                "jsonPath": "timeline"
+                              },
+                              {
+                                "jsonPath": "long_caption"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "margit/statistics",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "margit/statistics/max_events_count_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-margit"
+                },
+                "extract": {
+                  "column": "statistics"
+                },
+                "transform": {
+                  "jsonPath": "max_events_count"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "margit/statistics/has_boss_interaction_0",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-margit"
+                },
+                "extract": {
+                  "column": "statistics"
+                },
+                "transform": {
+                  "jsonPath": "has_boss_interaction"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "margit/statistics/participants_with_max_events",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-margit"
+                },
+                "extract": {
+                  "column": "statistics"
+                },
+                "transform": {
+                  "jsonPath": "participants_with_max_events"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "margit/context_used",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-margit"
+            },
+            "extract": {
+              "column": "context_used"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "incantation-elden-ring-scenes",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tIncantation Elden Ring Combat Captions\n\t\n\nPaper | Project page | GitHub\n\nPreview subset. This repository is a public preview and reference subset of the Incantation dataset. It documents the data format, annotation style, and initial training material used by the project. It should not be interpreted as the final dataset, the complete benchmark, or the full data scale used by the paper.\n\nThis dataset contains manually collected Elden Ring combat clips paired with structured\u2026 See the full description on the dataset page: https://huggingface.co/datasets/zhush/incantation-elden-ring-scenes.",
+  "alternateName": [
+    "zhush/incantation-elden-ring-scenes",
+    "Incantation Elden Ring Combat Captions"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "zhushangwen",
+    "url": "https://huggingface.co/zhush"
+  },
+  "keywords": [
+    "video-classification",
+    "video-text-to-text",
+    "text-generation",
+    "English",
+    "other",
+    "1K - 10K",
+    "json",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2605.18601",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "video-captioning",
+    "action-recognition",
+    "game-video",
+    "elden-ring",
+    "incantation"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/zhush/incantation-elden-ring-scenes"
+}

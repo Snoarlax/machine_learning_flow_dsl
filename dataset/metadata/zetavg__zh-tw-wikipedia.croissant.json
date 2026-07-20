@@ -1,0 +1,318 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/zetavg/zh-tw-wikipedia/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "zetavg/zh-tw-wikipedia - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/pageid",
+          "name": "default/pageid",
+          "description": "Column 'pageid' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "pageid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/html",
+          "name": "default/html",
+          "description": "Column 'html' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "html"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/markdown",
+          "name": "default/markdown",
+          "description": "Column 'markdown' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "markdown"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/coordinate",
+          "name": "default/coordinate",
+          "description": "Column 'coordinate' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/coordinate/globe",
+              "name": "default/coordinate/globe",
+              "description": "Column 'coordinate' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "coordinate"
+                },
+                "transform": {
+                  "jsonPath": "globe"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/coordinate/lat",
+              "name": "default/coordinate/lat",
+              "description": "Column 'coordinate' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "coordinate"
+                },
+                "transform": {
+                  "jsonPath": "lat"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/coordinate/lon",
+              "name": "default/coordinate/lon",
+              "description": "Column 'coordinate' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "coordinate"
+                },
+                "transform": {
+                  "jsonPath": "lon"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/length",
+          "name": "default/length",
+          "description": "Column 'length' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "length"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/touched",
+          "name": "default/touched",
+          "description": "Column 'touched' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "touched"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/lastrevid",
+          "name": "default/lastrevid",
+          "description": "Column 'lastrevid' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "lastrevid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/original_title",
+          "name": "default/original_title",
+          "description": "Column 'original_title' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "original_title"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "zh-tw-wikipedia",
+  "description": "\n\t\n\t\t\n\t\t\u53f0\u7063\u6b63\u9ad4\u4e2d\u6587\u7dad\u57fa\u767e\u79d1 (zh-tw Wikipedia)\n\t\n\n\u622a\u81f3 2023 \u5e74 5 \u6708\uff0c\u4e2d\u6587\u7dad\u57fa\u767e\u79d1 2,533,212 \u7bc7\u689d\u76ee\u7684\u53f0\u7063\u6b63\u9ad4\u6587\u5b57\u5167\u5bb9\u3002\u6bcf\u7bc7\u689d\u76ee\u70ba\u4e00\u5217 (row)\uff0c\u5305\u542b HTML \u4ee5\u53ca Markdown \u5169\u7a2e\u683c\u5f0f\u3002\nA nearly-complete collection of 2,533,212 Traditional Chinese (zh-tw) Wikipedia pages, gathered between May 1, 2023, and May 7, 2023. Includes both the original HTML format and an auto-converted Markdown version, which has been processed using vinta/pangu.py.\n\u65bc 2023 \u5e74 5 \u6708 1 \u65e5\u81f3 5 \u6708 7 \u65e5\u9593\u53d6\u81ea\u7dad\u57fa\u767e\u79d1 action=query & prop=extracts API\uff0c\u5167\u5bb9\u7686\u8207\u7dad\u57fa\u767e\u79d1\u7db2\u7ad9\u4e4b\u53f0\u7063\u6b63\u9ad4\u7248\u672c\u4e00\u81f4\uff0c\u6c92\u6709\u7e41\u7c21\u9ad4\u6df7\u96dc\u7684\u554f\u984c\u3002\nFor development\u2026 See the full description on the dataset page: https://huggingface.co/datasets/zetavg/zh-tw-wikipedia.",
+  "alternateName": [
+    "zetavg/zh-tw-wikipedia",
+    "\u53f0\u7063\u6b63\u9ad4\u4e2d\u6587\u7dad\u57fa\u767e\u79d1 (zh-tw Wikipedia)"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Pokai Chang",
+    "url": "https://huggingface.co/zetavg"
+  },
+  "keywords": [
+    "text-generation",
+    "Chinese",
+    "1M - 10M",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/zetavg/zh-tw-wikipedia"
+}

@@ -1,0 +1,194 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tblard/allocine/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-allocine",
+      "name": "parquet-files-for-config-allocine",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "allocine/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "allocine_splits/split_name"
+      },
+      "@id": "allocine_splits",
+      "name": "allocine_splits",
+      "description": "Splits for the allocine config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "allocine_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "allocine_splits/split_name": "train"
+        },
+        {
+          "allocine_splits/split_name": "validation"
+        },
+        {
+          "allocine_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "allocine",
+      "name": "allocine",
+      "description": "tblard/allocine - 'allocine' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "allocine/split",
+          "name": "allocine/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-allocine"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "allocine/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "allocine_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "allocine/review",
+          "name": "allocine/review",
+          "description": "Column 'review' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-allocine"
+            },
+            "extract": {
+              "column": "review"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "allocine/label",
+          "name": "allocine/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nneg (0), pos (1)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-allocine"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "allocine",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for Allocin\u00e9\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThe Allocin\u00e9 dataset is a French-language dataset for sentiment analysis. The texts are movie reviews written between 2006 and 2020 by members of the Allocin\u00e9.fr community for various films. It contains 100k positive and 100k negative reviews divided into train (160k), validation (20k), and test (20k). \n\n\t\n\t\t\n\t\tSupported Tasks and Leaderboards\n\t\n\n\ntext-classification, sentiment-classification: The dataset can be used to train a\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tblard/allocine.",
+  "alternateName": [
+    "tblard/allocine",
+    "Allocin\u00e9"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Th\u00e9ophile Blard",
+    "url": "https://huggingface.co/tblard"
+  },
+  "keywords": [
+    "text-classification",
+    "sentiment-classification",
+    "no-annotation",
+    "found",
+    "monolingual",
+    "original",
+    "French",
+    "mit",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "sameAs": "",
+  "url": "https://huggingface.co/datasets/tblard/allocine"
+}

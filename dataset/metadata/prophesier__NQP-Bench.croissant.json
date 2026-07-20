@@ -1,0 +1,583 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/prophesier/NQP-Bench/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-NQP-Wild",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "NQP-Wild/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-NQP-Share",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "NQP-Share/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "NQP-Wild_splits/split_name"
+      },
+      "@id": "NQP-Wild_splits",
+      "name": "NQP-Wild_splits",
+      "description": "Splits for the NQP-Wild config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "NQP-Wild_splits/split_name": "train"
+        },
+        {
+          "NQP-Wild_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "NQP-Wild",
+      "description": "prophesier/NQP-Bench - 'NQP-Wild' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "NQP\\-Wild/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "NQP-Wild_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/source_dataset",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "source_dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/history",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "NQP-Wild/history/turn_idx",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-NQP-Wild"
+                },
+                "extract": {
+                  "column": "history"
+                },
+                "transform": {
+                  "jsonPath": "turn_idx"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "NQP-Wild/history/query",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-NQP-Wild"
+                },
+                "extract": {
+                  "column": "history"
+                },
+                "transform": {
+                  "jsonPath": "query"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "NQP-Wild/history/response",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-NQP-Wild"
+                },
+                "extract": {
+                  "column": "history"
+                },
+                "transform": {
+                  "jsonPath": "response"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/target",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "target"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/difficulty",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/intent_transfer_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "intent_transfer_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/intent_primary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "intent_primary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/intent_secondary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "intent_secondary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/target_intention",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "target_intention"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/intent_clarity",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "intent_clarity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Wild/num_turns",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Wild"
+            },
+            "extract": {
+              "column": "num_turns"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "NQP-Share_splits/split_name"
+      },
+      "@id": "NQP-Share_splits",
+      "name": "NQP-Share_splits",
+      "description": "Splits for the NQP-Share config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "NQP-Share_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "NQP-Share",
+      "description": "prophesier/NQP-Bench - 'NQP-Share' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "NQP\\-Share/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "NQP-Share_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/source_dataset",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "source_dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/history",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "NQP-Share/history/turn_idx_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-NQP-Share"
+                },
+                "extract": {
+                  "column": "history"
+                },
+                "transform": {
+                  "jsonPath": "turn_idx"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "NQP-Share/history/query_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-NQP-Share"
+                },
+                "extract": {
+                  "column": "history"
+                },
+                "transform": {
+                  "jsonPath": "query"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "NQP-Share/history/response_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-NQP-Share"
+                },
+                "extract": {
+                  "column": "history"
+                },
+                "transform": {
+                  "jsonPath": "response"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/target",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "target"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/difficulty",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/intent_transfer_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "intent_transfer_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/intent_primary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "intent_primary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/intent_secondary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "intent_secondary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/target_intention",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "target_intention"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/intent_clarity",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "intent_clarity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "NQP-Share/num_turns",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-NQP-Share"
+            },
+            "extract": {
+              "column": "num_turns"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "NQP-Bench",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tNQP-Bench\n\t\n\nNQP-Bench is a benchmark for next-query prediction in multi-turn conversations. Given the previous user-assistant dialogue history, the task is to predict the user's next query.\nThis release contains two public subsets:\n\n\t\n\t\t\nSubset\nSource\nTrain\nTest\nNote\n\n\n\t\t\nNQP-Wild\nWildChat\n15,683\n2,329\npublic training and test subset\n\n\nNQP-Share\nShareChat\n-\n1,947\ntest-only cross-source subset\n\n\n\t\n\nThe private subset NQP-Priv is not released.\n\n\t\n\t\t\n\t\n\t\n\t\tData Format\n\t\n\nEach line is\u2026 See the full description on the dataset page: https://huggingface.co/datasets/prophesier/NQP-Bench.",
+  "alternateName": [
+    "prophesier/NQP-Bench"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Zixin Song",
+    "url": "https://huggingface.co/prophesier"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "other",
+    "10K - 100K",
+    "json",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2605.23668",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/prophesier/NQP-Bench"
+}

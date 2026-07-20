@@ -1,0 +1,1412 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/NJU-LINK/WebCompass/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-editing",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "editing/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-image-generation",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "image-generation/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-repair",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "repair/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-text-generation",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "text-generation/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-video-generation",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "video-generation/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "editing_splits/split_name"
+      },
+      "@id": "editing_splits",
+      "name": "editing_splits",
+      "description": "Splits for the editing config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "editing_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "editing_splits/split_name": "sp"
+        },
+        {
+          "editing_splits/split_name": "mp"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "editing",
+      "description": "NJU-LINK/WebCompass - 'editing' subset\n\nAdditional information:\n- 2 splits: sp, mp\n- 3 skipped columns: dst_code, dst_screenshot, label_modified_files",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "editing/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-editing"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "editing/(?:partial-)?(sp|mp)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "editing_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/instance_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-editing"
+            },
+            "extract": {
+              "column": "instance_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/task",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-editing"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/task_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-editing"
+            },
+            "extract": {
+              "column": "task_type"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/difficulty",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-editing"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/description",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "editing/description/task_type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "description"
+                },
+                "transform": {
+                  "jsonPath": "task_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "editing/description/description",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "description"
+                },
+                "transform": {
+                  "jsonPath": "description"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/src_code",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "editing/src_code/path",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "src_code"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "editing/src_code/code",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "src_code"
+                },
+                "transform": {
+                  "jsonPath": "code"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/src_screenshot",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-editing"
+            },
+            "extract": {
+              "column": "src_screenshot"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "editing/resources",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "editing/resources/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "resources"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "editing/resources/path_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "resources"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "editing/resources/description_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-editing"
+                },
+                "extract": {
+                  "column": "resources"
+                },
+                "transform": {
+                  "jsonPath": "description"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "image-generation_splits/split_name"
+      },
+      "@id": "image-generation_splits",
+      "name": "image-generation_splits",
+      "description": "Splits for the image-generation config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "image-generation_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "image-generation",
+      "description": "NJU-LINK/WebCompass - 'image-generation' subset\n\nAdditional information:\n- 1 skipped column: problem_statement",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image-generation"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "image\\-generation/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "image-generation_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation/meta",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "image-generation/meta/class",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-image-generation"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "class"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "image-generation/meta/difficulty",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-image-generation"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "difficulty"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation/working_dir",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image-generation"
+            },
+            "extract": {
+              "column": "working_dir"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation/repo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image-generation"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation/instance_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image-generation"
+            },
+            "extract": {
+              "column": "instance_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-generation/base_commit",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image-generation"
+            },
+            "extract": {
+              "column": "base_commit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "repair_splits/split_name"
+      },
+      "@id": "repair_splits",
+      "name": "repair_splits",
+      "description": "Splits for the repair config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "repair_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "repair_splits/split_name": "sp"
+        },
+        {
+          "repair_splits/split_name": "mp"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "repair",
+      "description": "NJU-LINK/WebCompass - 'repair' subset\n\nAdditional information:\n- 2 splits: sp, mp",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "repair/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "repair/(?:partial-)?(sp|mp)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "repair_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/instance_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "column": "instance_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/task",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "column": "task"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/task_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "column": "task_type"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/difficulty",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/description",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "repair/description/task_type_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "description"
+                },
+                "transform": {
+                  "jsonPath": "task_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/description/description_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "description"
+                },
+                "transform": {
+                  "jsonPath": "description"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/src_code",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "repair/src_code/path_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "src_code"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/src_code/code_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "src_code"
+                },
+                "transform": {
+                  "jsonPath": "code"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/dst_code",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "repair/dst_code/path_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "dst_code"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/dst_code/code_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "dst_code"
+                },
+                "transform": {
+                  "jsonPath": "code"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/src_screenshot",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "column": "src_screenshot"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/dst_screenshot",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-repair"
+            },
+            "extract": {
+              "column": "dst_screenshot"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/label_modified_files",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "repair/label_modified_files/path_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "label_modified_files"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/label_modified_files/search",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "label_modified_files"
+                },
+                "transform": {
+                  "jsonPath": "search"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/label_modified_files/replace",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "label_modified_files"
+                },
+                "transform": {
+                  "jsonPath": "replace"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "repair/resources",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "repair/resources/type_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "resources"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/resources/path_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "resources"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "repair/resources/description_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-repair"
+                },
+                "extract": {
+                  "column": "resources"
+                },
+                "transform": {
+                  "jsonPath": "description"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "text-generation_splits/split_name"
+      },
+      "@id": "text-generation_splits",
+      "name": "text-generation_splits",
+      "description": "Splits for the text-generation config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "text-generation_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "text-generation",
+      "description": "NJU-LINK/WebCompass - 'text-generation' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-generation"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "text\\-generation/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "text-generation_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/repo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-generation"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/instance_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-generation"
+            },
+            "extract": {
+              "column": "instance_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/base_commit",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-generation"
+            },
+            "extract": {
+              "column": "base_commit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/problem_statement",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/problem_statement/task",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "task"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/problem_statement/category",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "category"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/problem_statement/operation_sequence",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "operation_sequence"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/problem_statement/expected_result",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "expected_result"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/problem_statement/criteria",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "criteria"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/problem_statement/max_score",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "max_score"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/instruction",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-generation"
+            },
+            "extract": {
+              "column": "instruction"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/meta",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/meta/class_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "class"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "text-generation/meta/difficulty_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-text-generation"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "difficulty"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text-generation/working_dir",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text-generation"
+            },
+            "extract": {
+              "column": "working_dir"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "video-generation_splits/split_name"
+      },
+      "@id": "video-generation_splits",
+      "name": "video-generation_splits",
+      "description": "Splits for the video-generation config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "video-generation_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "video-generation",
+      "description": "NJU-LINK/WebCompass - 'video-generation' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video-generation"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "video\\-generation/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "video-generation_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/repo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video-generation"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/instance_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video-generation"
+            },
+            "extract": {
+              "column": "instance_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/base_commit",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video-generation"
+            },
+            "extract": {
+              "column": "base_commit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/problem_statement",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/problem_statement/task_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "task"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/problem_statement/category_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "category"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/problem_statement/operation_sequence_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "operation_sequence"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/problem_statement/expected_result_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "expected_result"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/problem_statement/criteria_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "criteria"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/problem_statement/max_score_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "problem_statement"
+                },
+                "transform": {
+                  "jsonPath": "max_score"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/meta",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/meta/class_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "class"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video-generation/meta/difficulty_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video-generation"
+                },
+                "extract": {
+                  "column": "meta"
+                },
+                "transform": {
+                  "jsonPath": "difficulty"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video-generation/working_dir",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video-generation"
+            },
+            "extract": {
+              "column": "working_dir"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "WebCompass",
+  "description": "\n\t\n\t\t\n\t\tWebCompass\n\t\n\nA unified multimodal benchmark for evaluating LLMs' ability to generate, edit, and repair functional web pages. WebCompass spans three input modalities \u2014 text design documents, reference screenshots, and video demonstrations \u2014 and three task families \u2014 generation, editing, and repair.\nGitHub: NJU-LINK/WebCompass\nProject Page: nju-link.github.io/WebCompass\n\n\t\n\t\t\n\t\n\t\n\t\tQuick Start\n\t\n\nfrom datasets import load_dataset\n\n# Generation tasks (existing)\nds_text  =\u2026 See the full description on the dataset page: https://huggingface.co/datasets/NJU-LINK/WebCompass.",
+  "alternateName": [
+    "NJU-LINK/WebCompass"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "NJU-LINK Lab",
+    "url": "https://huggingface.co/NJU-LINK"
+  },
+  "keywords": [
+    "text-generation",
+    "image-text-to-text",
+    "video-text-to-text",
+    "English",
+    "Chinese",
+    "apache-2.0",
+    "< 1K",
+    "json",
+    "Image",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2604.18224",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "web-generation",
+    "code-generation",
+    "web-editing",
+    "web-repair",
+    "multimodal",
+    "benchmark"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/NJU-LINK/WebCompass"
+}

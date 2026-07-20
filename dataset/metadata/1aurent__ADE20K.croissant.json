@@ -1,0 +1,471 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/1aurent/ADE20K/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "1aurent/ADE20K - 'default' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/segmentations",
+          "name": "default/segmentations",
+          "description": "Image column 'segmentations' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "segmentations"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/instances",
+          "name": "default/instances",
+          "description": "Image column 'instances' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "instances"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/filename",
+          "name": "default/filename",
+          "description": "Column 'filename' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/folder",
+          "name": "default/folder",
+          "description": "Column 'folder' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "folder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/source",
+          "name": "default/source",
+          "description": "Column 'source' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/source/folder",
+              "name": "default/source/folder",
+              "description": "Column 'source' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "source"
+                },
+                "transform": {
+                  "jsonPath": "folder"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/source/filename",
+              "name": "default/source/filename",
+              "description": "Column 'source' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "source"
+                },
+                "transform": {
+                  "jsonPath": "filename"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/source/origin",
+              "name": "default/source/origin",
+              "description": "Column 'source' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "source"
+                },
+                "transform": {
+                  "jsonPath": "origin"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/scene",
+          "name": "default/scene",
+          "description": "Column 'scene' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "scene"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/objects",
+          "name": "default/objects",
+          "description": "Column 'objects' from the Hugging Face parquet file.",
+          "subField": [
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/name",
+              "name": "default/objects/name",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/hypernym",
+              "name": "default/objects/hypernym",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/raw_name",
+              "name": "default/objects/raw_name",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "raw_name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/attributes",
+              "name": "default/objects/attributes",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "attributes"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/occluded",
+              "name": "default/objects/occluded",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "occluded"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/crop",
+              "name": "default/objects/crop",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "crop"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/parts",
+              "name": "default/objects/parts",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "subField": [
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/polygon",
+              "name": "default/objects/polygon",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "subField": [
+                null,
+                null,
+                null
+              ]
+            },
+            null
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "ADE20K",
+  "description": "\n\t\n\t\t\n\t\tADE20K Dataset\n\t\n\n\n\n\t\n\t\t\n\t\tDescription\n\t\n\nADE20K is composed of more than 27K images from the SUN and Places databases.\nImages are fully annotated with objects, spanning over 3K object categories.\nMany of the images also contain object parts, and parts of parts.\nWe also provide the original annotated polygons, as well as object instances for amodal segmentation.\nImages are also anonymized, blurring faces and license plates.\n\n\t\n\t\t\n\t\tImages\n\t\n\nMIT, CSAIL does not own the copyright of the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/1aurent/ADE20K.",
+  "alternateName": [
+    "1aurent/ADE20K",
+    "ADE20K"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Laure\u03b7t Fainsin",
+    "url": "https://huggingface.co/1aurent"
+  },
+  "keywords": [
+    "image-segmentation",
+    "instance-segmentation",
+    "crowdsourced",
+    "expert-generated",
+    "found",
+    "monolingual",
+    "English",
+    "bsd",
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:1608.05442",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "MIT",
+    "CSAIL",
+    "panoptic"
+  ],
+  "license": "https://choosealicense.com/licenses/bsd/",
+  "sameAs": "https://groups.csail.mit.edu/vision/datasets/ADE20K/",
+  "url": "https://huggingface.co/datasets/1aurent/ADE20K"
+}

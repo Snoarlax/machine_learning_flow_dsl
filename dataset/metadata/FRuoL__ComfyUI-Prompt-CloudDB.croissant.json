@@ -1,0 +1,170 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/FRuoL/ComfyUI-Prompt-CloudDB/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "FRuoL/ComfyUI-Prompt-CloudDB - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ComfyUI-Prompt-CloudDB",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tComfyUI-Prompt-CloudDB\n\t\n\n\n\u26a0\ufe0f \u514d\u8d23\u58f0\u660e (Disclaimer)  \n\n\u672c\u4ed3\u5e93\u6536\u5f55\u7684\u6240\u6709 Prompt \u9884\u8bbe\u3001\u753b\u5e08\u98ce\u683c\u53ca\u5176\u751f\u6210\u7684\u9884\u89c8\u56fe\uff0c\u4ec5\u4f9b AI \u7ed8\u753b\u6280\u672f\u5b66\u4e60\u3001\u98ce\u683c\u7814\u7a76\u4e0e\u63d2\u4ef6\u529f\u80fd\u6d4b\u8bd5\u4f7f\u7528\uff0c\u7edd\u65e0\u4efb\u4f55\u4e0d\u826f\u5f15\u5bfc\u6216\u5546\u4e1a\u76c8\u5229\u76ee\u7684\u3002  \n\u7531\u4e8e\u90e8\u5206\u5f00\u6e90 AI \u7ed8\u753b\u6a21\u578b\u672c\u8eab\u7684\u8bad\u7ec3\u96c6\u504f\u597d\uff0c\u5728\u4f7f\u7528\u901a\u7528\u6216\u7279\u5b9a\u753b\u5e08 Prompt \u8dd1\u56fe\u65f6\uff0c\u6781\u6613\u751f\u6210\u5305\u542b\u6027\u611f\u5143\u7d20\uff08\u5982\u6cf3\u88c5\u3001\u5185\u8863\u3001\u7d27\u8eab\u8863\u7b49\uff09\u7684\u9884\u89c8\u56fe\u3002\u672c\u4ed3\u5e93\u867d\u5df2\u5c3d\u529b\u4eba\u5de5\u7b5b\u9009\uff0c\u4f46\u96be\u4ee5\u5b8c\u5168\u675c\u7edd\u6b64\u7c7b\u64e6\u8fb9\u5185\u5bb9\u3002\u4f7f\u7528\u8005\u987b\u81ea\u884c\u627f\u62c5\u5728\u516c\u5171\u573a\u5408\u9605\u89c8\u6216\u4f7f\u7528\u672c\u56fe\u5e93\u53ef\u80fd\u5f15\u53d1\u7684\u98ce\u9669\u3002\n\n\n\n\t\n\t\t\n\t\n\t\n\t\t1. \u4ed3\u5e93\u7b80\u4ecb\n\t\n\n\u672c\u4ed3\u5e93\u662f ComfyUI-Prompt-Manager \u63d2\u4ef6\u7684\u5b98\u65b9\u4e91\u7aef\u516c\u5171\u8bcd\u5e93\u4e0e\u56fe\u5e93\u6570\u636e\u4e2d\u5fc3\u3002\n\u901a\u8fc7\u63a5\u5165 jsDelivr CDN\uff0c\u672c\u4ed3\u5e93\u4e3a\u63d2\u4ef6\u63d0\u4f9b\u4e86\u201c\u5f00\u7bb1\u5373\u7528\u201d\u7684\u5728\u7ebf\u753b\u5eca\u529f\u80fd\u3002\u6240\u6709\u5b89\u88c5\u4e86\u8be5\u63d2\u4ef6\u7684\u7528\u6237\uff0c\u53ef\u4ee5\u5728\u65e0\u9700\u672c\u5730\u914d\u7f6e\u7684\u60c5\u51b5\u4e0b\uff0c\u76f4\u63a5\u5728 ComfyUI \u754c\u9762\u4e2d\u6d4f\u89c8\u3001\u68c0\u7d22\u5e76\u8c03\u7528\u7531\u793e\u533a\u5171\u540c\u7ef4\u62a4\u7684\u9ad8\u8d28\u91cf Prompt \u9884\u8bbe\u3001\u753b\u5e08\u98ce\u683c\u53ca\u5176\u5bf9\u5e94\u7684\u751f\u6210\u9884\u89c8\u56fe\u3002\n\n\t\n\t\t\n\t\n\t\n\t\t2. \u5982\u4f55\u53c2\u4e0e\u5185\u5bb9\u8d21\u732e\u2026 See the full description on the dataset page: https://huggingface.co/datasets/FRuoL/ComfyUI-Prompt-CloudDB.",
+  "alternateName": [
+    "FRuoL/ComfyUI-Prompt-CloudDB"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "\u98ce\u82e5\u79bb",
+    "url": "https://huggingface.co/FRuoL"
+  },
+  "keywords": [
+    "1K - 10K",
+    "imagefolder",
+    "Image",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/FRuoL/ComfyUI-Prompt-CloudDB"
+}

@@ -1,0 +1,290 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ccdv/arxiv-summarization/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-section",
+      "name": "parquet-files-for-config-section",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "section/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-document",
+      "name": "parquet-files-for-config-document",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "document/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "section_splits/split_name"
+      },
+      "@id": "section_splits",
+      "name": "section_splits",
+      "description": "Splits for the section config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "section_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "section_splits/split_name": "train"
+        },
+        {
+          "section_splits/split_name": "validation"
+        },
+        {
+          "section_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "section",
+      "name": "section",
+      "description": "ccdv/arxiv-summarization - 'section' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "section/split",
+          "name": "section/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-section"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "section/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "section_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "section/article",
+          "name": "section/article",
+          "description": "Column 'article' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-section"
+            },
+            "extract": {
+              "column": "article"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "section/abstract",
+          "name": "section/abstract",
+          "description": "Column 'abstract' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-section"
+            },
+            "extract": {
+              "column": "abstract"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "document_splits/split_name"
+      },
+      "@id": "document_splits",
+      "name": "document_splits",
+      "description": "Splits for the document config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "document_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "document_splits/split_name": "train"
+        },
+        {
+          "document_splits/split_name": "validation"
+        },
+        {
+          "document_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "document",
+      "name": "document",
+      "description": "ccdv/arxiv-summarization - 'document' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "document/split",
+          "name": "document/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-document"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "document/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "document_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "document/article",
+          "name": "document/article",
+          "description": "Column 'article' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-document"
+            },
+            "extract": {
+              "column": "article"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "document/abstract",
+          "name": "document/abstract",
+          "description": "Column 'abstract' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-document"
+            },
+            "extract": {
+              "column": "abstract"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "arxiv-summarization",
+  "description": "\n\t\n\t\t\n\t\tArxiv dataset for summarization\n\t\n\nDataset for summarization of long documents.Adapted from this repo.Note that original data are pre-tokenized so this dataset returns \" \".join(text) and add \"\\n\" for paragraphs. This dataset is compatible with the run_summarization.py script from Transformers if you add this line to the summarization_name_mapping variable:\n\"ccdv/arxiv-summarization\": (\"article\", \"abstract\")\n\n\n\t\n\t\n\t\n\t\tData Fields\n\t\n\n\nid: paper id\narticle: a string containing the body of\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ccdv/arxiv-summarization.",
+  "alternateName": [
+    "ccdv/arxiv-summarization"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "ccdv",
+    "url": "https://huggingface.co/ccdv"
+  },
+  "keywords": [
+    "summarization",
+    "text-generation",
+    "monolingual",
+    "English",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "conditional-text-generation"
+  ],
+  "url": "https://huggingface.co/datasets/ccdv/arxiv-summarization"
+}

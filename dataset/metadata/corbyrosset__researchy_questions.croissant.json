@@ -1,0 +1,578 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/corbyrosset/researchy_questions/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "corbyrosset/researchy_questions - 'default' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id",
+          "name": "default/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question",
+          "name": "default/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/intrinsic_scores",
+          "name": "default/intrinsic_scores",
+          "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/ambiguous",
+              "name": "default/intrinsic_scores/ambiguous",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "ambiguous"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/incompleteness",
+              "name": "default/intrinsic_scores/incompleteness",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "incompleteness"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/assumptive",
+              "name": "default/intrinsic_scores/assumptive",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "assumptive"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/multi-faceted",
+              "name": "default/intrinsic_scores/multi-faceted",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "multi-faceted"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/knowledge-intensive",
+              "name": "default/intrinsic_scores/knowledge-intensive",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "knowledge-intensive"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/subjective",
+              "name": "default/intrinsic_scores/subjective",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "subjective"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/reasoning-intensive",
+              "name": "default/intrinsic_scores/reasoning-intensive",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "reasoning-intensive"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/intrinsic_scores/harmful",
+              "name": "default/intrinsic_scores/harmful",
+              "description": "Column 'intrinsic_scores' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "intrinsic_scores"
+                },
+                "transform": {
+                  "jsonPath": "harmful"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DocStream",
+          "name": "default/DocStream",
+          "description": "Column 'DocStream' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/DocStream/Url",
+              "name": "default/DocStream/Url",
+              "description": "Column 'DocStream' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DocStream"
+                },
+                "transform": {
+                  "jsonPath": "Url"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DocStream/CluewebURLHash",
+              "name": "default/DocStream/CluewebURLHash",
+              "description": "Column 'DocStream' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DocStream"
+                },
+                "transform": {
+                  "jsonPath": "CluewebURLHash"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DocStream/UrlLanguage",
+              "name": "default/DocStream/UrlLanguage",
+              "description": "Column 'DocStream' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DocStream"
+                },
+                "transform": {
+                  "jsonPath": "UrlLanguage"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DocStream/Title",
+              "name": "default/DocStream/Title",
+              "description": "Column 'DocStream' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DocStream"
+                },
+                "transform": {
+                  "jsonPath": "Title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DocStream/Snippet",
+              "name": "default/DocStream/Snippet",
+              "description": "Column 'DocStream' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DocStream"
+                },
+                "transform": {
+                  "jsonPath": "Snippet"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/DocStream/Click_Cnt",
+              "name": "default/DocStream/Click_Cnt",
+              "description": "Column 'DocStream' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "DocStream"
+                },
+                "transform": {
+                  "jsonPath": "Click_Cnt"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/gpt4_decomposition",
+          "name": "default/gpt4_decomposition",
+          "description": "Column 'gpt4_decomposition' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/gpt4_decomposition/llm",
+              "name": "default/gpt4_decomposition/llm",
+              "description": "Column 'gpt4_decomposition' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "gpt4_decomposition"
+                },
+                "transform": {
+                  "jsonPath": "llm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/gpt4_decomposition/type",
+              "name": "default/gpt4_decomposition/type",
+              "description": "Column 'gpt4_decomposition' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "gpt4_decomposition"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/gpt4_decomposition/headers",
+              "name": "default/gpt4_decomposition/headers",
+              "description": "Column 'gpt4_decomposition' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "gpt4_decomposition"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/gpt4_decomposition/subquestions",
+              "name": "default/gpt4_decomposition/subquestions",
+              "description": "Column 'gpt4_decomposition' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "gpt4_decomposition"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/gpt4_decomposition/queries",
+              "name": "default/gpt4_decomposition/queries",
+              "description": "Column 'gpt4_decomposition' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "gpt4_decomposition"
+                }
+              },
+              "repeated": true
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/decompositional_score",
+          "name": "default/decompositional_score",
+          "description": "Column 'decompositional_score' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "decompositional_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/nonfactoid_score",
+          "name": "default/nonfactoid_score",
+          "description": "Column 'nonfactoid_score' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "nonfactoid_score"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "researchy_questions",
+  "description": "\n\t\n\t\t\n\t\tIntroduction\n\t\n\nResearchy Questions is a set of about 100k Bing queries that users spent the most effort on. After a labor-intensive filtering funnel from billions of queries, these \"needles in the haystack\" are non-factoid, multi-perspective questions that probably require a lot of sub-questions and research in order to answer adequetly. These questions are shown to be harder than other open domain QA datasets like Natural Questions. \nThe train dataset has about 90k samples.\u2026 See the full description on the dataset page: https://huggingface.co/datasets/corbyrosset/researchy_questions.",
+  "alternateName": [
+    "corbyrosset/researchy_questions"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "corby",
+    "url": "https://huggingface.co/corbyrosset"
+  },
+  "keywords": [
+    "question-answering",
+    "English",
+    "cdla-permissive-2.0",
+    "10K - 100K",
+    "json",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2402.17896",
+    "arxiv:2211.15848",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cdla-permissive-2.0/",
+  "url": "https://huggingface.co/datasets/corbyrosset/researchy_questions"
+}

@@ -1,0 +1,185 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/clane9/imagenet-100/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "clane9/imagenet-100 - 'default' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nbonnet, poke bonnet (0), green mamba (1), langur (2), Doberman, Doberman pinscher (3), gyromitra (4), Saluki, gazelle hound (5), vacuum, vacuum cleaner (6), window screen (7), cocktail shaker (8), garden spider, Aranea diademata (9), garter snake, grass snake (10), carbonara (11), pineapple, ananas (12), computer keyboard, keypad (13), tripod (14), komondor (15), American lobster, Northern lobster, Maine lobster, Homarus americanus (16), bannister, banister, balustrade, balusters, handrail (17), honeycomb (18), tile roof (19), papillon (20), boathouse (21), stinkhorn, carrion fungus (22), jean, blue jean, denim (23), Chihuahua (24), Chesapeake Bay retriever (25), robin, American robin, Turdus migratorius (26), tub, vat (27), Great Dane (28), rotisserie (29), bottlecap (30), throne (31), little blue heron, Egretta caerulea (32), rock crab, Cancer irroratus (33), Rottweiler (34), lorikeet (35), Gila monster, Heloderma suspectum (36), head cabbage (37), car wheel (38), coyote, prairie wolf, brush wolf, Canis latrans (39), moped (40), milk can (41), mixing bowl (42), toy terrier (43), chocolate sauce, chocolate syrup (44), rocking chair, rocker (45), wing (46), park bench (47), ambulance (48), football helmet (49), leafhopper (50), cauliflower (51), pirate, pirate ship (52), purse (53), hare (54), lampshade, lamp shade (55), fiddler crab (56), standard poodle (57), Shih-Tzu (58), pedestal, plinth, footstall (59), gibbon, Hylobates lar (60), safety pin (61), English foxhound (62), chime, bell, gong (63), American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier (64), bassinet (65), wild boar, boar, Sus scrofa (66), theater curtain, theatre curtain (67), dung beetle (68), hognose snake, puff adder, sand viper (69), Mexican hairless (70), mortarboard (71), Walker hound, Walker foxhound (72), red fox, Vulpes vulpes (73), modem (74), slide rule, slipstick (75), walking stick, walkingstick, stick insect (76), cinema, movie theater, movie theatre, movie house, picture palace (77), meerkat, mierkat (78), kuvasz (79), obelisk (80), harmonica, mouth organ, harp, mouth harp (81), sarong (82), mousetrap (83), hard disc, hard disk, fixed disk (84), American coot, marsh hen, mud hen, water hen, Fulica americana (85), reel (86), pickup, pickup truck (87), iron, smoothing iron (88), tabby, tabby cat (89), ski mask (90), vizsla, Hungarian pointer (91), laptop, laptop computer (92), stretcher (93), Dutch oven (94), African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus (95), boxer (96), gasmask, respirator, gas helmet (97), goose (98), borzoi, Russian wolfhound (99)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "imagenet-100",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for ImageNet-100\n\t\n\nImageNet-100 is a subset of the original ImageNet-1k dataset containing 100 randomly selected classes. In addition, the images have been resized to 160 pixels on the shorter side.\n\nHomepage: https://github.com/HobbitLong/CMC\nPaper: https://arxiv.org/abs/1906.05849\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tData Instances\n\t\n\nAn example looks like below:\n{\n  'image': <PIL.PngImagePlugin.PngImageFile image mode=RGB size=160x213>,\n  'label': 0\n}\u2026 See the full description on the dataset page: https://huggingface.co/datasets/clane9/imagenet-100.",
+  "alternateName": [
+    "clane9/imagenet-100"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Connor Lane",
+    "url": "https://huggingface.co/clane9"
+  },
+  "keywords": [
+    "image-classification",
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:1906.05849",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/clane9/imagenet-100"
+}

@@ -1,0 +1,968 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/twangodev/radiotalk-us-audio-higgs-noisy/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "twangodev/radiotalk-us-audio-higgs-noisy - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/scenario_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "scenario_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/scenario",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/icao",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "icao"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/region",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "region"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/phase",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "phase"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/aircraft",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/aircraft/callsign",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "aircraft"
+                      },
+                      {
+                        "jsonPath": "callsign"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/aircraft/aircraft_type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "aircraft"
+                      },
+                      {
+                        "jsonPath": "aircraft_type"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/aircraft/wake",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "aircraft"
+                      },
+                      {
+                        "jsonPath": "wake"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/aircraft/operator_class",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "aircraft"
+                      },
+                      {
+                        "jsonPath": "operator_class"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/runway",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "runway"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/sid_star",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "sid_star"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/squawk",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "squawk"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/frequency_mhz",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "frequency_mhz"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/weather",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/weather/wind_dir_deg",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "weather"
+                      },
+                      {
+                        "jsonPath": "wind_dir_deg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/weather/wind_kt",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "weather"
+                      },
+                      {
+                        "jsonPath": "wind_kt"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/weather/vis_sm",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "weather"
+                      },
+                      {
+                        "jsonPath": "vis_sm"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/weather/ceiling_ft",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "weather"
+                      },
+                      {
+                        "jsonPath": "ceiling_ft"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/weather/altimeter_inhg",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "weather"
+                      },
+                      {
+                        "jsonPath": "altimeter_inhg"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/scenario/weather/vmc_imc",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "scenario"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "weather"
+                      },
+                      {
+                        "jsonPath": "vmc_imc"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/time_of_day",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "time_of_day"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/traffic_density",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "traffic_density"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/event",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "event"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/callsign_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "callsign"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/aircraft_type_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "aircraft_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/wake_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "wake"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/operator_class_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "operator_class"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/n_aircraft",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "n_aircraft"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/is_emergency",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "is_emergency"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/is_towered",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "is_towered"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/scenario/artcc",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "scenario"
+                },
+                "transform": {
+                  "jsonPath": "artcc"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/turn_idx",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "turn_idx"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/speaker",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "speaker"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/text_normalized",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "text_normalized"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/voice_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "voice_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/audio",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "audio"
+            },
+            "sampling_rate": 8000
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/tokens",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/tokens/text",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "tokens"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/tokens/start_s",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "tokens"
+                },
+                "transform": {
+                  "jsonPath": "start_s"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/tokens/end_s",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "tokens"
+                },
+                "transform": {
+                  "jsonPath": "end_s"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/prompt_version",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "prompt_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/taxonomy_version",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "taxonomy_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/tts_model",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "tts_model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/clean_row_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "clean_row_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/variant_idx",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "variant_idx"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/seed",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "seed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/profile",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "profile"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/applied_effects",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "applied_effects"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/effective_snr_db",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "effective_snr_db"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/pipeline_version",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "pipeline_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/pipeline_fingerprint",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "pipeline_fingerprint"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "radiotalk-us-audio-higgs-noisy",
+  "description": "twangodev/radiotalk-us-audio-higgs-noisy dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "twangodev/radiotalk-us-audio-higgs-noisy"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "James Ding",
+    "url": "https://huggingface.co/twangodev"
+  },
+  "keywords": [
+    "100K - 1M",
+    "parquet",
+    "Audio",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/twangodev/radiotalk-us-audio-higgs-noisy"
+}

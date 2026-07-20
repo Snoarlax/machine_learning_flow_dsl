@@ -1,0 +1,281 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/huggingface/transformers-metadata/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-frameworks",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "frameworks/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-pipeline_tags",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "pipeline_tags/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "frameworks_splits/split_name"
+      },
+      "@id": "frameworks_splits",
+      "name": "frameworks_splits",
+      "description": "Splits for the frameworks config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "frameworks_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "frameworks_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "frameworks",
+      "description": "huggingface/transformers-metadata - 'frameworks' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "frameworks/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-frameworks"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "frameworks/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "frameworks_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "frameworks/model_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-frameworks"
+            },
+            "extract": {
+              "column": "model_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "frameworks/pytorch",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-frameworks"
+            },
+            "extract": {
+              "column": "pytorch"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "frameworks/processor",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-frameworks"
+            },
+            "extract": {
+              "column": "processor"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "pipeline_tags_splits/split_name"
+      },
+      "@id": "pipeline_tags_splits",
+      "name": "pipeline_tags_splits",
+      "description": "Splits for the pipeline_tags config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pipeline_tags_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "pipeline_tags_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pipeline_tags",
+      "description": "huggingface/transformers-metadata - 'pipeline_tags' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pipeline_tags/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pipeline_tags"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "pipeline_tags/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "pipeline_tags_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pipeline_tags/model_class",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pipeline_tags"
+            },
+            "extract": {
+              "column": "model_class"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pipeline_tags/pipeline_tag",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pipeline_tags"
+            },
+            "extract": {
+              "column": "pipeline_tag"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pipeline_tags/auto_class",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pipeline_tags"
+            },
+            "extract": {
+              "column": "auto_class"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "transformers-metadata",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tTransformers metadata\n\t\n\n",
+  "alternateName": [
+    "huggingface/transformers-metadata",
+    "Transformers metadata"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/huggingface"
+  },
+  "keywords": [
+    "1K - 10K",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/huggingface/transformers-metadata"
+}

@@ -1,0 +1,683 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/SalatielJordao/orkut-communities/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "SalatielJordao/orkut-communities - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/community_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "community_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/community_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "community_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/community_description",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "community_description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/community_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "community_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/community_timestamp",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "community_timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/community_info",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/community_info/key",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "community_info"
+                },
+                "transform": {
+                  "jsonPath": "key"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/community_info/value",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "community_info"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/topic_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "topic_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/topic_title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "topic_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/topic_href",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "topic_href"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/topic_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "topic_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/topic_timestamp",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "topic_timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/summary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "summary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/removed_message_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "removed_message_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/reply_count_text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "reply_count_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/latest_excerpt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "latest_excerpt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/latest_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "latest_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/forum_index_refs",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/forum_index_refs/url",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "forum_index_refs"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/forum_index_refs/timestamp",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "forum_index_refs"
+                },
+                "transform": {
+                  "jsonPath": "timestamp"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/forum_index_refs/page_token",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "forum_index_refs"
+                },
+                "transform": {
+                  "jsonPath": "page_token"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/reply_count",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "reply_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/replies",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/reply_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "reply_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/author_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "author_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/author_name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "author_name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/date",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "date"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/date_iso",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "date_iso"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/reply_title",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "reply_title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/body",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "body"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/url_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/timestamp_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "timestamp"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/digest",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "digest"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/warc",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "warc"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/offset",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "offset"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/replies/size",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "replies"
+                },
+                "transform": {
+                  "jsonPath": "size"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "orkut-communities",
+  "description": "\n\t\n\t\t\n\t\tOrkut Communities Archive Threads\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThis dataset contains text extracted from archived Orkut community pages. It is derived from Internet Archive / Archive Team Orkut WARC and CDX files and converted into a hierarchical Parquet dataset for research use.\nThe dataset focuses on human-authored text fields found in community and forum pages, including community names and descriptions, forum topic metadata, usernames, reply dates, reply titles, and reply bodies.\u2026 See the full description on the dataset page: https://huggingface.co/datasets/SalatielJordao/orkut-communities.",
+  "alternateName": [
+    "SalatielJordao/orkut-communities",
+    "Orkut Communities Archive Threads"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "SalatielJordao",
+    "url": "https://huggingface.co/SalatielJordao"
+  },
+  "keywords": [
+    "text-generation",
+    "text-classification",
+    "multilingual",
+    "Portuguese",
+    "English",
+    "Spanish",
+    "Undetermined",
+    "other",
+    "100M - 1B",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "orkut",
+    "internet-archive",
+    "archive-team",
+    "social-media",
+    "forums",
+    "conversations",
+    "web-archive",
+    "parquet",
+    "portuguese"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/SalatielJordao/orkut-communities"
+}

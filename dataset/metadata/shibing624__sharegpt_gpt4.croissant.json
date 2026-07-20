@@ -1,0 +1,206 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/shibing624/sharegpt_gpt4/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "shibing624/sharegpt_gpt4 - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversations",
+          "name": "default/conversations",
+          "description": "Column 'conversations' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversations/from",
+              "name": "default/conversations/from",
+              "description": "Column 'conversations' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "from"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversations/value",
+              "name": "default/conversations/value",
+              "description": "Column 'conversations' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "sharegpt_gpt4",
+  "description": "\n\t\n\t\t\n\t\tDataset Card\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nShareGPT\u4e2d\u6311\u9009\u51fa\u7684GPT4\u591a\u8f6e\u95ee\u7b54\u6570\u636e\uff0c\u591a\u8bed\u8a00\u95ee\u7b54\u3002\n\n\t\n\t\t\n\t\tLanguages\n\t\n\n\u6570\u636e\u96c6\u662f\u591a\u8bed\u8a00\uff0c\u5305\u62ec\u4e2d\u6587\u3001\u82f1\u6587\u3001\u65e5\u6587\u7b49\u5e38\u7528\u8bed\u8a00\u3002\n\n\t\n\t\t\n\t\tDataset Structure\n\t\n\n\n\t\n\t\t\n\t\tData Fields\n\t\n\nThe data fields are the same among all splits.\n\nconversations: a List of string .\n\nhead -n 1 sharegpt_gpt4.jsonl\n\n{\"conversations\":[\n  {'from': 'human',\n   'value': '\u63a1\u7528\u512a\u96c5\u73fe\u4ee3\u4e2d\u6587\uff0c\u7528\u4e2d\u6587\u7e41\u9ad4\u5b57\u578b\uff0c\u56de\u7b54\u4ee5\u4e0b\u554f\u984c\u3002\u70ba\u6240\u6709\u6a19\u984c\u6216\u5c08\u7528\u5b57\u8a5e\u63d0\u4f9b\u5c0d\u61c9\u7684\u82f1\u8a9e\u7ffb\u8b6f\uff1aUsing scholarly style, summarize in detail James Barr\\'s book \"Semantics of Biblical Language\". Provide\u2026 See the full description on the dataset page: https://huggingface.co/datasets/shibing624/sharegpt_gpt4.",
+  "alternateName": [
+    "shibing624/sharegpt_gpt4",
+    "GPT4 sharegpt"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Ming Xu (\u5f90\u660e)",
+    "url": "https://huggingface.co/shibing624"
+  },
+  "keywords": [
+    "text-classification",
+    "text-generation",
+    "text-scoring",
+    "shibing624",
+    "shibing624",
+    "monolingual",
+    "https://huggingface.co/datasets/openchat/openchat_sharegpt4_dataset/tree/main",
+    "Chinese",
+    "English",
+    "Galician",
+    "Korean",
+    "cc-by-4.0",
+    "100K - 1M",
+    "json",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/shibing624/sharegpt_gpt4"
+}

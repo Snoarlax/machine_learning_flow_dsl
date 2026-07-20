@@ -1,0 +1,726 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Shivamkak/STUZero-Atari-Dynamics/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "Shivamkak/STUZero-Atari-Dynamics - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/description",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/environment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "environment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/checkpoint",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "checkpoint"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/n_episodes",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "n_episodes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/config",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/n_stack",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "n_stack"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/obs_shape",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "obs_shape"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/action_space_size",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "action_space_size"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/gray_scale",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "gray_scale"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/num_channels",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "num_channels"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/down_sample",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "down_sample"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/state_norm",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "state_norm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/config/discount",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "config"
+                },
+                "transform": {
+                  "jsonPath": "discount"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/shapes",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/shapes/frames",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "shapes"
+                },
+                "transform": {
+                  "jsonPath": "frames"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/shapes/latent_states",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "shapes"
+                },
+                "transform": {
+                  "jsonPath": "latent_states"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/shapes/projections",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "shapes"
+                },
+                "transform": {
+                  "jsonPath": "projections"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/stats",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/total_transitions",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "total_transitions"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/n_episodes_collected",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "n_episodes_collected"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/mean_episode_length",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "mean_episode_length"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/std_episode_length",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "std_episode_length"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/mean_episode_reward",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "mean_episode_reward"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/min_episode_reward",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "min_episode_reward"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/stats/max_episode_reward",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "stats"
+                },
+                "transform": {
+                  "jsonPath": "max_episode_reward"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/fields",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/frames_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "frames"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/actions",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "actions"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/rewards",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "rewards"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/latent_states_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "latent_states"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/next_latent_states",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "next_latent_states"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/dynamics_predictions",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "dynamics_predictions"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/projections_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "projections"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/dynamics_projections",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "dynamics_projections"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/dones",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "dones"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/fields/valid_next",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "fields"
+                },
+                "transform": {
+                  "jsonPath": "valid_next"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/notes",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/notes/stacking",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "notes"
+                },
+                "transform": {
+                  "jsonPath": "stacking"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/notes/normalization",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "notes"
+                },
+                "transform": {
+                  "jsonPath": "normalization"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/notes/valid_next_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "notes"
+                },
+                "transform": {
+                  "jsonPath": "valid_next"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "STUZero-Atari-Dynamics",
+  "description": "\n\t\n\t\t\n\t\tSTUZero Atari Dynamics Dataset\n\t\n\nOffline dynamics training datasets collected from trained EfficientZero V2 (EZv2) benchmark models on Atari games. Each game's data is stored in a subfolder named {game}_{steps} indicating the game and the number of training steps of the source checkpoint. While all models were trained for 120K steps, best results in some games were attained at earlier checkpoints. The model with best eval scores was used to curate data for each game.\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Shivamkak/STUZero-Atari-Dynamics.",
+  "alternateName": [
+    "Shivamkak/STUZero-Atari-Dynamics"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Shivam Kak",
+    "url": "https://huggingface.co/Shivamkak"
+  },
+  "keywords": [
+    "reinforcement-learning",
+    "mit",
+    "< 1K",
+    "Text",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "world-models",
+    "dynamics-prediction",
+    "atari",
+    "efficientzero",
+    "spectral-transfer-units"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/Shivamkak/STUZero-Atari-Dynamics"
+}

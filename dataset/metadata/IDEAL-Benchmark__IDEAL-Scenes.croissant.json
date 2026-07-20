@@ -1,0 +1,357 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/IDEAL-Benchmark/IDEAL-Scenes/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-gt",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "gt/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "gt_splits/split_name"
+      },
+      "@id": "gt_splits",
+      "name": "gt_splits",
+      "description": "Splits for the gt config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gt_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "gt_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "gt",
+      "description": "IDEAL-Benchmark/IDEAL-Scenes - 'gt' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gt/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gt"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "gt/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "gt_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gt/scene_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-gt"
+            },
+            "extract": {
+              "column": "scene_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gt/scene",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "gt/scene/room",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/room/type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "room"
+                      },
+                      {
+                        "jsonPath": "type"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/room/size",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "room"
+                      },
+                      {
+                        "jsonPath": "size"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/room/asset_count",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "room"
+                      },
+                      {
+                        "jsonPath": "asset_count"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "gt/scene/objects",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/objects/id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "objects"
+                      },
+                      {
+                        "jsonPath": "id"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/objects/category",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "objects"
+                      },
+                      {
+                        "jsonPath": "category"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/objects/position",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "objects"
+                      },
+                      {
+                        "jsonPath": "position"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/objects/dimensions",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "objects"
+                      },
+                      {
+                        "jsonPath": "dimensions"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "gt/scene/objects/rotation_yaw",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-gt"
+                    },
+                    "extract": {
+                      "column": "scene"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "objects"
+                      },
+                      {
+                        "jsonPath": "rotation_yaw"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "IDEAL-Scenes",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tIDEAL-Bench: Indoor Dataset for Evaluating Analysis by 3D Layout Reasoning\n\t\n\n\nIDEAL-Bench is an evaluation suite that requires VLMs to predict structured 3D layouts on photorealistic indoor scenes across 10 room types, scored along five numerical dimensions (scene validity, physical plausibility, geometric accuracy, object recognition, and grid layout) and a perceptual render-and-compare protocol.\nBuilt on IDEAL-Scenes - 1,000 procedurally generated, re-renderable Blender scenes\u2026 See the full description on the dataset page: https://huggingface.co/datasets/IDEAL-Benchmark/IDEAL-Scenes.",
+  "alternateName": [
+    "IDEAL-Benchmark/IDEAL-Scenes",
+    "IDEAL"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "IDEAL",
+    "url": "https://huggingface.co/IDEAL-Benchmark"
+  },
+  "keywords": [
+    "image-to-text",
+    "object-detection",
+    "English",
+    "cc-by-4.0",
+    "1K - 10K",
+    "Image",
+    "Text",
+    "3D",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "3d",
+    "indoor-scenes",
+    "blender",
+    "layout-reasoning"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/IDEAL-Benchmark/IDEAL-Scenes"
+}

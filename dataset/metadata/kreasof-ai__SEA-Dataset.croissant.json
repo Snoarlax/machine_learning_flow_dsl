@@ -1,0 +1,1219 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/kreasof-ai/SEA-Dataset/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chat",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chat/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-coding",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "coding/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-finance",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "finance/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-math",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "math/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-medical",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "medical/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-multilingual",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "multilingual/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-reasoning",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "reasoning/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-science",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "science/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-translation",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "translation/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chat_splits/split_name"
+      },
+      "@id": "chat_splits",
+      "name": "chat_splits",
+      "description": "Splits for the chat config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chat_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chat_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chat",
+      "description": "kreasof-ai/SEA-Dataset - 'chat' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chat/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chat"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chat/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chat_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chat/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chat"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chat/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chat"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chat/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chat/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chat"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chat/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chat"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "coding_splits/split_name"
+      },
+      "@id": "coding_splits",
+      "name": "coding_splits",
+      "description": "Splits for the coding config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "coding_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "coding_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "coding",
+      "description": "kreasof-ai/SEA-Dataset - 'coding' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "coding/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-coding"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "coding/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "coding_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "coding/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-coding"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "coding/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-coding"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "coding/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "coding/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-coding"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "coding/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-coding"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "finance_splits/split_name"
+      },
+      "@id": "finance_splits",
+      "name": "finance_splits",
+      "description": "Splits for the finance config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "finance_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "finance_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "finance",
+      "description": "kreasof-ai/SEA-Dataset - 'finance' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "finance/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-finance"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "finance/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "finance_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "finance/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-finance"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "finance/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-finance"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "finance/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "finance/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-finance"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "finance/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-finance"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "math_splits/split_name"
+      },
+      "@id": "math_splits",
+      "name": "math_splits",
+      "description": "Splits for the math config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "math_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "math_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "math",
+      "description": "kreasof-ai/SEA-Dataset - 'math' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "math/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "math/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "math_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-math"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "math/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "math/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-math"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "math/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-math"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "medical_splits/split_name"
+      },
+      "@id": "medical_splits",
+      "name": "medical_splits",
+      "description": "Splits for the medical config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "medical_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "medical_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "medical",
+      "description": "kreasof-ai/SEA-Dataset - 'medical' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "medical/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-medical"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "medical/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "medical_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "medical/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-medical"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "medical/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-medical"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "medical/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "medical/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-medical"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "medical/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-medical"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "multilingual_splits/split_name"
+      },
+      "@id": "multilingual_splits",
+      "name": "multilingual_splits",
+      "description": "Splits for the multilingual config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "multilingual_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "multilingual_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "multilingual",
+      "description": "kreasof-ai/SEA-Dataset - 'multilingual' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "multilingual/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-multilingual"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "multilingual/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "multilingual_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multilingual/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-multilingual"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multilingual/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-multilingual"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multilingual/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "multilingual/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-multilingual"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "multilingual/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-multilingual"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "reasoning_splits/split_name"
+      },
+      "@id": "reasoning_splits",
+      "name": "reasoning_splits",
+      "description": "Splits for the reasoning config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "reasoning_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "reasoning_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "reasoning",
+      "description": "kreasof-ai/SEA-Dataset - 'reasoning' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "reasoning/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reasoning"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "reasoning/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "reasoning_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reasoning/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reasoning"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reasoning/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reasoning"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reasoning/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "reasoning/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-reasoning"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "reasoning/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-reasoning"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "science_splits/split_name"
+      },
+      "@id": "science_splits",
+      "name": "science_splits",
+      "description": "Splits for the science config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "science_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "science_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "science",
+      "description": "kreasof-ai/SEA-Dataset - 'science' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "science/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-science"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "science/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "science_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "science/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-science"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "science/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-science"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "science/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "science/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-science"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "science/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-science"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "translation_splits/split_name"
+      },
+      "@id": "translation_splits",
+      "name": "translation_splits",
+      "description": "Splits for the translation config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "translation_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "translation_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "translation",
+      "description": "kreasof-ai/SEA-Dataset - 'translation' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "translation/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-translation"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "translation/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "translation_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "translation/num_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-translation"
+            },
+            "extract": {
+              "column": "num_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "translation/json_metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-translation"
+            },
+            "extract": {
+              "column": "json_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "translation/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "translation/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-translation"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "translation/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-translation"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "SEA-Dataset",
+  "description": "\n\n\n\t\n\t\t\n\t\tSEA-Dataset by Kreasof AI\n\t\n\nThe SEA-Dataset is a large-scale, multilingual, and instruction-based dataset curated by Kreasof AI. It combines over 34 high-quality, publicly available datasets, with a significant focus on enhancing the representation of Southeast Asian (SEA) languages. This dataset is designed for training and fine-tuning large language models (LLMs) to be more capable in a variety of domains including reasoning, mathematics, coding, and multilingual tasks, while also\u2026 See the full description on the dataset page: https://huggingface.co/datasets/kreasof-ai/SEA-Dataset.",
+  "alternateName": [
+    "kreasof-ai/SEA-Dataset"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Kreasof AI",
+    "url": "https://huggingface.co/kreasof-ai"
+  },
+  "keywords": [
+    "text-generation",
+    "Indonesian",
+    "Malay",
+    "Thai",
+    "Vietnamese",
+    "Tagalog",
+    "Sundanese",
+    "Javanese",
+    "Khmer",
+    "English",
+    "10M - 100M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/kreasof-ai/SEA-Dataset"
+}

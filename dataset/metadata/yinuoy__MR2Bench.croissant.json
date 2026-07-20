@@ -1,0 +1,404 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/yinuoy/MR2Bench/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-image",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "image/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-video",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "video/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "image_splits/split_name"
+      },
+      "@id": "image_splits",
+      "name": "image_splits",
+      "description": "Splits for the image config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "image_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "image_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "image",
+      "description": "yinuoy/MR2Bench - 'image' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "image/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "image/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "image_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image/image",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image"
+            },
+            "extract": {
+              "column": "image"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image/image_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image"
+            },
+            "extract": {
+              "column": "image_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image/responses",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "image/responses/model",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-image"
+                },
+                "extract": {
+                  "column": "responses"
+                },
+                "transform": {
+                  "jsonPath": "model"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "image/responses/response",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-image"
+                },
+                "extract": {
+                  "column": "responses"
+                },
+                "transform": {
+                  "jsonPath": "response"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image/ranking",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image"
+            },
+            "extract": {
+              "column": "ranking"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-image"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "video_splits/split_name"
+      },
+      "@id": "video_splits",
+      "name": "video_splits",
+      "description": "Splits for the video config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "video_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "video_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "video",
+      "description": "yinuoy/MR2Bench - 'video' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "video/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "video/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "video_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video/video",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video"
+            },
+            "extract": {
+              "column": "video"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video/responses",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "video/responses/model_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video"
+                },
+                "extract": {
+                  "column": "responses"
+                },
+                "transform": {
+                  "jsonPath": "model"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "video/responses/response_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-video"
+                },
+                "extract": {
+                  "column": "responses"
+                },
+                "transform": {
+                  "jsonPath": "response"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "video/ranking",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-video"
+            },
+            "extract": {
+              "column": "ranking"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "MR2Bench",
+  "description": "\n\t\n\t\t\n\t\tMR\u00b2Bench\n\t\n\nMR\u00b2Bench (Multi-Response Multimodal Reward Bench) is a pair of benchmarks for evaluating multimodal reward models on N-way ranking tasks. Unlike existing benchmarks that only support pairwise comparisons, MR\u00b2Bench provides N-way human-annotated rankings over responses from multiple diverse models, enabling evaluation of both pairwise and listwise ranking capabilities.\nThis benchmark is described in our paper:\nYou Only Judge Once: Multi-response Reward Modeling in a Single\u2026 See the full description on the dataset page: https://huggingface.co/datasets/yinuoy/MR2Bench.",
+  "alternateName": [
+    "yinuoy/MR2Bench"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Yinuo Yang",
+    "url": "https://huggingface.co/yinuoy"
+  },
+  "keywords": [
+    "image-text-to-text",
+    "video-text-to-text",
+    "English",
+    "odc-by",
+    "< 1K",
+    "json",
+    "Image",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2604.10966",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "reward-modeling",
+    "preference-learning",
+    "multimodal",
+    "vision-language",
+    "N-way-ranking",
+    "benchmark"
+  ],
+  "license": "https://choosealicense.com/licenses/odc-by/",
+  "url": "https://huggingface.co/datasets/yinuoy/MR2Bench"
+}

@@ -1,0 +1,235 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tinyBenchmarks/tinyMMLU/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-all",
+      "name": "parquet-files-for-config-all",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "all/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "all_splits/split_name"
+      },
+      "@id": "all_splits",
+      "name": "all_splits",
+      "description": "Splits for the all config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "all_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "all_splits/split_name": "test"
+        },
+        {
+          "all_splits/split_name": "dev"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "all",
+      "name": "all",
+      "description": "tinyBenchmarks/tinyMMLU - 'all' subset\n\nAdditional information:\n- 2 splits: test, dev",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "all/split",
+          "name": "all/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "all/(?:partial-)?(test|dev)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "all_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/question",
+          "name": "all/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/subject",
+          "name": "all/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/choices",
+          "name": "all/choices",
+          "description": "Column 'choices' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "choices"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/answer",
+          "name": "all/answer",
+          "description": "ClassLabel column 'answer' from the Hugging Face parquet file.\nLabels:\nA (0), B (1), C (2), D (3)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/input_formatted",
+          "name": "all/input_formatted",
+          "description": "Column 'input_formatted' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "input_formatted"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "tinyMMLU",
+  "description": "\n\t\n\t\t\n\t\ttinyMMLU\n\t\n\nWelcome to tinyMMLU! This dataset serves as a concise version of the MMLU dataset, offering a subset of 100 data points selected from the original compilation. \ntinyMMLU is designed to enable users to efficiently estimate the performance of a large language model (LLM) with reduced dataset size, saving computational resources \nwhile maintaining the essence of the MMLU evaluation.\n\n\t\n\t\t\n\t\n\t\n\t\tFeatures\n\t\n\n\nCompact Dataset: With only 100 data points, tinyMMLU provides a swift\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tinyBenchmarks/tinyMMLU.",
+  "alternateName": [
+    "tinyBenchmarks/tinyMMLU",
+    "tinyMMLU"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "tinyBenchmarks",
+    "url": "https://huggingface.co/tinyBenchmarks"
+  },
+  "keywords": [
+    "question-answering",
+    "multiple-choice-qa",
+    "no-annotation",
+    "expert-generated",
+    "monolingual",
+    "cais/mmlu",
+    "English",
+    "< 1K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2402.14992",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/tinyBenchmarks/tinyMMLU"
+}

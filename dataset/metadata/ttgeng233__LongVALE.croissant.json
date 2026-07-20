@@ -1,0 +1,212 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ttgeng233/LongVALE/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-LongVALE",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "LongVALE/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "LongVALE_splits/split_name"
+      },
+      "@id": "LongVALE_splits",
+      "name": "LongVALE_splits",
+      "description": "Splits for the LongVALE config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "LongVALE_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "LongVALE_splits/split_name": "eval"
+        },
+        {
+          "LongVALE_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "LongVALE",
+      "description": "ttgeng233/LongVALE - 'LongVALE' subset\n\nAdditional information:\n- 2 splits: eval, train",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "LongVALE/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-LongVALE"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "LongVALE/(?:partial-)?(eval|train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "LongVALE_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "LongVALE/video_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-LongVALE"
+            },
+            "extract": {
+              "column": "video_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "LongVALE/duration",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-LongVALE"
+            },
+            "extract": {
+              "column": "duration"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "LongVALE/timestamp",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-LongVALE"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "LongVALE/sentence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-LongVALE"
+            },
+            "extract": {
+              "column": "sentence"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "LongVALE",
+  "description": "Dataset Card for LongVALE\n\n\t\n\t\t\n\t\tUses\n\t\n\nThis dataset is designed for training and evaluating models on omni-modal (vision-audio-language-event) fine-grained video understanding tasks. It is intended for academic research and educational purposes only. For data generated using third-party models (e.g., Gemini-1.5-Pro, GPT-4o, Qwen-Audio), users must comply with the respective model providers' usage policies.\n\n\n\t\n\t\t\n\t\tData Sources\n\t\n\nLongVALE comprises 8,411 long videos (549 hours) with 105\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ttgeng233/LongVALE.",
+  "alternateName": [
+    "ttgeng233/LongVALE"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Tiantian Geng",
+    "url": "https://huggingface.co/ttgeng233"
+  },
+  "keywords": [
+    "visual-question-answering",
+    "English",
+    "cc-by-nc-sa-4.0",
+    "100K - 1M",
+    "parquet",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2411.19772",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "audio-visual",
+    "long-video",
+    "vision-language-audio",
+    "temporal-grounding",
+    "dense-video-captioning",
+    "omni-modality"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-sa-4.0/",
+  "url": "https://huggingface.co/datasets/ttgeng233/LongVALE"
+}

@@ -1,0 +1,718 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/open-r1/DAPO-Math-17k-Processed/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-all",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "all/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-cn",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "cn/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-en",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "en/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "all_splits/split_name"
+      },
+      "@id": "all_splits",
+      "name": "all_splits",
+      "description": "Splits for the all config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "all_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "all_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "all",
+      "description": "open-r1/DAPO-Math-17k-Processed - 'all' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "all/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "all/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "all_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/solution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "solution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/data_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "data_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/source_prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "all/source_prompt/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-all"
+                },
+                "extract": {
+                  "column": "source_prompt"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "all/source_prompt/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-all"
+                },
+                "extract": {
+                  "column": "source_prompt"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/ability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-all"
+            },
+            "extract": {
+              "column": "ability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/reward_model",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "all/reward_model/ground_truth",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-all"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "ground_truth"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "all/reward_model/style",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-all"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "style"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "all/extra_info",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "all/extra_info/index",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-all"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "index"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "cn_splits/split_name"
+      },
+      "@id": "cn_splits",
+      "name": "cn_splits",
+      "description": "Splits for the cn config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cn_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "cn_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cn",
+      "description": "open-r1/DAPO-Math-17k-Processed - 'cn' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cn/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cn"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "cn/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "cn_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cn"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/solution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cn"
+            },
+            "extract": {
+              "column": "solution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/data_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cn"
+            },
+            "extract": {
+              "column": "data_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/source_prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "cn/source_prompt/content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-cn"
+                },
+                "extract": {
+                  "column": "source_prompt"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cn/source_prompt/role_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-cn"
+                },
+                "extract": {
+                  "column": "source_prompt"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/ability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-cn"
+            },
+            "extract": {
+              "column": "ability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/reward_model",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "cn/reward_model/ground_truth_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-cn"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "ground_truth"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cn/reward_model/style_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-cn"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "style"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cn/extra_info",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "cn/extra_info/index_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-cn"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "index"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "en_splits/split_name"
+      },
+      "@id": "en_splits",
+      "name": "en_splits",
+      "description": "Splits for the en config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "en_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "en_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "en",
+      "description": "open-r1/DAPO-Math-17k-Processed - 'en' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "en/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-en"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "en/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "en_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/prompt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-en"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/solution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-en"
+            },
+            "extract": {
+              "column": "solution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/data_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-en"
+            },
+            "extract": {
+              "column": "data_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/source_prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "en/source_prompt/content_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-en"
+                },
+                "extract": {
+                  "column": "source_prompt"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "en/source_prompt/role_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-en"
+                },
+                "extract": {
+                  "column": "source_prompt"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/ability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-en"
+            },
+            "extract": {
+              "column": "ability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/reward_model",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "en/reward_model/ground_truth_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-en"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "ground_truth"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "en/reward_model/style_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-en"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "style"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "en/extra_info",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "en/extra_info/index_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-en"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "index"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "DAPO-Math-17k-Processed",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for DAPO-Math-17k-Processed\n\t\n\nThis is a processed version of BytedTsinghua-SIA/DAPO-Math-17k where we have:\n\nDeduplicated the prompts\nReformatted the prompts and ground truth answers to be compatible with TRL's GRPO trainer\n\nWe have also derived pure English and Chinese subsets. \nThe full dataset processing logic can be found in create_dataset.py.\nIf you find this dataset useful in your work, please cite the original source with:\n@misc{yu2025dapoopensourcellmreinforcement\u2026 See the full description on the dataset page: https://huggingface.co/datasets/open-r1/DAPO-Math-17k-Processed.",
+  "alternateName": [
+    "open-r1/DAPO-Math-17k-Processed"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Open R1",
+    "url": "https://huggingface.co/open-r1"
+  },
+  "keywords": [
+    "10K - 100K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2503.14476",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/open-r1/DAPO-Math-17k-Processed"
+}

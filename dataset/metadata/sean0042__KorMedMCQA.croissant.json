@@ -1,0 +1,1108 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/sean0042/KorMedMCQA/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-dentist",
+      "name": "parquet-files-for-config-dentist",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "dentist/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-doctor",
+      "name": "parquet-files-for-config-doctor",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "doctor/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-nurse",
+      "name": "parquet-files-for-config-nurse",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "nurse/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-pharm",
+      "name": "parquet-files-for-config-pharm",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "pharm/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "dentist_splits/split_name"
+      },
+      "@id": "dentist_splits",
+      "name": "dentist_splits",
+      "description": "Splits for the dentist config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dentist_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "dentist_splits/split_name": "train"
+        },
+        {
+          "dentist_splits/split_name": "dev"
+        },
+        {
+          "dentist_splits/split_name": "test"
+        },
+        {
+          "dentist_splits/split_name": "fewshot"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dentist",
+      "name": "dentist",
+      "description": "sean0042/KorMedMCQA - 'dentist' subset\n\nAdditional information:\n- 4 splits: train, dev, test, fewshot",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/split",
+          "name": "dentist/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "dentist/(?:partial-)?(train|dev|test|fewshot)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "dentist_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/subject",
+          "name": "dentist/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/year",
+          "name": "dentist/year",
+          "description": "Column 'year' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/period",
+          "name": "dentist/period",
+          "description": "Column 'period' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "period"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/q_number",
+          "name": "dentist/q_number",
+          "description": "Column 'q_number' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "q_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/question",
+          "name": "dentist/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/A",
+          "name": "dentist/A",
+          "description": "Column 'A' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "A"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/B",
+          "name": "dentist/B",
+          "description": "Column 'B' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "B"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/C",
+          "name": "dentist/C",
+          "description": "Column 'C' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/D",
+          "name": "dentist/D",
+          "description": "Column 'D' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "D"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/E",
+          "name": "dentist/E",
+          "description": "Column 'E' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "E"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/answer",
+          "name": "dentist/answer",
+          "description": "Column 'answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dentist/cot",
+          "name": "dentist/cot",
+          "description": "Column 'cot' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dentist"
+            },
+            "extract": {
+              "column": "cot"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "doctor_splits/split_name"
+      },
+      "@id": "doctor_splits",
+      "name": "doctor_splits",
+      "description": "Splits for the doctor config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "doctor_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "doctor_splits/split_name": "train"
+        },
+        {
+          "doctor_splits/split_name": "dev"
+        },
+        {
+          "doctor_splits/split_name": "test"
+        },
+        {
+          "doctor_splits/split_name": "fewshot"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "doctor",
+      "name": "doctor",
+      "description": "sean0042/KorMedMCQA - 'doctor' subset\n\nAdditional information:\n- 4 splits: train, dev, test, fewshot",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/split",
+          "name": "doctor/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "doctor/(?:partial-)?(train|dev|test|fewshot)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "doctor_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/subject",
+          "name": "doctor/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/year",
+          "name": "doctor/year",
+          "description": "Column 'year' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/period",
+          "name": "doctor/period",
+          "description": "Column 'period' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "period"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/q_number",
+          "name": "doctor/q_number",
+          "description": "Column 'q_number' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "q_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/question",
+          "name": "doctor/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/A",
+          "name": "doctor/A",
+          "description": "Column 'A' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "A"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/B",
+          "name": "doctor/B",
+          "description": "Column 'B' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "B"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/C",
+          "name": "doctor/C",
+          "description": "Column 'C' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/D",
+          "name": "doctor/D",
+          "description": "Column 'D' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "D"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/E",
+          "name": "doctor/E",
+          "description": "Column 'E' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "E"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/answer",
+          "name": "doctor/answer",
+          "description": "Column 'answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "doctor/cot",
+          "name": "doctor/cot",
+          "description": "Column 'cot' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-doctor"
+            },
+            "extract": {
+              "column": "cot"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "nurse_splits/split_name"
+      },
+      "@id": "nurse_splits",
+      "name": "nurse_splits",
+      "description": "Splits for the nurse config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "nurse_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "nurse_splits/split_name": "train"
+        },
+        {
+          "nurse_splits/split_name": "dev"
+        },
+        {
+          "nurse_splits/split_name": "test"
+        },
+        {
+          "nurse_splits/split_name": "fewshot"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "nurse",
+      "name": "nurse",
+      "description": "sean0042/KorMedMCQA - 'nurse' subset\n\nAdditional information:\n- 4 splits: train, dev, test, fewshot",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/split",
+          "name": "nurse/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "nurse/(?:partial-)?(train|dev|test|fewshot)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "nurse_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/subject",
+          "name": "nurse/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/year",
+          "name": "nurse/year",
+          "description": "Column 'year' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/period",
+          "name": "nurse/period",
+          "description": "Column 'period' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "period"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/q_number",
+          "name": "nurse/q_number",
+          "description": "Column 'q_number' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "q_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/question",
+          "name": "nurse/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/A",
+          "name": "nurse/A",
+          "description": "Column 'A' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "A"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/B",
+          "name": "nurse/B",
+          "description": "Column 'B' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "B"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/C",
+          "name": "nurse/C",
+          "description": "Column 'C' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/D",
+          "name": "nurse/D",
+          "description": "Column 'D' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "D"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/E",
+          "name": "nurse/E",
+          "description": "Column 'E' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "E"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/answer",
+          "name": "nurse/answer",
+          "description": "Column 'answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nurse/cot",
+          "name": "nurse/cot",
+          "description": "Column 'cot' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-nurse"
+            },
+            "extract": {
+              "column": "cot"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "pharm_splits/split_name"
+      },
+      "@id": "pharm_splits",
+      "name": "pharm_splits",
+      "description": "Splits for the pharm config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pharm_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "pharm_splits/split_name": "train"
+        },
+        {
+          "pharm_splits/split_name": "dev"
+        },
+        {
+          "pharm_splits/split_name": "test"
+        },
+        {
+          "pharm_splits/split_name": "fewshot"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pharm",
+      "name": "pharm",
+      "description": "sean0042/KorMedMCQA - 'pharm' subset\n\nAdditional information:\n- 4 splits: train, dev, test, fewshot",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/split",
+          "name": "pharm/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "pharm/(?:partial-)?(train|dev|test|fewshot)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "pharm_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/subject",
+          "name": "pharm/subject",
+          "description": "Column 'subject' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/year",
+          "name": "pharm/year",
+          "description": "Column 'year' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/period",
+          "name": "pharm/period",
+          "description": "Column 'period' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "period"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/q_number",
+          "name": "pharm/q_number",
+          "description": "Column 'q_number' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "q_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/question",
+          "name": "pharm/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/A",
+          "name": "pharm/A",
+          "description": "Column 'A' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "A"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/B",
+          "name": "pharm/B",
+          "description": "Column 'B' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "B"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/C",
+          "name": "pharm/C",
+          "description": "Column 'C' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/D",
+          "name": "pharm/D",
+          "description": "Column 'D' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "D"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/E",
+          "name": "pharm/E",
+          "description": "Column 'E' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "E"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/answer",
+          "name": "pharm/answer",
+          "description": "Column 'answer' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pharm/cot",
+          "name": "pharm/cot",
+          "description": "Column 'cot' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-pharm"
+            },
+            "extract": {
+              "column": "cot"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "KorMedMCQA",
+  "description": "\n\t\n\t\t\n\t\tKorMedMCQA : Multi-Choice Question Answering Benchmark for Korean Healthcare Professional Licensing Examinations\n\t\n\nWe present KorMedMCQA, the first Korean Medical Multiple-Choice Question\nAnswering benchmark, derived from professional healthcare licensing\nexaminations conducted in Korea between 2012 and 2024. The dataset contains\n7,469 questions from examinations for doctor, nurse, pharmacist, and dentist,\ncovering a wide range of medical disciplines. We evaluate the performance of 59\u2026 See the full description on the dataset page: https://huggingface.co/datasets/sean0042/KorMedMCQA.",
+  "alternateName": [
+    "sean0042/KorMedMCQA"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "kweon",
+    "url": "https://huggingface.co/sean0042"
+  },
+  "keywords": [
+    "question-answering",
+    "Korean",
+    "cc-by-nc-2.0",
+    "1K - 10K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2403.01469",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "medical"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-2.0/",
+  "url": "https://huggingface.co/datasets/sean0042/KorMedMCQA"
+}

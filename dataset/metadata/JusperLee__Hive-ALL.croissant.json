@@ -1,0 +1,580 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/JusperLee/Hive-ALL/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "JusperLee/Hive-ALL - 'default' subset (first 5GB)\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/mix.wav",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "mix.wav"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/s1.wav",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "s1.wav"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/s2.wav",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "s2.wav"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/json",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/dataset_info",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/dataset_info/sample_rate",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "dataset_info"
+                      },
+                      {
+                        "jsonPath": "sample_rate"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/dataset_info/split",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "dataset_info"
+                      },
+                      {
+                        "jsonPath": "split"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/dataset_info/target_duration",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "dataset_info"
+                      },
+                      {
+                        "jsonPath": "target_duration"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/mix_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "mix_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/mixing_params",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/mixing_params/final_max_amplitude",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "mixing_params"
+                      },
+                      {
+                        "jsonPath": "final_max_amplitude"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/mixing_params/global_normalization_factor",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "mixing_params"
+                      },
+                      {
+                        "jsonPath": "global_normalization_factor"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/json/sources",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/applied_weight",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "applied_weight"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/chunk_end_second",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "chunk_end_second"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/chunk_start_second",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "chunk_start_second"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/crop_end_second",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "crop_end_second"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/crop_start_second",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "crop_start_second"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/label",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "label"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/path",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "path"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/rms_gain",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "rms_gain"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/snr_db",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "snr_db"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/json/sources/source_id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "json"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "sources"
+                      },
+                      {
+                        "jsonPath": "source_id"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/__url__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "__url__"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Hive-ALL",
+  "description": "A Semantically Consistent Dataset for Data-Efficient Query-Based Universal Sound Separation\n\n  \n\n\n  Kai Li*, Jintao Cheng*, Chang Zeng, Zijun Yan, Helin Wang, Zixiong Su, Bo Zheng, Xiaolin Hu\n    Tsinghua University, Shanda AI, Johns Hopkins University\n    *Equal contribution\n  \ud83d\udcdc Arxiv 2026 | \ud83c\udfb6 Demo | \ud83e\udd17 Metadata | \ud83e\udd17 Hive-ALL Audio | \ud83e\udd17 Space\n\n\n\n  \n  \n\n\n\n\n\t\n\t\t\n\t\t\ud83d\udca5 News\n\t\n\n\n[2026-05-21] Hive-ALL is now also available on ModelScope for users in China who prefer faster downloads via the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/JusperLee/Hive-ALL.",
+  "alternateName": [
+    "JusperLee/Hive-ALL"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Kai Li",
+    "url": "https://huggingface.co/JusperLee"
+  },
+  "keywords": [
+    "audio-classification",
+    "audio-to-audio",
+    "English",
+    "apache-2.0",
+    "1M - 10M",
+    "webdataset",
+    "Audio",
+    "Text",
+    "Datasets",
+    "WebDataset",
+    "Croissant",
+    "arxiv:2601.22599",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "audio-separation",
+    "universal-separation",
+    "audio-scene-understanding"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/JusperLee/Hive-ALL"
+}

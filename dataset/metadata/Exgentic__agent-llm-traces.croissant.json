@@ -1,0 +1,809 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Exgentic/agent-llm-traces/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "Exgentic/agent-llm-traces - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/harness",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "harness"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/benchmark",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "benchmark"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/models",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "models"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/max_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "max_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/total_tokens",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "total_tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/spans",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/span_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "span_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/kind",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "kind"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/start_time",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "start_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/end_time",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "end_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/attributes",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.operation.name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.operation.name']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.request.model",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.request.model']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.response.model",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.response.model']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.usage.input_tokens",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.usage.input_tokens']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.usage.output_tokens",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.usage.output_tokens']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.response.id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.response.id']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.response.finish_reasons",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.response.finish_reasons']"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.input.messages",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.input.messages']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.output.messages",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.output.messages']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/attributes/gen_ai.tool.definitions",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "['gen_ai.tool.definitions']"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/resource_attributes",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/resource_attributes/telemetry.sdk.language",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "resource_attributes"
+                      },
+                      {
+                        "jsonPath": "['telemetry.sdk.language']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/resource_attributes/telemetry.sdk.name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "resource_attributes"
+                      },
+                      {
+                        "jsonPath": "['telemetry.sdk.name']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/resource_attributes/telemetry.sdk.version",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "resource_attributes"
+                      },
+                      {
+                        "jsonPath": "['telemetry.sdk.version']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/resource_attributes/service.name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "resource_attributes"
+                      },
+                      {
+                        "jsonPath": "['service.name']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/resource_attributes/service.version",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "resource_attributes"
+                      },
+                      {
+                        "jsonPath": "['service.version']"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/status",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/status/code",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "status"
+                      },
+                      {
+                        "jsonPath": "code"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/spans/status/message",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "spans"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "status"
+                      },
+                      {
+                        "jsonPath": "message"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/harness",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "harness"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/benchmark",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "benchmark"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/models",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "models"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/session_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "session_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/spans/trace_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "spans"
+                },
+                "transform": {
+                  "jsonPath": "trace_id"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/collected_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "collected_at"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "agent-llm-traces",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tMulti-Benchmark LLM Agent Traces\n\t\n\nA comprehensive dataset of OpenTelemetry traces capturing LLM inference behavior across multiple agent frameworks, benchmarks, and model providers. This dataset enables research into LLM performance analysis, agent behavior patterns, and inference optimization.\nCollected by Exgentic - A platform for LLM observability and performance optimization.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Overview\n\t\n\nThis dataset contains 1,781 execution traces capturing detailed agent\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Exgentic/agent-llm-traces.",
+  "alternateName": [
+    "Exgentic/agent-llm-traces"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Exgentic",
+    "url": "https://huggingface.co/Exgentic"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "cdla-permissive-2.0",
+    "1K - 10K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "llm",
+    "traces",
+    "opentelemetry",
+    "benchmarks",
+    "agents"
+  ],
+  "license": "https://choosealicense.com/licenses/cdla-permissive-2.0/",
+  "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces"
+}

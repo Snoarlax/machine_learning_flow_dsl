@@ -1,0 +1,459 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/VyoJ/BridgeData-V2-Scripted-Videos/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "VyoJ/BridgeData-V2-Scripted-Videos - 'default' subset\n\nAdditional information:\n- 1 skipped column: video",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/campaign_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "campaign_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/session_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "session_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/trajectory_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "trajectory_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/trajectory_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "trajectory_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/num_frames",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "num_frames"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/observation_data",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/joint_effort",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "joint_effort"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/qpos",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "qpos"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/qvel",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "qvel"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/full_state",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "full_state"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/state",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "state"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/desired_state",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "desired_state"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/time_stamp",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "time_stamp"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/eef_transform",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "eef_transform"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/high_bound",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "high_bound"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/low_bound",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "low_bound"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/env_done",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "env_done"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/observation_data/t_get_obs",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "observation_data"
+                },
+                "transform": {
+                  "jsonPath": "t_get_obs"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/policy_data",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/policy_data/actions",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "policy_data"
+                },
+                "transform": {
+                  "jsonPath": "actions"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "BridgeData-V2-Scripted-Videos",
+  "description": "\n\t\n\t\t\n\t\tBridgeData V2 Video Dataset\n\t\n\nThis dataset contains videos from BridgeData V2 trajectories in VideoFolder format.\n\n\t\n\t\t\n\t\tDerived From\n\t\n\nThis dataset is a derivative of the 30 GB scripted subset of BridgeData V2 from RAIL-Berkeley. All rights and original licensing apply.\n\n\t\n\t\t\n\t\tCitation\n\t\n\nIf you use this dataset, please cite the original BridgeData V2 paper:\n@inproceedings{walke2023bridgedata,\n    title={BridgeData V2: A Dataset for Robot Learning at Scale},\n    author={Walke\u2026 See the full description on the dataset page: https://huggingface.co/datasets/VyoJ/BridgeData-V2-Scripted-Videos.",
+  "alternateName": [
+    "VyoJ/BridgeData-V2-Scripted-Videos"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "VyoJ",
+    "url": "https://huggingface.co/VyoJ"
+  },
+  "keywords": [
+    "video-text-to-text",
+    "English",
+    "cc-by-4.0",
+    "1K - 10K",
+    "Tabular",
+    "Text",
+    "Video",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/VyoJ/BridgeData-V2-Scripted-Videos"
+}

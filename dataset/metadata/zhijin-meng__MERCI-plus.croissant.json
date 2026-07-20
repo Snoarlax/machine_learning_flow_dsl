@@ -1,0 +1,1075 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/zhijin-meng/MERCI-plus/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-turns",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "turns/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-conflict_stratum",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "conflict_stratum/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-sessions",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "sessions/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-turns_user",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "turns_user/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "turns_splits/split_name"
+      },
+      "@id": "turns_splits",
+      "name": "turns_splits",
+      "description": "Splits for the turns config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "turns_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "turns_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "turns",
+      "description": "zhijin-meng/MERCI-plus - 'turns' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "turns/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "turns/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "turns_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/recording_folder",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "recording_folder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/cohort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "cohort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/alignment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/content",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "content"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/turn",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "turn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/t_start_sec",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "t_start_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/t_end_sec",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "t_end_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/timeline_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "timeline_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/emotion_visual",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "emotion_visual"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/sentiment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "sentiment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/sentiment_score",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "sentiment_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/affect_fused",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "affect_fused"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/affect_fused_confidence",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "affect_fused_confidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/cross_modal_valence_conflict",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "cross_modal_valence_conflict"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/cross_modal_turn_class",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "cross_modal_turn_class"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/asr_match_note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "asr_match_note"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns/asr_match_score",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns"
+            },
+            "extract": {
+              "column": "asr_match_score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "conflict_stratum_splits/split_name"
+      },
+      "@id": "conflict_stratum_splits",
+      "name": "conflict_stratum_splits",
+      "description": "Splits for the conflict_stratum config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "conflict_stratum_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "conflict_stratum",
+      "description": "zhijin-meng/MERCI-plus - 'conflict_stratum' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "conflict_stratum/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "conflict_stratum_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/turn",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "column": "turn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/emotion_visual",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "column": "emotion_visual"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/sentiment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "column": "sentiment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "conflict_stratum/content",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-conflict_stratum"
+            },
+            "extract": {
+              "column": "content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "sessions_splits/split_name"
+      },
+      "@id": "sessions_splits",
+      "name": "sessions_splits",
+      "description": "Splits for the sessions config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sessions_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "sessions_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sessions",
+      "description": "zhijin-meng/MERCI-plus - 'sessions' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "sessions/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "sessions_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/recording_folder",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "recording_folder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/cohort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "cohort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/alignment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/n_messages",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "n_messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/n_user_turns",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "n_user_turns"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/n_user_labelled",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "n_user_labelled"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/duration_sec",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "duration_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/has_video",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "has_video"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/has_audio",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "has_audio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sessions/dialogue_path",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-sessions"
+            },
+            "extract": {
+              "column": "dialogue_path"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "turns_user_splits/split_name"
+      },
+      "@id": "turns_user_splits",
+      "name": "turns_user_splits",
+      "description": "Splits for the turns_user config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "turns_user_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "turns_user",
+      "description": "zhijin-meng/MERCI-plus - 'turns_user' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "turns_user/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "turns_user_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/recording_folder",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "recording_folder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/cohort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "cohort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/alignment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/message_index",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "message_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/content",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "content"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/t_start_sec",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "t_start_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/t_end_sec",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "t_end_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/timeline_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "timeline_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/emotion_visual",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "emotion_visual"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/sentiment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "sentiment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/sentiment_score",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "sentiment_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/cross_modal_valence_conflict",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "cross_modal_valence_conflict"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/cross_modal_turn_class",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "cross_modal_turn_class"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/asr_match_score",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "asr_match_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/asr_match_note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "asr_match_note"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/turn",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "turn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/affect_fused",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "affect_fused"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "turns_user/affect_fused_confidence",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-turns_user"
+            },
+            "extract": {
+              "column": "affect_fused_confidence"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "MERCI-plus",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tMERCI \u2014 Multimodal Emotionally-aware Robot Dialogue Corpus\n\t\n\nReal-robot open-domain dialogues collected with the PERCY conversational system on the ARI social robot.\nEach session includes synchronized video (3 views), audio, transcripts, visual emotion (FER), text sentiment (VADER), and persona metadata. This release adds a turn-level cross-modal audit and two indexing benchmarks from our journal extension of CBMI 2025 MERCI.\n\n\n\t\n\t\t\n\nCount\n\n\n\t\t\nSessions\n41\n\n\nDialogue turns (user +\u2026 See the full description on the dataset page: https://huggingface.co/datasets/zhijin-meng/MERCI-plus.",
+  "alternateName": [
+    "zhijin-meng/MERCI-plus"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "zhijinmeng",
+    "url": "https://huggingface.co/zhijin-meng"
+  },
+  "keywords": [
+    "text-classification",
+    "text-generation",
+    "English",
+    "apache-2.0",
+    "1K - 10K",
+    "json",
+    "Tabular",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "multimodal",
+    "human-robot-interaction",
+    "emotion",
+    "dialogue",
+    "affective-computing",
+    "cross-modal-learning",
+    "benchmark"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/zhijin-meng/MERCI-plus"
+}

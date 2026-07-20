@@ -1,0 +1,315 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-dolmino_1_flan",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "dolmino_1_flan/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "dolmino_1_flan_splits/split_name"
+      },
+      "@id": "dolmino_1_flan_splits",
+      "name": "dolmino_1_flan_splits",
+      "description": "Splits for the dolmino_1_flan config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dolmino_1_flan_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "dolmino_1_flan_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dolmino_1_flan",
+      "description": "allenai/dolma3_dolmino_mix-100B-1025 - 'dolmino_1_flan' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dolmino_1_flan/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dolmino_1_flan"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "dolmino_1_flan/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "dolmino_1_flan_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dolmino_1_flan/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dolmino_1_flan"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dolmino_1_flan/text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dolmino_1_flan"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dolmino_1_flan/metadata",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/_replicate",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dolmino_1_flan"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "_replicate"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/_task_name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dolmino_1_flan"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "_task_name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/_task_source",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dolmino_1_flan"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "_task_source"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/_template_idx",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dolmino_1_flan"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "_template_idx"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/_template_type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dolmino_1_flan"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "_template_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/provenance",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-dolmino_1_flan"
+                },
+                "extract": {
+                  "column": "metadata"
+                },
+                "transform": {
+                  "jsonPath": "provenance"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "dolmino_1_flan/metadata/attributes",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "dolmino_1_flan/metadata/attributes/dedupe_ngrams_8_1_all_train",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-dolmino_1_flan"
+                    },
+                    "extract": {
+                      "column": "metadata"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attributes"
+                      },
+                      {
+                        "jsonPath": "dedupe_ngrams_8_1_all_train"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1,-1"
+                },
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dolmino_1_flan/source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-dolmino_1_flan"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "dolma3_dolmino_mix-100B-1025",
+  "description": "\n\n\n\n\t\n\t\t\n\t\tDolma 3 Dolmino Mix (100B)\n\t\n\nThe Dolma 3 Dolmino Mix (100B) is the mixture of high-quality data used for the second stage of training for Olmo 3 7B model. \n\n\t\n\t\t\n\t\tDataset Sources\n\t\n\n\n\t\n\t\t\nSource\nCategory\nTokens\nDocuments\n\n\n\t\t\nTinyMATH Mind\nMath (synth)\n898M (0.9%)\n1.52M\n\n\nTinyMATH PoT\nMath (synth)\n241M (0.24%)\n758K\n\n\nCraneMath\nMath (synth)\n5.62B (5.63%)\n7.24M\n\n\nMegaMatt\nMath (synth)\n1.73B (1.73%)\n3.23M\n\n\nDolmino Math\nMath (synth)\n10.7B (10.7%)\n22.3M\n\n\nStackEdu (FIM)\nCode\n10.0B\u2026 See the full description on the dataset page: https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025.",
+  "alternateName": [
+    "allenai/dolma3_dolmino_mix-100B-1025",
+    "dolma3-dolmino 100B Mix (October 2025)"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Ai2",
+    "url": "https://huggingface.co/allenai"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "odc-by",
+    "10M - 100M",
+    "Text",
+    "arxiv:2512.13961",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/odc-by/",
+  "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+}

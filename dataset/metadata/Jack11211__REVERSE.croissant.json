@@ -1,0 +1,553 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Jack11211/REVERSE/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "Jack11211/REVERSE - 'default' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/data_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "data_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/prompt",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/prompt/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "prompt"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/prompt/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "prompt"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/images",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/images/image_url",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "images"
+                },
+                "transform": {
+                  "jsonPath": "image_url"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/ability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "ability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/reward_model",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/reward_model/ground_truth",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "ground_truth"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/reward_model/style",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "reward_model"
+                },
+                "transform": {
+                  "jsonPath": "style"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/agent_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "agent_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/extra_info",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/answer",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "answer"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/difficulty",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "difficulty"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/img_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "img_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/index",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/km",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "km"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/need_tools_kwargs",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "need_tools_kwargs"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/part",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "part"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/split",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "extra_info"
+                },
+                "transform": {
+                  "jsonPath": "split"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/extra_info/tools_kwargs",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/extra_info/tools_kwargs/image_search_tool",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/extra_info/tools_kwargs/image_search_tool/create_kwargs",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/extra_info/tools_kwargs/image_search_tool/create_kwargs/image",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "extra_info"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tools_kwargs"
+                              },
+                              {
+                                "jsonPath": "image_search_tool"
+                              },
+                              {
+                                "jsonPath": "create_kwargs"
+                              },
+                              {
+                                "jsonPath": "image"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/extra_info/tools_kwargs/image_zoom_in_tool",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/extra_info/tools_kwargs/image_zoom_in_tool/create_kwargs_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/extra_info/tools_kwargs/image_zoom_in_tool/create_kwargs_0/image_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "extra_info"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tools_kwargs"
+                              },
+                              {
+                                "jsonPath": "image_zoom_in_tool"
+                              },
+                              {
+                                "jsonPath": "create_kwargs"
+                              },
+                              {
+                                "jsonPath": "image"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/extra_info/tools_kwargs/text_search_tool",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "default/extra_info/tools_kwargs/text_search_tool/create_kwargs_0_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "default/extra_info/tools_kwargs/text_search_tool/create_kwargs_0_0/image_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-default"
+                            },
+                            "extract": {
+                              "column": "extra_info"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "tools_kwargs"
+                              },
+                              {
+                                "jsonPath": "text_search_tool"
+                              },
+                              {
+                                "jsonPath": "create_kwargs"
+                              },
+                              {
+                                "jsonPath": "image"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "REVERSE",
+  "description": "\n\t\n\t\t\n\t\tREVERSE Dataset\n\t\n\nDataset for REVERSE (Reinforcing Evidence Verification and Search for Agentic Image Geolocation).\nThis dataset supports training and evaluating vision-language models on image geolocation using multi-turn tool-augmented reasoning (zoom, image search, text search).\n\n\t\n\t\t\n\t\tStructure\n\t\n\nREVERSE/\n\u251c\u2500\u2500 images/                          # Training images (808MB, ~10k images)\n\u251c\u2500\u2500 sft/\n\u2502   \u251c\u2500\u2500 train_sft_coldstart_v5.parquet   # SFT coldstart train (2,217 samples)\n\u2502   \u2514\u2500\u2500\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Jack11211/REVERSE.",
+  "alternateName": [
+    "Jack11211/REVERSE"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "LI YONG",
+    "url": "https://huggingface.co/Jack11211"
+  },
+  "keywords": [
+    "visual-question-answering",
+    "English",
+    "cc-by-4.0",
+    "1M - 10M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "geolocation",
+    "tool-use",
+    "reinforcement-learning",
+    "vision-language"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/Jack11211/REVERSE"
+}

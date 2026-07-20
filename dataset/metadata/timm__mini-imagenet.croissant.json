@@ -1,0 +1,191 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/timm/mini-imagenet/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "timm/mini-imagenet - 'default' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nn01532829 (0), n01558993 (1), n01704323 (2), n01749939 (3), n01770081 (4), n01843383 (5), n01855672 (6), n01910747 (7), n01930112 (8), n01981276 (9), n02074367 (10), n02089867 (11), n02091244 (12), n02091831 (13), n02099601 (14), n02101006 (15), n02105505 (16), n02108089 (17), n02108551 (18), n02108915 (19), n02110063 (20), n02110341 (21), n02111277 (22), n02113712 (23), n02114548 (24), n02116738 (25), n02120079 (26), n02129165 (27), n02138441 (28), n02165456 (29), n02174001 (30), n02219486 (31), n02443484 (32), n02457408 (33), n02606052 (34), n02687172 (35), n02747177 (36), n02795169 (37), n02823428 (38), n02871525 (39), n02950826 (40), n02966193 (41), n02971356 (42), n02981792 (43), n03017168 (44), n03047690 (45), n03062245 (46), n03075370 (47), n03127925 (48), n03146219 (49), n03207743 (50), n03220513 (51), n03272010 (52), n03337140 (53), n03347037 (54), n03400231 (55), n03417042 (56), n03476684 (57), n03527444 (58), n03535780 (59), n03544143 (60), n03584254 (61), n03676483 (62), n03770439 (63), n03773504 (64), n03775546 (65), n03838899 (66), n03854065 (67), n03888605 (68), n03908618 (69), n03924679 (70), n03980874 (71), n03998194 (72), n04067472 (73), n04146614 (74), n04149813 (75), n04243546 (76), n04251144 (77), n04258138 (78), n04275548 (79), n04296562 (80), n04389033 (81), n04418357 (82), n04435653 (83), n04443257 (84), n04509417 (85), n04515003 (86), n04522168 (87), n04596742 (88), n04604644 (89), n04612504 (90), n06794110 (91), n07584110 (92), n07613480 (93), n07697537 (94), n07747607 (95), n09246464 (96), n09256479 (97), n13054560 (98), n13133613 (99)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "mini-imagenet",
+  "description": "\n\t\n\t\t\n\t\tDataset Description\n\t\n\nA mini version of ImageNet-1k with 100 of 1000 classes present.\nUnlike some 'mini' variants this one includes the original images at their original sizes. Many such subsets downsample to 84x84 or other smaller resolutions.\n\n\t\n\t\t\n\t\tData Splits\n\t\n\n\n\t\n\t\t\n\t\tTrain\n\t\n\n\n50000 samples from ImageNet-1k train split\n\n\n\t\n\t\t\n\t\tValidation\n\t\n\n\n10000 samples from ImageNet-1k train split\n\n\n\t\n\t\t\n\t\tTest\n\t\n\n\n5000 samples from ImageNet-1k validation split (all 50 samples per class)\u2026 See the full description on the dataset page: https://huggingface.co/datasets/timm/mini-imagenet.",
+  "alternateName": [
+    "timm/mini-imagenet",
+    "Mini-ImageNet"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "PyTorch Image Models",
+    "url": "https://huggingface.co/timm"
+  },
+  "keywords": [
+    "image-classification",
+    "other",
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:1606.04080",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/timm/mini-imagenet"
+}

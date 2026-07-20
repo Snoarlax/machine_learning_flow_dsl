@@ -1,0 +1,804 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/openai/summarize_from_feedback/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-axis",
+      "name": "parquet-files-for-config-axis",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "axis/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-comparisons",
+      "name": "parquet-files-for-config-comparisons",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "comparisons/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "axis_splits/split_name"
+      },
+      "@id": "axis_splits",
+      "name": "axis_splits",
+      "description": "Splits for the axis config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "axis_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "axis_splits/split_name": "test"
+        },
+        {
+          "axis_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "axis",
+      "name": "axis",
+      "description": "openai/summarize_from_feedback - 'axis' subset\n\nAdditional information:\n- 2 splits: test, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "axis/split",
+          "name": "axis/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-axis"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "axis/(?:partial-)?(test|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "axis_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "axis/info",
+          "name": "axis/info",
+          "description": "Column 'info' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "axis/info/id",
+              "name": "axis/info/id",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/info/post",
+              "name": "axis/info/post",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "post"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/info/title",
+              "name": "axis/info/title",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/info/subreddit",
+              "name": "axis/info/subreddit",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "subreddit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/info/site",
+              "name": "axis/info/site",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "site"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/info/article",
+              "name": "axis/info/article",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "article"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "axis/summary",
+          "name": "axis/summary",
+          "description": "Column 'summary' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "axis/summary/text",
+              "name": "axis/summary/text",
+              "description": "Column 'summary' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "summary"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/summary/policy",
+              "name": "axis/summary/policy",
+              "description": "Column 'summary' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "summary"
+                },
+                "transform": {
+                  "jsonPath": "policy"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/summary/note",
+              "name": "axis/summary/note",
+              "description": "Column 'summary' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-axis"
+                },
+                "extract": {
+                  "column": "summary"
+                },
+                "transform": {
+                  "jsonPath": "note"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "axis/summary/axes",
+              "name": "axis/summary/axes",
+              "description": "Column 'summary' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "axis/summary/axes/overall",
+                  "name": "axis/summary/axes/overall",
+                  "description": "Column 'summary' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-axis"
+                    },
+                    "extract": {
+                      "column": "summary"
+                    },
+                    "transform": {
+                      "jsonPath": "overall"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "axis/summary/axes/accuracy",
+                  "name": "axis/summary/axes/accuracy",
+                  "description": "Column 'summary' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-axis"
+                    },
+                    "extract": {
+                      "column": "summary"
+                    },
+                    "transform": {
+                      "jsonPath": "accuracy"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "axis/summary/axes/coverage",
+                  "name": "axis/summary/axes/coverage",
+                  "description": "Column 'summary' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-axis"
+                    },
+                    "extract": {
+                      "column": "summary"
+                    },
+                    "transform": {
+                      "jsonPath": "coverage"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "axis/summary/axes/coherence",
+                  "name": "axis/summary/axes/coherence",
+                  "description": "Column 'summary' from the Hugging Face parquet file.",
+                  "dataType": "sc:Integer",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-axis"
+                    },
+                    "extract": {
+                      "column": "summary"
+                    },
+                    "transform": {
+                      "jsonPath": "coherence"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "axis/summary/axes/compatible",
+                  "name": "axis/summary/axes/compatible",
+                  "description": "Column 'summary' from the Hugging Face parquet file.",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-axis"
+                    },
+                    "extract": {
+                      "column": "summary"
+                    },
+                    "transform": {
+                      "jsonPath": "compatible"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "axis/worker",
+          "name": "axis/worker",
+          "description": "Column 'worker' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-axis"
+            },
+            "extract": {
+              "column": "worker"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "axis/batch",
+          "name": "axis/batch",
+          "description": "Column 'batch' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-axis"
+            },
+            "extract": {
+              "column": "batch"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "axis/split",
+          "name": "axis/split",
+          "description": "Column 'split' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-axis"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "comparisons_splits/split_name"
+      },
+      "@id": "comparisons_splits",
+      "name": "comparisons_splits",
+      "description": "Splits for the comparisons config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "comparisons_splits/split_name": "train"
+        },
+        {
+          "comparisons_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "comparisons",
+      "name": "comparisons",
+      "description": "openai/summarize_from_feedback - 'comparisons' subset\n\nAdditional information:\n- 2 splits: train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/split",
+          "name": "comparisons/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-comparisons"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "comparisons/(?:partial-)?(train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "comparisons_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/info",
+          "name": "comparisons/info",
+          "description": "Column 'info' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/info/id",
+              "name": "comparisons/info/id",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/info/post",
+              "name": "comparisons/info/post",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "post"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/info/title",
+              "name": "comparisons/info/title",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/info/subreddit",
+              "name": "comparisons/info/subreddit",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "subreddit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/info/site",
+              "name": "comparisons/info/site",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "site"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/info/article",
+              "name": "comparisons/info/article",
+              "description": "Column 'info' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "info"
+                },
+                "transform": {
+                  "jsonPath": "article"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/summaries",
+          "name": "comparisons/summaries",
+          "description": "Column 'summaries' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/summaries/text",
+              "name": "comparisons/summaries/text",
+              "description": "Column 'summaries' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "summaries"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/summaries/policy",
+              "name": "comparisons/summaries/policy",
+              "description": "Column 'summaries' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "summaries"
+                },
+                "transform": {
+                  "jsonPath": "policy"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/summaries/note",
+              "name": "comparisons/summaries/note",
+              "description": "Column 'summaries' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "summaries"
+                },
+                "transform": {
+                  "jsonPath": "note"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/choice",
+          "name": "comparisons/choice",
+          "description": "Column 'choice' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-comparisons"
+            },
+            "extract": {
+              "column": "choice"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/worker",
+          "name": "comparisons/worker",
+          "description": "Column 'worker' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-comparisons"
+            },
+            "extract": {
+              "column": "worker"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/batch",
+          "name": "comparisons/batch",
+          "description": "Column 'batch' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-comparisons"
+            },
+            "extract": {
+              "column": "batch"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/split",
+          "name": "comparisons/split",
+          "description": "Column 'split' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-comparisons"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "comparisons/extra",
+          "name": "comparisons/extra",
+          "description": "Column 'extra' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "comparisons/extra/confidence",
+              "name": "comparisons/extra/confidence",
+              "description": "Column 'extra' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-comparisons"
+                },
+                "extract": {
+                  "column": "extra"
+                },
+                "transform": {
+                  "jsonPath": "confidence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "summarize_from_feedback",
+  "description": "Summarize from Feedback contains the human feedback data released by the \"Learning to summarize from human feedback\" paper.",
+  "alternateName": [
+    "openai/summarize_from_feedback",
+    "Summarize from Feedback"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "OpenAI",
+    "url": "https://huggingface.co/openai"
+  },
+  "keywords": [
+    "100K - 1M",
+    "Text",
+    "Datasets",
+    "Croissant",
+    "arxiv:2009.01325",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/openai/summarize_from_feedback"
+}

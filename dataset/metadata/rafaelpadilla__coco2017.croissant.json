@@ -1,0 +1,284 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/rafaelpadilla/coco2017/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "val"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "rafaelpadilla/coco2017 - 'default' subset\n\nAdditional information:\n- 2 splits: train, val",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|val)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image_id",
+          "name": "default/image_id",
+          "description": "Column 'image_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/objects",
+          "name": "default/objects",
+          "description": "Column 'objects' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/id",
+              "name": "default/objects/id",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/area",
+              "name": "default/objects/area",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "area"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/bbox",
+              "name": "default/objects/bbox",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                }
+              },
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/label",
+              "name": "default/objects/label",
+              "description": "ClassLabel column 'objects' from the Hugging Face parquet file.\nLabels:\nNone (0), person (1), bicycle (2), car (3), motorcycle (4), airplane (5), bus (6), train (7), truck (8), boat (9), traffic light (10), fire hydrant (11), street sign (12), stop sign (13), parking meter (14), bench (15), bird (16), cat (17), dog (18), horse (19), sheep (20), cow (21), elephant (22), bear (23), zebra (24), giraffe (25), hat (26), backpack (27), umbrella (28), shoe (29), eye glasses (30), handbag (31), tie (32), suitcase (33), frisbee (34), skis (35), snowboard (36), sports ball (37), kite (38), baseball bat (39), baseball glove (40), skateboard (41), surfboard (42), tennis racket (43), bottle (44), plate (45), wine glass (46), cup (47), fork (48), knife (49), spoon (50), bowl (51), banana (52), apple (53), sandwich (54), orange (55), broccoli (56), carrot (57), hot dog (58), pizza (59), donut (60), cake (61), chair (62), couch (63), potted plant (64), bed (65), mirror (66), dining table (67), window (68), desk (69), toilet (70), door (71), tv (72), laptop (73), mouse (74), remote (75), keyboard (76), cell phone (77), microwave (78), oven (79), toaster (80), sink (81), refrigerator (82), blender (83), book (84), clock (85), vase (86), scissors (87), teddy bear (88), hair drier (89), toothbrush (90), hair brush (91)",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/objects/iscrowd",
+              "name": "default/objects/iscrowd",
+              "description": "Column 'objects' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "objects"
+                },
+                "transform": {
+                  "jsonPath": "iscrowd"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "coco2017",
+  "description": "This dataset contains all COCO 2017 images and annotations split in training (118287 images)     and validation (5000 images).",
+  "alternateName": [
+    "rafaelpadilla/coco2017",
+    "COCO2017"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Padilla",
+    "url": "https://huggingface.co/rafaelpadilla"
+  },
+  "keywords": [
+    "object-detection",
+    "expert-generated",
+    "English",
+    "100K - 1M",
+    "Image",
+    "Text",
+    "Datasets",
+    "Croissant",
+    "arxiv:1405.0312",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "sameAs": "https://cocodataset.org/",
+  "url": "https://huggingface.co/datasets/rafaelpadilla/coco2017"
+}

@@ -1,0 +1,3714 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/haonan3/V1-33K/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-main",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "main/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "main_splits/split_name"
+      },
+      "@id": "main_splits",
+      "name": "main_splits",
+      "description": "Splits for the main config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "main_splits/split_name": "reasoning"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "main",
+      "description": "haonan3/V1-33K - 'main' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "main/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "main/(?:partial-)?(reasoning)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "main_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/data_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "data_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/video",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "video"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/events",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main/events/description",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "events"
+                },
+                "transform": {
+                  "jsonPath": "description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/events/scene",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "events"
+                },
+                "transform": {
+                  "jsonPath": "scene"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/video_split",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main/video_split/optimal_split_point",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "video_split"
+                },
+                "transform": {
+                  "jsonPath": "optimal_split_point"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/video_split/reason",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "video_split"
+                },
+                "transform": {
+                  "jsonPath": "reason"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/video_split/scenes_timestep",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 1",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 1/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 1"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 1/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 1"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 1/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 1"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 10",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 10/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 10"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 10/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 10"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 10/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 10"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 11",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 11/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 11"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 11/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 11"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 11/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 11"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 12",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 12/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 12"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 12/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 12"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 12/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 12"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 13",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 13/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 13"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 13/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 13"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 13/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 13"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 14",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 14/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 14"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 14/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 14"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 14/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 14"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 15",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 15/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 15"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 15/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 15"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 15/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 15"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 16",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 16/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 16"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 16/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 16"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 16/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 16"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 17",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 17/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 17"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 17/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 17"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 17/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 17"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 18",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 18/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 18"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 18/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 18"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 18/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 18"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 19",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 19/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 19"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 19/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 19"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 19/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 19"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 2",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 2/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 2"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 2/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 2"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 2/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 2"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 20",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 20/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 20"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 20/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 20"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 20/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 20"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 21",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 21/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 21"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 21/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 21"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 21/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 21"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 22",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 22/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 22"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 22/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 22"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 22/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 22"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 23",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 23/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 23"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 23/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 23"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 23/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 23"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 24",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 24/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 24"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 24/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 24"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 24/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 24"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 25",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 25/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 25"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 25/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 25"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 25/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 25"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 26",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 26/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 26"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 26/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 26"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 26/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 26"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 27",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 27/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 27"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 27/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 27"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 27/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 27"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 28",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 28/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 28"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 28/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 28"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 28/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 28"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 29",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 29/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 29"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 29/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 29"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 29/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 29"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 3",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 3/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 3"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 3/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 3"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 3/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 3"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 30",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 30/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 30"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 30/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 30"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 30/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 30"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 31",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 31/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 31"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 31/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 31"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 31/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 31"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 32",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 32/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 32"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 32/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 32"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 32/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 32"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 33",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 33/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 33"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 33/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 33"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 33/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 33"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 34",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 34/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 34"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 34/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 34"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 34/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 34"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 35",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 35/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 35"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 35/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 35"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 35/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 35"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 36",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 36/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 36"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 36/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 36"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 36/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 36"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 37",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 37/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 37"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 37/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 37"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 37/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 37"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 38",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 38/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 38"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 38/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 38"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 38/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 38"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 39",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 39/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 39"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 39/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 39"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 39/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 39"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 4",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 4/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 4"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 4/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 4"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 4/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 4"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 40",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 40/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 40"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 40/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 40"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 40/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 40"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 41",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 41/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 41"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 41/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 41"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 41/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 41"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 42",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 42/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 42"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 42/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 42"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 42/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 42"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 43",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 43/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 43"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 43/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 43"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 43/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 43"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 44",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 44/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 44"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 44/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 44"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 44/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 44"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 45",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 45/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 45"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 45/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 45"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 45/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 45"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 5",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 5/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 5"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 5/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 5"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 5/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 5"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 50",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 50/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 50"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 50/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 50"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 50/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 50"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 51",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 51/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 51"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 51/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 51"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 51/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 51"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 6",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 6/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 6"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 6/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 6"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 6/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 6"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 7",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 7/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 7"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 7/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 7"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 7/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 7"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 8",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 8/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 8"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 8/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 8"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 8/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 8"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/scenes_timestep/Scene 9",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 9/description",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 9"
+                          },
+                          {
+                            "jsonPath": "description"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 9/end",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 9"
+                          },
+                          {
+                            "jsonPath": "end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "main/video_split/scenes_timestep/Scene 9/start",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-main"
+                        },
+                        "extract": {
+                          "column": "video_split"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "Scene 9"
+                          },
+                          {
+                            "jsonPath": "start"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/video_split/split_caption",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/split_caption/caption_part1",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-main"
+                    },
+                    "extract": {
+                      "column": "video_split"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "split_caption"
+                      },
+                      {
+                        "jsonPath": "caption_part1"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "main/video_split/split_caption/caption_part2",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-main"
+                    },
+                    "extract": {
+                      "column": "video_split"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "split_caption"
+                      },
+                      {
+                        "jsonPath": "caption_part2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/video_split/split_timestep",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "video_split"
+                },
+                "transform": {
+                  "jsonPath": "split_timestep"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/video_split/suitable",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "video_split"
+                },
+                "transform": {
+                  "jsonPath": "suitable"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/ds_reasoning",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main/ds_reasoning/rewritten_prediction_content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "ds_reasoning"
+                },
+                "transform": {
+                  "jsonPath": "rewritten_prediction_content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/ds_reasoning/rewritten_reasoning_content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "ds_reasoning"
+                },
+                "transform": {
+                  "jsonPath": "rewritten_reasoning_content"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/o3_critique",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "main/o3_critique/Conclusion",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "o3_critique"
+                },
+                "transform": {
+                  "jsonPath": "Conclusion"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "main/o3_critique/Critique",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-main"
+                },
+                "extract": {
+                  "column": "o3_critique"
+                },
+                "transform": {
+                  "jsonPath": "Critique"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/caption",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "caption"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/duration",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "duration"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "main/video_path",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-main"
+            },
+            "extract": {
+              "column": "video_path"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "V1-33K",
+  "description": "\n\n\n\t\n\t\t\n\t\tV1: Toward Multimodal Reasoning by Designing Auxiliary Tasks\n\t\n\n\n\ud83d\ude80  Toward Multimodal Reasoning via Unsupervised Task -- Future Prediction \ud83c\udf1f\n\n\n\n\n\n\n\n\n \n\nAuthors: Haonan Wang, Chao Du, Tianyu PangGitHub: haonan3/V1Dataset: V1-33K on Hugging Face\n\n\n\n\t\n\t\t\n\t\tMultimodal Reasoning\n\t\n\nRecent Large Reasoning Models (LRMs) such as DeepSeek-R1 have demonstrated impressive reasoning abilities; however, their capabilities are limited to textual data. Current models capture only a small part of\u2026 See the full description on the dataset page: https://huggingface.co/datasets/haonan3/V1-33K.",
+  "alternateName": [
+    "haonan3/V1-33K"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Haonan Wang",
+    "url": "https://huggingface.co/haonan3"
+  },
+  "keywords": [
+    "visual-question-answering",
+    "video-text-to-text",
+    "English",
+    "apache-2.0",
+    "10K - 100K",
+    "json",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "video",
+    "reasoning"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/haonan3/V1-33K"
+}

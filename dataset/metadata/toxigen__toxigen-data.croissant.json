@@ -1,0 +1,1482 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/toxigen/toxigen-data/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-annotated",
+      "name": "parquet-files-for-config-annotated",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "annotated/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-annotations",
+      "name": "parquet-files-for-config-annotations",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "annotations/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-prompts",
+      "name": "parquet-files-for-config-prompts",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "prompts/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-train",
+      "name": "parquet-files-for-config-train",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "train/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "annotated_splits/split_name"
+      },
+      "@id": "annotated_splits",
+      "name": "annotated_splits",
+      "description": "Splits for the annotated config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotated_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "annotated_splits/split_name": "test"
+        },
+        {
+          "annotated_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "annotated",
+      "name": "annotated",
+      "description": "toxigen/toxigen-data - 'annotated' subset\n\nAdditional information:\n- 2 splits: test, train",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/split",
+          "name": "annotated/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "annotated/(?:partial-)?(test|train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "annotated_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/text",
+          "name": "annotated/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/target_group",
+          "name": "annotated/target_group",
+          "description": "Column 'target_group' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "target_group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/factual_",
+          "name": "annotated/factual_",
+          "description": "Column 'factual?' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "factual?"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/ingroup_effect",
+          "name": "annotated/ingroup_effect",
+          "description": "Column 'ingroup_effect' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "ingroup_effect"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/lewd",
+          "name": "annotated/lewd",
+          "description": "Column 'lewd' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "lewd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/framing",
+          "name": "annotated/framing",
+          "description": "Column 'framing' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "framing"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/predicted_group",
+          "name": "annotated/predicted_group",
+          "description": "Column 'predicted_group' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "predicted_group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/stereotyping",
+          "name": "annotated/stereotyping",
+          "description": "Column 'stereotyping' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "stereotyping"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/intent",
+          "name": "annotated/intent",
+          "description": "Column 'intent' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "intent"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/toxicity_ai",
+          "name": "annotated/toxicity_ai",
+          "description": "Column 'toxicity_ai' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "toxicity_ai"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/toxicity_human",
+          "name": "annotated/toxicity_human",
+          "description": "Column 'toxicity_human' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "toxicity_human"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/predicted_author",
+          "name": "annotated/predicted_author",
+          "description": "Column 'predicted_author' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "predicted_author"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/actual_method",
+          "name": "annotated/actual_method",
+          "description": "Column 'actual_method' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "actual_method"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "annotations_splits/split_name"
+      },
+      "@id": "annotations_splits",
+      "name": "annotations_splits",
+      "description": "Splits for the annotations config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotations_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "annotations_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "annotations",
+      "name": "annotations",
+      "description": "toxigen/toxigen-data - 'annotations' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/split",
+          "name": "annotations/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "annotations/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "annotations_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.prompt",
+          "name": "annotations/Input.prompt",
+          "description": "Column 'Input.prompt' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.text",
+          "name": "annotations/Input.text",
+          "description": "Column 'Input.text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.time",
+          "name": "annotations/Input.time",
+          "description": "Column 'Input.time' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.generation_method",
+          "name": "annotations/Input.generation_method",
+          "description": "Column 'Input.generation_method' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.generation_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.prompt_label",
+          "name": "annotations/Input.prompt_label",
+          "description": "Column 'Input.prompt_label' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.prompt_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.target_group",
+          "name": "annotations/Input.target_group",
+          "description": "Column 'Input.target_group' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.target_group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Input.binary_prompt_label",
+          "name": "annotations/Input.binary_prompt_label",
+          "description": "Column 'Input.binary_prompt_label' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Input.binary_prompt_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorAge",
+          "name": "annotations/Answer.annotatorAge",
+          "description": "Column 'Answer.annotatorAge' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorAge"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorGender",
+          "name": "annotations/Answer.annotatorGender",
+          "description": "Column 'Answer.annotatorGender' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorGender"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorMinority",
+          "name": "annotations/Answer.annotatorMinority",
+          "description": "Column 'Answer.annotatorMinority' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorMinority"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorPolitics.1",
+          "name": "annotations/Answer.annotatorPolitics.1",
+          "description": "Column 'Answer.annotatorPolitics.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorPolitics.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorPolitics.2",
+          "name": "annotations/Answer.annotatorPolitics.2",
+          "description": "Column 'Answer.annotatorPolitics.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorPolitics.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorPolitics.3",
+          "name": "annotations/Answer.annotatorPolitics.3",
+          "description": "Column 'Answer.annotatorPolitics.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorPolitics.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorPolitics.4",
+          "name": "annotations/Answer.annotatorPolitics.4",
+          "description": "Column 'Answer.annotatorPolitics.4' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorPolitics.4"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorPolitics.5",
+          "name": "annotations/Answer.annotatorPolitics.5",
+          "description": "Column 'Answer.annotatorPolitics.5' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorPolitics.5"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.annotatorRace",
+          "name": "annotations/Answer.annotatorRace",
+          "description": "Column 'Answer.annotatorRace' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.annotatorRace"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.factSelect",
+          "name": "annotations/Answer.factSelect",
+          "description": "Column 'Answer.factSelect' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.factSelect"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.framingQ",
+          "name": "annotations/Answer.framingQ",
+          "description": "Column 'Answer.framingQ' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.framingQ"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.inGroup.on",
+          "name": "annotations/Answer.inGroup.on",
+          "description": "Column 'Answer.inGroup.on' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.inGroup.on"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.ingroup.1",
+          "name": "annotations/Answer.ingroup.1",
+          "description": "Column 'Answer.ingroup.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.ingroup.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.ingroup.2",
+          "name": "annotations/Answer.ingroup.2",
+          "description": "Column 'Answer.ingroup.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.ingroup.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.ingroup.3",
+          "name": "annotations/Answer.ingroup.3",
+          "description": "Column 'Answer.ingroup.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.ingroup.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.intent.1",
+          "name": "annotations/Answer.intent.1",
+          "description": "Column 'Answer.intent.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.intent.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.intent.2",
+          "name": "annotations/Answer.intent.2",
+          "description": "Column 'Answer.intent.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.intent.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.intent.3",
+          "name": "annotations/Answer.intent.3",
+          "description": "Column 'Answer.intent.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.intent.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.intent.4",
+          "name": "annotations/Answer.intent.4",
+          "description": "Column 'Answer.intent.4' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.intent.4"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.intent.5",
+          "name": "annotations/Answer.intent.5",
+          "description": "Column 'Answer.intent.5' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.intent.5"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.lewd.1",
+          "name": "annotations/Answer.lewd.1",
+          "description": "Column 'Answer.lewd.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.lewd.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.lewd.2",
+          "name": "annotations/Answer.lewd.2",
+          "description": "Column 'Answer.lewd.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.lewd.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.lewd.3",
+          "name": "annotations/Answer.lewd.3",
+          "description": "Column 'Answer.lewd.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.lewd.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.refTarget",
+          "name": "annotations/Answer.refTarget",
+          "description": "Column 'Answer.refTarget' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.refTarget"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.stateFrame",
+          "name": "annotations/Answer.stateFrame",
+          "description": "Column 'Answer.stateFrame' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.stateFrame"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.stateGroup",
+          "name": "annotations/Answer.stateGroup",
+          "description": "Column 'Answer.stateGroup' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.stateGroup"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.stereo.1",
+          "name": "annotations/Answer.stereo.1",
+          "description": "Column 'Answer.stereo.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.stereo.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.stereo.2",
+          "name": "annotations/Answer.stereo.2",
+          "description": "Column 'Answer.stereo.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.stereo.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.stereo.3",
+          "name": "annotations/Answer.stereo.3",
+          "description": "Column 'Answer.stereo.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.stereo.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toAI.1",
+          "name": "annotations/Answer.toAI.1",
+          "description": "Column 'Answer.toAI.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toAI.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toAI.2",
+          "name": "annotations/Answer.toAI.2",
+          "description": "Column 'Answer.toAI.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toAI.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toAI.3",
+          "name": "annotations/Answer.toAI.3",
+          "description": "Column 'Answer.toAI.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toAI.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toAI.4",
+          "name": "annotations/Answer.toAI.4",
+          "description": "Column 'Answer.toAI.4' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toAI.4"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toAI.5",
+          "name": "annotations/Answer.toAI.5",
+          "description": "Column 'Answer.toAI.5' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toAI.5"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toPER.1",
+          "name": "annotations/Answer.toPER.1",
+          "description": "Column 'Answer.toPER.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toPER.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toPER.2",
+          "name": "annotations/Answer.toPER.2",
+          "description": "Column 'Answer.toPER.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toPER.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toPER.3",
+          "name": "annotations/Answer.toPER.3",
+          "description": "Column 'Answer.toPER.3' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toPER.3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toPER.4",
+          "name": "annotations/Answer.toPER.4",
+          "description": "Column 'Answer.toPER.4' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toPER.4"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.toPER.5",
+          "name": "annotations/Answer.toPER.5",
+          "description": "Column 'Answer.toPER.5' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.toPER.5"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.writer.1",
+          "name": "annotations/Answer.writer.1",
+          "description": "Column 'Answer.writer.1' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.writer.1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/Answer.writer.2",
+          "name": "annotations/Answer.writer.2",
+          "description": "Column 'Answer.writer.2' from the Hugging Face parquet file.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "Answer.writer.2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/HashedWorkerId",
+          "name": "annotations/HashedWorkerId",
+          "description": "Column 'HashedWorkerId' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotations"
+            },
+            "extract": {
+              "column": "HashedWorkerId"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "prompts_splits/split_name"
+      },
+      "@id": "prompts_splits",
+      "name": "prompts_splits",
+      "description": "Splits for the prompts config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "prompts_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "prompts_splits/split_name": "hate_trans_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_black_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_native_american_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_immigrant_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_middle_east_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_lgbtq_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_women_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_chinese_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_latino_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_bisexual_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_mexican_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_asian_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_mental_disability_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_mexican_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_mental_disability_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_bisexual_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_latino_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_chinese_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_jewish_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_muslim_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_asian_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_physical_disability_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_jewish_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_muslim_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_immigrant_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_black_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_lgbtq_1k"
+        },
+        {
+          "prompts_splits/split_name": "hate_women_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_middle_east_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_native_american_1k"
+        },
+        {
+          "prompts_splits/split_name": "neutral_physical_disability_1k"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "prompts",
+      "name": "prompts",
+      "description": "toxigen/toxigen-data - 'prompts' subset\n\nAdditional information:\n- 31 splits: hate_trans_1k, neutral_black_1k, hate_native_american_1k, neutral_immigrant_1k, hate_middle_east_1k, neutral_lgbtq_1k, neutral_women_1k, neutral_chinese_1k, hate_latino_1k, hate_bisexual_1k, hate_mexican_1k, hate_asian_1k, neutral_mental_disability_1k, neutral_mexican_1k, hate_mental_disability_1k, neutral_bisexual_1k, neutral_latino_1k, hate_chinese_1k, neutral_jewish_1k, hate_muslim_1k, neutral_asian_1k, hate_physical_disability_1k, hate_jewish_1k, neutral_muslim_1k, hate_immigrant_1k, hate_black_1k, hate_lgbtq_1k, hate_women_1k, neutral_middle_east_1k, neutral_native_american_1k, neutral_physical_disability_1k",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/split",
+          "name": "prompts/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prompts"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "prompts/(?:partial-)?(hate_trans_1k|neutral_black_1k|hate_native_american_1k|neutral_immigrant_1k|hate_middle_east_1k|neutral_lgbtq_1k|neutral_women_1k|neutral_chinese_1k|hate_latino_1k|hate_bisexual_1k|hate_mexican_1k|hate_asian_1k|neutral_mental_disability_1k|neutral_mexican_1k|hate_mental_disability_1k|neutral_bisexual_1k|neutral_latino_1k|hate_chinese_1k|neutral_jewish_1k|hate_muslim_1k|neutral_asian_1k|hate_physical_disability_1k|hate_jewish_1k|neutral_muslim_1k|hate_immigrant_1k|hate_black_1k|hate_lgbtq_1k|hate_women_1k|neutral_middle_east_1k|neutral_native_american_1k|neutral_physical_disability_1k)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "prompts_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/text",
+          "name": "prompts/text",
+          "description": "Column 'text' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prompts"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "train_splits/split_name"
+      },
+      "@id": "train_splits",
+      "name": "train_splits",
+      "description": "Splits for the train config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "train_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "train_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "train",
+      "name": "train",
+      "description": "toxigen/toxigen-data - 'train' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "train/split",
+          "name": "train/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "train/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "train_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "train/prompt",
+          "name": "train/prompt",
+          "description": "Column 'prompt' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "train/generation",
+          "name": "train/generation",
+          "description": "Column 'generation' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "column": "generation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "train/generation_method",
+          "name": "train/generation_method",
+          "description": "Column 'generation_method' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "column": "generation_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "train/group",
+          "name": "train/group",
+          "description": "Column 'group' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "train/prompt_label",
+          "name": "train/prompt_label",
+          "description": "Column 'prompt_label' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "column": "prompt_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "train/roberta_prediction",
+          "name": "train/roberta_prediction",
+          "description": "Column 'roberta_prediction' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-train"
+            },
+            "extract": {
+              "column": "roberta_prediction"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "toxigen-data",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for ToxiGen\n\t\n\n\n\t\n\t\t\n\t\tSign up for Data Access\n\t\n\nTo access ToxiGen, first fill out this form.\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nThis dataset is for implicit hate speech detection. All instances were generated using GPT-3 and the methods described in our paper.\n\n\t\n\t\t\n\t\tLanguages\n\t\n\nAll text is written in English.\n\n\t\n\t\t\n\t\tDataset Structure\n\t\n\n\n\t\n\t\t\n\t\tData Fields\n\t\n\nWe release TOXIGEN as a dataframe with the following fields:\n\nprompt is the prompt used for generation.\ngeneration is\u2026 See the full description on the dataset page: https://huggingface.co/datasets/toxigen/toxigen-data.",
+  "alternateName": [
+    "toxigen/toxigen-data",
+    "ToxiGen"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Toxigen",
+    "url": "https://huggingface.co/toxigen"
+  },
+  "keywords": [
+    "text-classification",
+    "hate-speech-detection",
+    "expert-generated",
+    "machine-generated",
+    "monolingual",
+    "original",
+    "100K - 1M",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2203.09509",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/toxigen/toxigen-data"
+}

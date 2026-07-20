@@ -1,0 +1,210 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/rwlinno/GSA_volc/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-bbox_grounding_1m",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "bbox_grounding_1m/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "bbox_grounding_1m_splits/split_name"
+      },
+      "@id": "bbox_grounding_1m_splits",
+      "name": "bbox_grounding_1m_splits",
+      "description": "Splits for the bbox_grounding_1m config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "bbox_grounding_1m_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "bbox_grounding_1m_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "bbox_grounding_1m",
+      "description": "rwlinno/GSA_volc - 'bbox_grounding_1m' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "bbox_grounding_1m/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-bbox_grounding_1m"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "bbox_grounding_1m/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "bbox_grounding_1m_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bbox_grounding_1m/messages",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "bbox_grounding_1m/messages/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-bbox_grounding_1m"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "bbox_grounding_1m/messages/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-bbox_grounding_1m"
+                },
+                "extract": {
+                  "column": "messages"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bbox_grounding_1m/images",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-bbox_grounding_1m"
+            },
+            "extract": {
+              "column": "images"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "GSA_volc",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tGSA_volc - GSA Embodied Perception Training Dataset\n\t\n\nLarge-scale Grounding-Spatial-Affordance (GSA) training data for embodied perception Teacher models. Designed for plug-and-play usage with ms-swift.\n\n\t\n\t\t\n\t\n\t\n\t\tData Summary\n\t\n\n\n\t\n\t\t\nMetric\nCount\n\n\n\t\t\nTotal Images\n~580K\n\n\nTotal Annotations\n3,267,527\n\n\nSFT Samples (default)\n1,000,000\n\n\nGRPO Samples (default)\n250,526\n\n\nSFT Samples (bbox_grounding_1m)\n1,000,000\n\n\nGRPO Samples (bbox_grounding_1m)\n250,000\n\n\nCapability Dimensions\n6\u2026 See the full description on the dataset page: https://huggingface.co/datasets/rwlinno/GSA_volc.",
+  "alternateName": [
+    "rwlinno/GSA_volc"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "weilin",
+    "url": "https://huggingface.co/rwlinno"
+  },
+  "keywords": [
+    "visual-question-answering",
+    "object-detection",
+    "English",
+    "Chinese",
+    "apache-2.0",
+    "1M - 10M",
+    "json",
+    "Image",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "embodied-ai",
+    "grounding",
+    "spatial-reasoning",
+    "affordance",
+    "robotics"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/rwlinno/GSA_volc"
+}

@@ -1,0 +1,326 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tdiggelm/climate_fever/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "tdiggelm/climate_fever - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/claim_id",
+          "name": "default/claim_id",
+          "description": "Column 'claim_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "claim_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/claim",
+          "name": "default/claim",
+          "description": "Column 'claim' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "claim"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/claim_label",
+          "name": "default/claim_label",
+          "description": "ClassLabel column 'claim_label' from the Hugging Face parquet file.\nLabels:\nSUPPORTS (0), REFUTES (1), NOT_ENOUGH_INFO (2), DISPUTED (3)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "claim_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/evidences",
+          "name": "default/evidences",
+          "description": "Column 'evidences' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/evidences/evidence_id",
+              "name": "default/evidences/evidence_id",
+              "description": "Column 'evidences' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "evidences"
+                },
+                "transform": {
+                  "jsonPath": "evidence_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/evidences/evidence_label",
+              "name": "default/evidences/evidence_label",
+              "description": "ClassLabel column 'evidences' from the Hugging Face parquet file.\nLabels:\nSUPPORTS (0), REFUTES (1), NOT_ENOUGH_INFO (2)",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "evidences"
+                },
+                "transform": {
+                  "jsonPath": "evidence_label"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/evidences/article",
+              "name": "default/evidences/article",
+              "description": "Column 'evidences' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "evidences"
+                },
+                "transform": {
+                  "jsonPath": "article"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/evidences/evidence",
+              "name": "default/evidences/evidence",
+              "description": "Column 'evidences' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "evidences"
+                },
+                "transform": {
+                  "jsonPath": "evidence"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/evidences/entropy",
+              "name": "default/evidences/entropy",
+              "description": "Column 'evidences' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "evidences"
+                },
+                "transform": {
+                  "jsonPath": "entropy"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/evidences/votes",
+              "name": "default/evidences/votes",
+              "description": "Column 'evidences' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "evidences"
+                }
+              },
+              "repeated": true
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "climate_fever",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for ClimateFever\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nA dataset adopting the FEVER methodology that consists of 1,535 real-world claims regarding climate-change collected on the internet. Each claim is accompanied by five manually annotated evidence sentences retrieved from the English Wikipedia that support, refute or do not give enough information to validate the claim totalling in 7,675 claim-evidence pairs. The dataset features challenging claims that relate multiple facets\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tdiggelm/climate_fever.",
+  "alternateName": [
+    "tdiggelm/climate_fever",
+    "ClimateFever"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Thomas Diggelmann",
+    "url": "https://huggingface.co/tdiggelm"
+  },
+  "keywords": [
+    "text-classification",
+    "text-retrieval",
+    "text-scoring",
+    "fact-checking",
+    "fact-checking-retrieval",
+    "semantic-similarity-scoring",
+    "multi-input-text-classification",
+    "crowdsourced",
+    "expert-generated",
+    "found",
+    "monolingual",
+    "extended|wikipedia",
+    "original",
+    "English",
+    "unknown",
+    "1K - 10K",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2012.00614",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "sameAs": "http://climatefever.ai",
+  "url": "https://huggingface.co/datasets/tdiggelm/climate_fever"
+}

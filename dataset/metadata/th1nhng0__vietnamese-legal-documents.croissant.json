@@ -1,0 +1,766 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-content",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "content/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-legacy",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "legacy/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-metadata",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "metadata/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-relationships",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "relationships/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "content_splits/split_name"
+      },
+      "@id": "content_splits",
+      "name": "content_splits",
+      "description": "Splits for the content config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "content_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "content_splits/split_name": "data"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "content",
+      "description": "th1nhng0/vietnamese-legal-documents - 'content' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "content/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-content"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "content/(?:partial-)?(data)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "content_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "content/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-content"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "content/content_html",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-content"
+            },
+            "extract": {
+              "column": "content_html"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "legacy_splits/split_name"
+      },
+      "@id": "legacy_splits",
+      "name": "legacy_splits",
+      "description": "Splits for the legacy config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "legacy_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "legacy_splits/split_name": "content"
+        },
+        {
+          "legacy_splits/split_name": "metadata"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "legacy",
+      "description": "th1nhng0/vietnamese-legal-documents - 'legacy' subset\n\nAdditional information:\n- 2 splits: content, metadata",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "legacy/(?:partial-)?(content|metadata)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "legacy_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/document_number",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "document_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/legal_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "legal_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/legal_sectors",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "legal_sectors"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/issuing_authority",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "issuing_authority"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/issuance_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "issuance_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/effect_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "effect_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/effectless_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "effectless_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/effect_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "effect_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "legacy/signers",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-legacy"
+            },
+            "extract": {
+              "column": "signers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "metadata_splits/split_name"
+      },
+      "@id": "metadata_splits",
+      "name": "metadata_splits",
+      "description": "Splits for the metadata config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "metadata_splits/split_name": "data"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "metadata",
+      "description": "th1nhng0/vietnamese-legal-documents - 'metadata' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "metadata/(?:partial-)?(data)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "metadata_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/so_ky_hieu",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "so_ky_hieu"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/ngay_ban_hanh",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "ngay_ban_hanh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/loai_van_ban",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "loai_van_ban"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/ngay_co_hieu_luc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "ngay_co_hieu_luc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/ngay_het_hieu_luc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "ngay_het_hieu_luc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/nguon_thu_thap",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "nguon_thu_thap"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/ngay_dang_cong_bao",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "ngay_dang_cong_bao"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/nganh",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "nganh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/linh_vuc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "linh_vuc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/co_quan_ban_hanh",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "co_quan_ban_hanh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/chuc_danh",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "chuc_danh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/nguoi_ky",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "nguoi_ky"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/pham_vi",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "pham_vi"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/thong_tin_ap_dung",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "thong_tin_ap_dung"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/tinh_trang_hieu_luc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "tinh_trang_hieu_luc"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "relationships_splits/split_name"
+      },
+      "@id": "relationships_splits",
+      "name": "relationships_splits",
+      "description": "Splits for the relationships config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "relationships_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "relationships_splits/split_name": "data"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "relationships",
+      "description": "th1nhng0/vietnamese-legal-documents - 'relationships' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "relationships/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-relationships"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "relationships/(?:partial-)?(data)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "relationships_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "relationships/doc_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-relationships"
+            },
+            "extract": {
+              "column": "doc_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "relationships/other_doc_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-relationships"
+            },
+            "extract": {
+              "column": "other_doc_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "relationships/relationship",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-relationships"
+            },
+            "extract": {
+              "column": "relationship"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "vietnamese-legal-documents",
+  "identifier": "10.57967/hf/8598",
+  "description": "\n\t\n\t\t\n\t\tVietnamese Legal Documents\n\t\n\nA comprehensive collection of Vietnamese legal documents \u2014 laws, decrees, circulars, decisions, and other normative acts \u2014 sourced from vbpl.vn, the official Government Legal Document Portal operated by the Ministry of Justice. The dataset includes structured metadata for every document, raw HTML full-text content, and a rich graph of cross-document legal relationships (amendments, citations, repeals, etc.).\n\nCurated by: Th\u1ecbnh Ng\u00f4\nSource: vbpl.vn\nLanguage:\u2026 See the full description on the dataset page: https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents.",
+  "alternateName": [
+    "th1nhng0/vietnamese-legal-documents",
+    "Vietnamese Legal Documents"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Ng\u00f4 Ph\u00fa Th\u1ecbnh",
+    "url": "https://huggingface.co/th1nhng0"
+  },
+  "keywords": [
+    "text-classification",
+    "text-generation",
+    "question-answering",
+    "summarization",
+    "Vietnamese",
+    "cc-by-4.0",
+    "1M - 10M",
+    "parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "doi:10.57967/hf/8598",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "legal",
+    "vietnamese",
+    "law",
+    "government"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents"
+}

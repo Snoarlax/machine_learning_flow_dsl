@@ -1,0 +1,383 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/togethercomputer/CoderForge-Preview/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-trajectories",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "trajectories/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "trajectories-tokenized_qwencoder/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "trajectories_splits/split_name"
+      },
+      "@id": "trajectories_splits",
+      "name": "trajectories_splits",
+      "description": "Splits for the trajectories config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "trajectories_splits/split_name": "SWE_Rebench"
+        },
+        {
+          "trajectories_splits/split_name": "SWE_Smith"
+        },
+        {
+          "trajectories_splits/split_name": "R2E_Gym"
+        },
+        {
+          "trajectories_splits/split_name": "filtered_reward1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "trajectories",
+      "description": "togethercomputer/CoderForge-Preview - 'trajectories' subset\n\nAdditional information:\n- 4 splits: SWE_Rebench, SWE_Smith, R2E_Gym, filtered_reward1",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "trajectories/(?:partial-)?(SWE_Rebench|SWE_Smith|R2E_Gym|filtered_reward1)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "trajectories_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/trajectory_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "trajectory_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/finish_reason",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "finish_reason"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/image",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "image"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/messages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "messages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/reward",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "reward"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/tools",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "tools"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories/license",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "trajectories-tokenized_qwencoder_splits/split_name"
+      },
+      "@id": "trajectories-tokenized_qwencoder_splits",
+      "name": "trajectories-tokenized_qwencoder_splits",
+      "description": "Splits for the trajectories-tokenized_qwencoder config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "trajectories-tokenized_qwencoder_splits/split_name": "SWE_Rebench"
+        },
+        {
+          "trajectories-tokenized_qwencoder_splits/split_name": "SWE_Smith"
+        },
+        {
+          "trajectories-tokenized_qwencoder_splits/split_name": "R2E_Gym"
+        },
+        {
+          "trajectories-tokenized_qwencoder_splits/split_name": "filtered_reward1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "trajectories-tokenized_qwencoder",
+      "description": "togethercomputer/CoderForge-Preview - 'trajectories-tokenized_qwencoder' subset\n\nAdditional information:\n- 4 splits: SWE_Rebench, SWE_Smith, R2E_Gym, filtered_reward1",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "trajectories\\-tokenized_qwencoder/(?:partial-)?(SWE_Rebench|SWE_Smith|R2E_Gym|filtered_reward1)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "trajectories-tokenized_qwencoder_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder/trajectory_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder"
+            },
+            "extract": {
+              "column": "trajectory_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder/reward",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder"
+            },
+            "extract": {
+              "column": "reward"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder/chat_template_applied",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder"
+            },
+            "extract": {
+              "column": "chat_template_applied"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder/input_ids",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder"
+            },
+            "extract": {
+              "column": "input_ids"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "trajectories-tokenized_qwencoder/labels",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-trajectories-tokenized_qwencoder"
+            },
+            "extract": {
+              "column": "labels"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "CoderForge-Preview",
+  "identifier": "10.57967/hf/8626",
+  "description": "\n\t\n\t\t\n\t\tCoderForge-Preview: SOTA Open Dataset for Training Efficient Agents\n\t\n\nCoderForge-Preview is the largest open test-verified coding agent dataset. \nFine-tuning Qwen-3 32B on it, we boost SWE-Bench Verified performance 23.0% \u2192 59.4% pass@1 and rank #1 among open-data and #2 among open-weight models \u226432B parameters. \n\n\n\t\n\t\t\n\t\tLimitations\n\t\n\n\nAdaptability to different scaffolds: We generated all trajectories using a single scaffold and fixed tool set (no permutations). Models trained via\u2026 See the full description on the dataset page: https://huggingface.co/datasets/togethercomputer/CoderForge-Preview.",
+  "alternateName": [
+    "togethercomputer/CoderForge-Preview"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Together",
+    "url": "https://huggingface.co/togethercomputer"
+  },
+  "keywords": [
+    "100K - 1M",
+    "parquet",
+    "optimized-parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "doi:10.57967/hf/8626",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/togethercomputer/CoderForge-Preview"
+}

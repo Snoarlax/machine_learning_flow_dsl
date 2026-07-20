@@ -1,0 +1,653 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/MultimodalUniverse/legacysurvey/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "MultimodalUniverse/legacysurvey - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Column 'image' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/image/band",
+              "name": "default/image/band",
+              "description": "Column 'image' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "image"
+                },
+                "transform": {
+                  "jsonPath": "band"
+                }
+              }
+            },
+            null,
+            null,
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/image/psf_fwhm",
+              "name": "default/image/psf_fwhm",
+              "description": "Column 'image' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "image"
+                },
+                "transform": {
+                  "jsonPath": "psf_fwhm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/image/scale",
+              "name": "default/image/scale",
+              "description": "Column 'image' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "image"
+                },
+                "transform": {
+                  "jsonPath": "scale"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/blobmodel",
+          "name": "default/blobmodel",
+          "description": "Image column 'blobmodel' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "blobmodel"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/rgb",
+          "name": "default/rgb",
+          "description": "Image column 'rgb' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "rgb"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/object_mask",
+          "name": "default/object_mask",
+          "description": "Image column 'object_mask' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "object_mask"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/catalog",
+          "name": "default/catalog",
+          "description": "Column 'catalog' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/FLUX_G",
+              "name": "default/catalog/FLUX_G",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "FLUX_G"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/FLUX_R",
+              "name": "default/catalog/FLUX_R",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "FLUX_R"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/FLUX_I",
+              "name": "default/catalog/FLUX_I",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "FLUX_I"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/FLUX_Z",
+              "name": "default/catalog/FLUX_Z",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "FLUX_Z"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/TYPE",
+              "name": "default/catalog/TYPE",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "TYPE"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/SHAPE_R",
+              "name": "default/catalog/SHAPE_R",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "SHAPE_R"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/SHAPE_E1",
+              "name": "default/catalog/SHAPE_E1",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "SHAPE_E1"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/SHAPE_E2",
+              "name": "default/catalog/SHAPE_E2",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "SHAPE_E2"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/X",
+              "name": "default/catalog/X",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "X"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/catalog/Y",
+              "name": "default/catalog/Y",
+              "description": "Column 'catalog' from the Hugging Face parquet file.",
+              "dataType": "sc:Float",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "catalog"
+                },
+                "transform": {
+                  "jsonPath": "Y"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/EBV",
+          "name": "default/EBV",
+          "description": "Column 'EBV' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "EBV"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_G",
+          "name": "default/FLUX_G",
+          "description": "Column 'FLUX_G' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_G"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_R",
+          "name": "default/FLUX_R",
+          "description": "Column 'FLUX_R' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_R"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_I",
+          "name": "default/FLUX_I",
+          "description": "Column 'FLUX_I' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_I"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_Z",
+          "name": "default/FLUX_Z",
+          "description": "Column 'FLUX_Z' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_Z"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_W1",
+          "name": "default/FLUX_W1",
+          "description": "Column 'FLUX_W1' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_W1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_W2",
+          "name": "default/FLUX_W2",
+          "description": "Column 'FLUX_W2' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_W2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_W3",
+          "name": "default/FLUX_W3",
+          "description": "Column 'FLUX_W3' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_W3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/FLUX_W4",
+          "name": "default/FLUX_W4",
+          "description": "Column 'FLUX_W4' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "FLUX_W4"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/SHAPE_R",
+          "name": "default/SHAPE_R",
+          "description": "Column 'SHAPE_R' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "SHAPE_R"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/SHAPE_E1",
+          "name": "default/SHAPE_E1",
+          "description": "Column 'SHAPE_E1' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "SHAPE_E1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/SHAPE_E2",
+          "name": "default/SHAPE_E2",
+          "description": "Column 'SHAPE_E2' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "SHAPE_E2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/object_id",
+          "name": "default/object_id",
+          "description": "Column 'object_id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "object_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "legacysurvey",
+  "description": "---\ndescription: 'Image dataset from Legacy Survey DR10\n\n  '\nhomepage: https://www.legacysurvey.org/dr10/\nversion: 1.0.0\ncitation: \"% % ACKNOWLEDGEMENTS\\n% Data Release 10 (DR10) is the tenth public data  \\ release of the Legacy Surveys.\\n% \\n% When using data from the Legacy Surveys  \\ in papers, please use the following acknowledgment:\\n% \\n% The Legacy Surveys  \\ consist of three individual and complementary projects: the Dark Energy Camera  \\ Legacy Survey (DECaLS; Proposal ID #2014B-0404;\u2026 See the full description on the dataset page: https://huggingface.co/datasets/MultimodalUniverse/legacysurvey.",
+  "alternateName": [
+    "MultimodalUniverse/legacysurvey"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Multimodal Universe",
+    "url": "https://huggingface.co/MultimodalUniverse"
+  },
+  "keywords": [
+    "10K - 100K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:1804.08657",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/MultimodalUniverse/legacysurvey"
+}

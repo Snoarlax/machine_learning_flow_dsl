@@ -1,0 +1,755 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/einrafh/hnm-fashion-recommendations-data/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-articles",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "articles/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-customers",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "customers/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-transactions",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "transactions/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "articles_splits/split_name"
+      },
+      "@id": "articles_splits",
+      "name": "articles_splits",
+      "description": "Splits for the articles config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "articles_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "articles_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "articles",
+      "description": "einrafh/hnm-fashion-recommendations-data - 'articles' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "articles/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "articles/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "articles_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/article_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "article_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/product_code",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "product_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/prod_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "prod_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/product_type_no",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "product_type_no"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/product_type_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "product_type_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/product_group_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "product_group_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/graphical_appearance_no",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "graphical_appearance_no"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/graphical_appearance_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "graphical_appearance_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/colour_group_code",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "colour_group_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/colour_group_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "colour_group_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/perceived_colour_value_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "perceived_colour_value_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/perceived_colour_value_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "perceived_colour_value_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/perceived_colour_master_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "perceived_colour_master_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/perceived_colour_master_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "perceived_colour_master_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/department_no",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "department_no"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/department_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "department_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/index_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "index_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/index_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "index_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/index_group_no",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "index_group_no"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/index_group_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "index_group_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/section_no",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "section_no"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/section_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "section_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/garment_group_no",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "garment_group_no"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/garment_group_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "garment_group_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "articles/detail_desc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-articles"
+            },
+            "extract": {
+              "column": "detail_desc"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "customers_splits/split_name"
+      },
+      "@id": "customers_splits",
+      "name": "customers_splits",
+      "description": "Splits for the customers config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "customers_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "customers_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "customers",
+      "description": "einrafh/hnm-fashion-recommendations-data - 'customers' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "customers/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "customers/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "customers_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/customer_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "customer_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/FN",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "FN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/Active",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "Active"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/club_member_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "club_member_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/fashion_news_frequency",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "fashion_news_frequency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/age",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "age"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "customers/postal_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-customers"
+            },
+            "extract": {
+              "column": "postal_code"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "transactions_splits/split_name"
+      },
+      "@id": "transactions_splits",
+      "name": "transactions_splits",
+      "description": "Splits for the transactions config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "transactions_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "transactions_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "transactions",
+      "description": "einrafh/hnm-fashion-recommendations-data - 'transactions' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "transactions/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-transactions"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "transactions/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "transactions_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transactions/t_dat",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-transactions"
+            },
+            "extract": {
+              "column": "t_dat"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transactions/customer_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-transactions"
+            },
+            "extract": {
+              "column": "customer_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transactions/article_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-transactions"
+            },
+            "extract": {
+              "column": "article_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transactions/price",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-transactions"
+            },
+            "extract": {
+              "column": "price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transactions/sales_channel_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-transactions"
+            },
+            "extract": {
+              "column": "sales_channel_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "hnm-fashion-recommendations-data",
+  "description": "\n\t\n\t\t\n\t\tDataset Rekomendasi Fashion H&M\n\t\n\nDataset ini berisi data transaksi, atribut pelanggan, dan metadata produk yang telah dianonimkan dari H&M Group. Kumpulan data komprehensif ini memungkinkan pemodelan perilaku pembelian pelanggan secara mendalam.\nWawasan yang dihasilkan dapat dimanfaatkan untuk berbagai tujuan bisnis yang strategis, mulai dari meningkatkan personalisasi pengalaman berbelanja, mengoptimalkan manajemen inventaris untuk efisiensi produksi, hingga mendukung inisiatif\u2026 See the full description on the dataset page: https://huggingface.co/datasets/einrafh/hnm-fashion-recommendations-data.",
+  "alternateName": [
+    "einrafh/hnm-fashion-recommendations-data",
+    "H&M Personalized Fashion Recommendations"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Muhammad Rafly Ash Shiddiqi",
+    "url": "https://huggingface.co/einrafh"
+  },
+  "keywords": [
+    "tabular-classification",
+    "text-classification",
+    "image-text-to-text",
+    "English",
+    "Indonesian",
+    "10M - 100M",
+    "csv",
+    "Image",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "fashion",
+    "e-commerce",
+    "customer-behavior",
+    "tabular",
+    "recommendation-systems"
+  ],
+  "url": "https://huggingface.co/datasets/einrafh/hnm-fashion-recommendations-data"
+}

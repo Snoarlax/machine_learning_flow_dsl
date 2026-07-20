@@ -1,0 +1,205 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/noakraicer/ID-LoRA-CelebVHQ/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "noakraicer/ID-LoRA-CelebVHQ - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/target",
+          "dataType": "sc:VideoObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "target"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/reference",
+          "dataType": "sc:VideoObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "reference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/speaker_cluster_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "speaker_cluster_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/target_caption",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "target_caption"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ID-LoRA-CelebVHQ",
+  "description": "\n\t\n\t\t\n\t\tCelebV-HQ Preprocessed Dataset for ID-LoRA\n\t\n\nPreprocessed training data for ID-LoRA: identity-driven audio-video personalization with In-Context LoRA (paper).\n\n\t\n\t\t\n\t\tOverview\n\t\n\n\n\t\n\t\t\nProperty\nValue\n\n\n\t\t\nSource dataset\nCelebV-HQ\n\n\nTraining pairs\n2,963\n\n\nUnique videos\n1,959\n\n\nSpeakers\n311\n\n\nResolution\n512\u00d7512\n\n\nFrame rate\n25 fps\n\n\nFrames per clip\n121 (~4.84 s)\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tQuick Start\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tBrowse and load data\n\t\n\nload_dataset returns training pairs with playable video\u2026 See the full description on the dataset page: https://huggingface.co/datasets/noakraicer/ID-LoRA-CelebVHQ.",
+  "alternateName": [
+    "noakraicer/ID-LoRA-CelebVHQ",
+    "CelebV-HQ Preprocessed for ID-LoRA"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "noa kraicer",
+    "url": "https://huggingface.co/noakraicer"
+  },
+  "keywords": [
+    "text-to-video",
+    "text-to-audio",
+    "cc-by-4.0",
+    "1K - 10K",
+    "Text",
+    "Video",
+    "Datasets",
+    "Croissant",
+    "arxiv:2603.10256",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "audio-video-generation",
+    "speaker-identity",
+    "id-lora",
+    "in-context-lora",
+    "multimodal",
+    "ltx-video"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/noakraicer/ID-LoRA-CelebVHQ"
+}

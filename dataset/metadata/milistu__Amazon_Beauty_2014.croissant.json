@@ -1,0 +1,901 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/milistu/Amazon_Beauty_2014/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-metadata",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "metadata/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-reviews",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "reviews/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "metadata_splits/split_name"
+      },
+      "@id": "metadata_splits",
+      "name": "metadata_splits",
+      "description": "Splits for the metadata config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "metadata_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "metadata",
+      "description": "milistu/Amazon_Beauty_2014 - 'metadata' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "metadata/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "metadata_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/asin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "asin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/description",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/brand",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "brand"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/categories",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "categories"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/price",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/salesRank",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Arts, Crafts & Sewing",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Arts, Crafts & Sewing"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Automotive",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Automotive"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Baby",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Baby"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Beauty",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Beauty"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Books",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Books"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Camera &amp; Photo",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Camera &amp; Photo"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Cell Phones & Accessories",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Cell Phones & Accessories"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Clothing",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Clothing"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Computers & Accessories",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Computers & Accessories"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Electronics",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Electronics"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Grocery & Gourmet Food",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Grocery & Gourmet Food"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Health & Personal Care",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Health & Personal Care"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Home &amp; Kitchen",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Home &amp; Kitchen"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Home Improvement",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Home Improvement"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Industrial & Scientific",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Industrial & Scientific"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Jewelry",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Jewelry"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Kitchen & Dining",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Kitchen & Dining"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Magazines",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Magazines"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Movies & TV",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Movies & TV"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Music",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Music"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Musical Instruments",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Musical Instruments"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Office Products",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Office Products"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Patio, Lawn & Garden",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Patio, Lawn & Garden"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Pet Supplies",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Pet Supplies"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Shoes",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Shoes"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Software",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Software"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Sports &amp; Outdoors",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Sports &amp; Outdoors"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Toys & Games",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Toys & Games"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "metadata/salesRank/Watches",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-metadata"
+                },
+                "extract": {
+                  "column": "salesRank"
+                },
+                "transform": {
+                  "jsonPath": "Watches"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/imUrl",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "imUrl"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/also_bought",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "also_bought"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/also_viewed",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "also_viewed"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/bought_together",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "bought_together"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/buy_after_viewing",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-metadata"
+            },
+            "extract": {
+              "column": "buy_after_viewing"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "reviews_splits/split_name"
+      },
+      "@id": "reviews_splits",
+      "name": "reviews_splits",
+      "description": "Splits for the reviews config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "reviews_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "reviews_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "reviews",
+      "description": "milistu/Amazon_Beauty_2014 - 'reviews' subset\n\nAdditional information:\n- 1 skipped column: reviewTime",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "reviews/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "reviews_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/reviewerID",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "column": "reviewerID"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/reviewerName",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "column": "reviewerName"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/overall",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "column": "overall"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/asin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "column": "asin"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/reviewText",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "column": "reviewText"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reviews/summary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-reviews"
+            },
+            "extract": {
+              "column": "summary"
+            }
+          },
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Amazon_Beauty_2014",
+  "description": "\n\t\n\t\t\n\t\tAmazon Beauty Dataset\n\t\n\n\n\t\n\t\t\n\t\tDirectory Structure\n\t\n\n\nmetadata: Contains product information.\n\nreviews: Contains user reviews about the products.\n\nfiltered:\n\ne5-base-v2_embeddings.jsonl: Contains \"asin\" and \"embeddings\" created with e5-base-v2.\nmetadata.jsonl: Contains \"asin\" and \"text\", where text is created from the title, description, brand, main category, and category.\nreviews.jsonl: Contains \"reviewerID\", \"reviewTime\", and \"asin\". Reviews are filtered to include only perfect\u2026 See the full description on the dataset page: https://huggingface.co/datasets/milistu/Amazon_Beauty_2014.",
+  "alternateName": [
+    "milistu/Amazon_Beauty_2014"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Milutin Studen",
+    "url": "https://huggingface.co/milistu"
+  },
+  "keywords": [
+    "1M - 10M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2403.03952",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/milistu/Amazon_Beauty_2014"
+}

@@ -1,0 +1,590 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/TIGER-Lab/VideoFeedback/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-annotated",
+      "name": "parquet-files-for-config-annotated",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "annotated/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-real",
+      "name": "parquet-files-for-config-real",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "real/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "annotated_splits/split_name"
+      },
+      "@id": "annotated_splits",
+      "name": "annotated_splits",
+      "description": "Splits for the annotated config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotated_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "annotated_splits/split_name": "train"
+        },
+        {
+          "annotated_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "annotated",
+      "name": "annotated",
+      "description": "TIGER-Lab/VideoFeedback - 'annotated' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/split",
+          "name": "annotated/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "annotated/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "annotated_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/id",
+          "name": "annotated/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/images",
+          "name": "annotated/images",
+          "description": "Column 'images' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "images"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/text_prompt",
+          "name": "annotated/text_prompt",
+          "description": "Column 'text prompt' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "text prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/video_link",
+          "name": "annotated/video_link",
+          "description": "Column 'video link' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "video link"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/visual_quality",
+          "name": "annotated/visual_quality",
+          "description": "Column 'visual quality' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "visual quality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/temporal_consistency",
+          "name": "annotated/temporal_consistency",
+          "description": "Column 'temporal consistency' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "temporal consistency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/dynamic_degree",
+          "name": "annotated/dynamic_degree",
+          "description": "Column 'dynamic degree' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "dynamic degree"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/text-to-video_alignment",
+          "name": "annotated/text-to-video_alignment",
+          "description": "Column 'text-to-video alignment' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "text-to-video alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/factual_consistency",
+          "name": "annotated/factual_consistency",
+          "description": "Column 'factual consistency' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-annotated"
+            },
+            "extract": {
+              "column": "factual consistency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotated/conversations",
+          "name": "annotated/conversations",
+          "description": "Column 'conversations' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "annotated/conversations/from",
+              "name": "annotated/conversations/from",
+              "description": "Column 'conversations' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-annotated"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "from"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "annotated/conversations/value",
+              "name": "annotated/conversations/value",
+              "description": "Column 'conversations' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-annotated"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "real_splits/split_name"
+      },
+      "@id": "real_splits",
+      "name": "real_splits",
+      "description": "Splits for the real config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "real_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "real_splits/split_name": "test"
+        },
+        {
+          "real_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "real",
+      "name": "real",
+      "description": "TIGER-Lab/VideoFeedback - 'real' subset\n\nAdditional information:\n- 2 splits: test, train",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "real/split",
+          "name": "real/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "real/(?:partial-)?(test|train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "real_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/id",
+          "name": "real/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/images",
+          "name": "real/images",
+          "description": "Column 'images' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "images"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/text_prompt",
+          "name": "real/text_prompt",
+          "description": "Column 'text prompt' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "text prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/video_link",
+          "name": "real/video_link",
+          "description": "Column 'video link' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "video link"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/visual_quality",
+          "name": "real/visual_quality",
+          "description": "Column 'visual quality' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "visual quality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/temporal_consistency",
+          "name": "real/temporal_consistency",
+          "description": "Column 'temporal consistency' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "temporal consistency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/dynamic_degree",
+          "name": "real/dynamic_degree",
+          "description": "Column 'dynamic degree' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "dynamic degree"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/text-to-video_alignment",
+          "name": "real/text-to-video_alignment",
+          "description": "Column 'text-to-video alignment' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "text-to-video alignment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/factual_consistency",
+          "name": "real/factual_consistency",
+          "description": "Column 'factual consistency' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-real"
+            },
+            "extract": {
+              "column": "factual consistency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "real/conversations",
+          "name": "real/conversations",
+          "description": "Column 'conversations' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "real/conversations/from",
+              "name": "real/conversations/from",
+              "description": "Column 'conversations' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-real"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "from"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "real/conversations/value",
+              "name": "real/conversations/value",
+              "description": "Column 'conversations' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-real"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "VideoFeedback",
+  "description": "\ud83d\udcc3Paper | \ud83c\udf10Website | \ud83d\udcbbGithub | \ud83d\udee2\ufe0fDatasets | \ud83e\udd17Model | \ud83e\udd17Demo\n\n\t\n\t\t\n\t\n\t\n\t\tOverview\n\t\n\nVideoFeedback contains a total of 37.6K text-to-video pairs from 11 popular video generative models, \nwith some real-world videos as data augmentation. \nThe videos are annotated by raters for five evaluation dimensions: \nVisual Quality, Temporal Consistency, Dynamic Degree, \nText-to-Video Alignment and Factual Consistency, in 1-4 scoring scale. \nVideoFeedback is used to for trainging of VideoScore\nBelow we\u2026 See the full description on the dataset page: https://huggingface.co/datasets/TIGER-Lab/VideoFeedback.",
+  "alternateName": [
+    "TIGER-Lab/VideoFeedback",
+    "VideoFeedback"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "TIGER-Lab",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "keywords": [
+    "video-classification",
+    "English",
+    "apache-2.0",
+    "10K - 100K",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2406.15252",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "video"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/TIGER-Lab/VideoFeedback"
+}

@@ -1,0 +1,460 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/qimma/leaderboard-details/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "qimma/leaderboard-details - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/doc",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/choices",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "choices"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            null,
+            null,
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/generation_size",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "generation_size"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/gold_index",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "gold_index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            null,
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/num_samples",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "num_samples"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/query",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "query"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/sampling_methods",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "sampling_methods"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            null,
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/task_name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "task_name"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/doc/use_logits",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "doc"
+                },
+                "transform": {
+                  "jsonPath": "use_logits"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metric",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/metric/acc_logprob_normalization_LogProbCharNorm_name__norm___ignore_first_space_False_",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metric"
+                },
+                "transform": {
+                  "jsonPath": "['acc:logprob_normalization=LogProbCharNorm(name=\\'norm\\', ignore_first_space=False)']"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/model_response",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/argmax_logits_eq_gold",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "argmax_logits_eq_gold"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/input",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "input"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/input_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "input_tokens"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/logprobs",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "logprobs"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/output_tokens",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "output_tokens"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1,-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/padded_tokens_count",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "padded_tokens_count"
+                }
+              }
+            },
+            null,
+            null,
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "default/model_response/truncated_tokens_count",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "model_response"
+                },
+                "transform": {
+                  "jsonPath": "truncated_tokens_count"
+                }
+              }
+            },
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "leaderboard-details",
+  "description": "qimma/leaderboard-details dataset hosted on Hugging Face and contributed by the HF Datasets community",
+  "alternateName": [
+    "qimma/leaderboard-details"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "QIMMA Leaderboard",
+    "url": "https://huggingface.co/qimma"
+  },
+  "keywords": [
+    "1M - 10M",
+    "parquet",
+    "optimized-parquet",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/qimma/leaderboard-details"
+}

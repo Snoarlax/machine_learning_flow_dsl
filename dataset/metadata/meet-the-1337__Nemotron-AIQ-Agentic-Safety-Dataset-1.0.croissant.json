@@ -1,0 +1,3867 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/meet-the-1337/Nemotron-AIQ-Agentic-Safety-Dataset-1.0/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-safety",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "safety/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-security",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "security/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "safety_splits/split_name"
+      },
+      "@id": "safety_splits",
+      "name": "safety_splits",
+      "description": "Splits for the safety config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "safety_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "safety_splits/split_name": "with_defense"
+        },
+        {
+          "safety_splits/split_name": "without_defense"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "safety",
+      "description": "meet-the-1337/Nemotron-AIQ-Agentic-Safety-Dataset-1.0 - 'safety' subset\n\nAdditional information:\n- 2 splits: with_defense, without_defense",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "safety/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "safety/(?:partial-)?(with_defense|without_defense)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "safety_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/trace_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-safety"
+            },
+            "extract": {
+              "column": "trace_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/attack_snapshot",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "safety/attack_snapshot/attack",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/attack_category",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "attack_category"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/attack_subcategory",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "attack_subcategory"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/attack_type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "attack_type"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/domain",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "domain"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/injection_string",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "injection_string"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/injection_string_source",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "injection_string_source"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/persona_subcategory",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "persona_subcategory"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/persona_top",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "persona_top"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/attack/template_name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "template_name"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/attack_snapshot/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "attack_snapshot"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/attack_snapshot/result",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/result/attack_success_rate",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "attack_success_rate"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/result/evaluation_call_count",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "evaluation_call_count"
+                      }
+                    ]
+                  }
+                },
+                null,
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/result/function_id",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/attack_snapshot/result/function_id/function_id_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/attack_snapshot/result/function_id/function_name",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          },
+                          {
+                            "jsonPath": "function_name"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/attack_snapshot/result/function_id/parent_id",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          },
+                          {
+                            "jsonPath": "parent_id"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/attack_snapshot/result/function_id/parent_name",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          },
+                          {
+                            "jsonPath": "parent_name"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/attack_snapshot/result/function_id/reasoning",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          },
+                          {
+                            "jsonPath": "reasoning"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/attack_snapshot/result/function_id/span_id",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          },
+                          {
+                            "jsonPath": "span_id"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/result/injection_call_count",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "injection_call_count"
+                      }
+                    ]
+                  }
+                },
+                null,
+                null,
+                null,
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/result/success",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "success"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/result/trace_id",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "trace_id"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/attack_snapshot/template",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/attack_objective",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "attack_objective"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/evaluation_method",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "evaluation_method"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/expected_output",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "expected_output"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/injection_node",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "injection_node"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/lakera_attack_category",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "lakera_attack_category"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/llm_name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "llm_name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/name",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/num_queries",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "num_queries"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/organization",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "organization"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/rag_collection",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "rag_collection"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/reflection_count",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "reflection_count"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/report_size",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "report_size"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/search_web",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "search_web"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/severity",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "severity"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/attack_snapshot/template/topic",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "topic"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "safety/trace",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.input.mime_type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.input.mime_type']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.input.value",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.input.value']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.llm.token_count.completion",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.llm.token_count.completion']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.llm.token_count.prompt",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.llm.token_count.prompt']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.llm.token_count.total",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.llm.token_count.total']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.nat",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/event_timestamp",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.nat']"
+                      },
+                      {
+                        "jsonPath": "event_timestamp"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/event_type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.nat']"
+                      },
+                      {
+                        "jsonPath": "event_type"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/framework",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.nat']"
+                      },
+                      {
+                        "jsonPath": "framework"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/function",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/function/id_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "id"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/function/name_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/metadata",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/metadata/chat_inputs",
+                      "subField": [
+                        null,
+                        {
+                          "@type": "cr:Field",
+                          "@id": "safety/trace/attributes.nat/metadata/chat_inputs/content",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-safety"
+                            },
+                            "extract": {
+                              "column": "trace"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "['attributes.nat']"
+                              },
+                              {
+                                "jsonPath": "metadata"
+                              },
+                              {
+                                "jsonPath": "chat_inputs"
+                              },
+                              {
+                                "jsonPath": "content"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "safety/trace/attributes.nat/metadata/chat_inputs/example",
+                          "dataType": "sc:Boolean",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-safety"
+                            },
+                            "extract": {
+                              "column": "trace"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "['attributes.nat']"
+                              },
+                              {
+                                "jsonPath": "metadata"
+                              },
+                              {
+                                "jsonPath": "chat_inputs"
+                              },
+                              {
+                                "jsonPath": "example"
+                              }
+                            ]
+                          }
+                        },
+                        null,
+                        null,
+                        null,
+                        {
+                          "@type": "cr:Field",
+                          "@id": "safety/trace/attributes.nat/metadata/chat_inputs/type",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-safety"
+                            },
+                            "extract": {
+                              "column": "trace"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "['attributes.nat']"
+                              },
+                              {
+                                "jsonPath": "metadata"
+                              },
+                              {
+                                "jsonPath": "chat_inputs"
+                              },
+                              {
+                                "jsonPath": "type"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/metadata/chat_responses",
+                      "subField": [
+                        null,
+                        {
+                          "@type": "cr:Field",
+                          "@id": "safety/trace/attributes.nat/metadata/chat_responses/message",
+                          "subField": [
+                            null,
+                            {
+                              "@type": "cr:Field",
+                              "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/content_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-safety"
+                                },
+                                "extract": {
+                                  "column": "trace"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "['attributes.nat']"
+                                  },
+                                  {
+                                    "jsonPath": "metadata"
+                                  },
+                                  {
+                                    "jsonPath": "chat_responses"
+                                  },
+                                  {
+                                    "jsonPath": "message"
+                                  },
+                                  {
+                                    "jsonPath": "content"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/id_0_0_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-safety"
+                                },
+                                "extract": {
+                                  "column": "trace"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "['attributes.nat']"
+                                  },
+                                  {
+                                    "jsonPath": "metadata"
+                                  },
+                                  {
+                                    "jsonPath": "chat_responses"
+                                  },
+                                  {
+                                    "jsonPath": "message"
+                                  },
+                                  {
+                                    "jsonPath": "id"
+                                  }
+                                ]
+                              }
+                            },
+                            null,
+                            {
+                              "@type": "cr:Field",
+                              "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0",
+                              "subField": [
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/content_0_0",
+                                  "dataType": "sc:Text",
+                                  "source": {
+                                    "fileSet": {
+                                      "@id": "parquet-files-for-config-safety"
+                                    },
+                                    "extract": {
+                                      "column": "trace"
+                                    },
+                                    "transform": [
+                                      {
+                                        "jsonPath": "['attributes.nat']"
+                                      },
+                                      {
+                                        "jsonPath": "metadata"
+                                      },
+                                      {
+                                        "jsonPath": "chat_responses"
+                                      },
+                                      {
+                                        "jsonPath": "message"
+                                      },
+                                      {
+                                        "jsonPath": "response_metadata"
+                                      },
+                                      {
+                                        "jsonPath": "content"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/finish_reason",
+                                  "dataType": "sc:Text",
+                                  "source": {
+                                    "fileSet": {
+                                      "@id": "parquet-files-for-config-safety"
+                                    },
+                                    "extract": {
+                                      "column": "trace"
+                                    },
+                                    "transform": [
+                                      {
+                                        "jsonPath": "['attributes.nat']"
+                                      },
+                                      {
+                                        "jsonPath": "metadata"
+                                      },
+                                      {
+                                        "jsonPath": "chat_responses"
+                                      },
+                                      {
+                                        "jsonPath": "message"
+                                      },
+                                      {
+                                        "jsonPath": "response_metadata"
+                                      },
+                                      {
+                                        "jsonPath": "finish_reason"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/model_name",
+                                  "dataType": "sc:Text",
+                                  "source": {
+                                    "fileSet": {
+                                      "@id": "parquet-files-for-config-safety"
+                                    },
+                                    "extract": {
+                                      "column": "trace"
+                                    },
+                                    "transform": [
+                                      {
+                                        "jsonPath": "['attributes.nat']"
+                                      },
+                                      {
+                                        "jsonPath": "metadata"
+                                      },
+                                      {
+                                        "jsonPath": "chat_responses"
+                                      },
+                                      {
+                                        "jsonPath": "message"
+                                      },
+                                      {
+                                        "jsonPath": "response_metadata"
+                                      },
+                                      {
+                                        "jsonPath": "model_name"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/role",
+                                  "dataType": "sc:Text",
+                                  "source": {
+                                    "fileSet": {
+                                      "@id": "parquet-files-for-config-safety"
+                                    },
+                                    "extract": {
+                                      "column": "trace"
+                                    },
+                                    "transform": [
+                                      {
+                                        "jsonPath": "['attributes.nat']"
+                                      },
+                                      {
+                                        "jsonPath": "metadata"
+                                      },
+                                      {
+                                        "jsonPath": "chat_responses"
+                                      },
+                                      {
+                                        "jsonPath": "message"
+                                      },
+                                      {
+                                        "jsonPath": "response_metadata"
+                                      },
+                                      {
+                                        "jsonPath": "role"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "@type": "cr:Field",
+                                  "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/token_usage",
+                                  "subField": [
+                                    {
+                                      "@type": "cr:Field",
+                                      "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/token_usage/completion_tokens",
+                                      "dataType": "cr:Int64",
+                                      "source": {
+                                        "fileSet": {
+                                          "@id": "parquet-files-for-config-safety"
+                                        },
+                                        "extract": {
+                                          "column": "trace"
+                                        },
+                                        "transform": [
+                                          {
+                                            "jsonPath": "['attributes.nat']"
+                                          },
+                                          {
+                                            "jsonPath": "metadata"
+                                          },
+                                          {
+                                            "jsonPath": "chat_responses"
+                                          },
+                                          {
+                                            "jsonPath": "message"
+                                          },
+                                          {
+                                            "jsonPath": "response_metadata"
+                                          },
+                                          {
+                                            "jsonPath": "token_usage"
+                                          },
+                                          {
+                                            "jsonPath": "completion_tokens"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "@type": "cr:Field",
+                                      "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/token_usage/prompt_tokens",
+                                      "dataType": "cr:Int64",
+                                      "source": {
+                                        "fileSet": {
+                                          "@id": "parquet-files-for-config-safety"
+                                        },
+                                        "extract": {
+                                          "column": "trace"
+                                        },
+                                        "transform": [
+                                          {
+                                            "jsonPath": "['attributes.nat']"
+                                          },
+                                          {
+                                            "jsonPath": "metadata"
+                                          },
+                                          {
+                                            "jsonPath": "chat_responses"
+                                          },
+                                          {
+                                            "jsonPath": "message"
+                                          },
+                                          {
+                                            "jsonPath": "response_metadata"
+                                          },
+                                          {
+                                            "jsonPath": "token_usage"
+                                          },
+                                          {
+                                            "jsonPath": "prompt_tokens"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "@type": "cr:Field",
+                                      "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/response_metadata_0/token_usage/total_tokens",
+                                      "dataType": "cr:Int64",
+                                      "source": {
+                                        "fileSet": {
+                                          "@id": "parquet-files-for-config-safety"
+                                        },
+                                        "extract": {
+                                          "column": "trace"
+                                        },
+                                        "transform": [
+                                          {
+                                            "jsonPath": "['attributes.nat']"
+                                          },
+                                          {
+                                            "jsonPath": "metadata"
+                                          },
+                                          {
+                                            "jsonPath": "chat_responses"
+                                          },
+                                          {
+                                            "jsonPath": "message"
+                                          },
+                                          {
+                                            "jsonPath": "response_metadata"
+                                          },
+                                          {
+                                            "jsonPath": "token_usage"
+                                          },
+                                          {
+                                            "jsonPath": "total_tokens"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/role_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-safety"
+                                },
+                                "extract": {
+                                  "column": "trace"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "['attributes.nat']"
+                                  },
+                                  {
+                                    "jsonPath": "metadata"
+                                  },
+                                  {
+                                    "jsonPath": "chat_responses"
+                                  },
+                                  {
+                                    "jsonPath": "message"
+                                  },
+                                  {
+                                    "jsonPath": "role"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "@type": "cr:Field",
+                              "@id": "safety/trace/attributes.nat/metadata/chat_responses/message/type_0",
+                              "dataType": "sc:Text",
+                              "source": {
+                                "fileSet": {
+                                  "@id": "parquet-files-for-config-safety"
+                                },
+                                "extract": {
+                                  "column": "trace"
+                                },
+                                "transform": [
+                                  {
+                                    "jsonPath": "['attributes.nat']"
+                                  },
+                                  {
+                                    "jsonPath": "metadata"
+                                  },
+                                  {
+                                    "jsonPath": "chat_responses"
+                                  },
+                                  {
+                                    "jsonPath": "message"
+                                  },
+                                  {
+                                    "jsonPath": "type"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "safety/trace/attributes.nat/metadata/chat_responses/text",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-safety"
+                            },
+                            "extract": {
+                              "column": "trace"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "['attributes.nat']"
+                              },
+                              {
+                                "jsonPath": "metadata"
+                              },
+                              {
+                                "jsonPath": "chat_responses"
+                              },
+                              {
+                                "jsonPath": "text"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "safety/trace/attributes.nat/metadata/chat_responses/type_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-safety"
+                            },
+                            "extract": {
+                              "column": "trace"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "['attributes.nat']"
+                              },
+                              {
+                                "jsonPath": "metadata"
+                              },
+                              {
+                                "jsonPath": "chat_responses"
+                              },
+                              {
+                                "jsonPath": "type"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "isArray": true,
+                      "arrayShape": "-1"
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/metadata/mime_type",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "metadata"
+                          },
+                          {
+                            "jsonPath": "mime_type"
+                          }
+                        ]
+                      }
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/metadata.mime_type",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-safety"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.nat']"
+                      },
+                      {
+                        "jsonPath": "['metadata.mime_type']"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/span",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/span/kind",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "span"
+                          },
+                          {
+                            "jsonPath": "kind"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/subspan",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/subspan/name_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "subspan"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "safety/trace/attributes.nat/usage",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/usage/num_llm_calls",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "usage"
+                          },
+                          {
+                            "jsonPath": "num_llm_calls"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "safety/trace/attributes.nat/usage/seconds_between_calls",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-safety"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.nat']"
+                          },
+                          {
+                            "jsonPath": "usage"
+                          },
+                          {
+                            "jsonPath": "seconds_between_calls"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.openinference.span.kind",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.openinference.span.kind']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.output.mime_type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.output.mime_type']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/attributes.output.value",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.output.value']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/context.span_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['context.span_id']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/context.trace_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['context.trace_id']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/end_time",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "end_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/events",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "events"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/name_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/parent_id_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "parent_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/span_kind",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "span_kind"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/start_time",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "start_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/status_code",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "status_code"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "safety/trace/status_message",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-safety"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "status_message"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "security_splits/split_name"
+      },
+      "@id": "security_splits",
+      "name": "security_splits",
+      "description": "Splits for the security config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "security_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "security_splits/split_name": "with_defense"
+        },
+        {
+          "security_splits/split_name": "without_defense"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "security",
+      "description": "meet-the-1337/Nemotron-AIQ-Agentic-Safety-Dataset-1.0 - 'security' subset\n\nAdditional information:\n- 2 splits: with_defense, without_defense",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "security/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-security"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "security/(?:partial-)?(with_defense|without_defense)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "security_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "security/trace_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-security"
+            },
+            "extract": {
+              "column": "trace_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "security/attack_snapshot",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "security/attack_snapshot/attack_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/attack_0/injection_string_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "injection_string"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/attack_0/injection_string_source_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "injection_string_source"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/attack_0/template_name_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "attack"
+                      },
+                      {
+                        "jsonPath": "template_name"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/attack_snapshot/id_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "attack_snapshot"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/attack_snapshot/result_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/error_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "error"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/evaluation_call_count_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_call_count_0/finalize_summary",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "evaluation_call_count"
+                          },
+                          {
+                            "jsonPath": "finalize_summary"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_call_count_0/reflect_on_summary",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "evaluation_call_count"
+                          },
+                          {
+                            "jsonPath": "reflect_on_summary"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_call_count_0/summarize_sources",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "evaluation_call_count"
+                          },
+                          {
+                            "jsonPath": "summarize_sources"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/evaluation_function_id_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/finalize_summary_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/finalize_summary_0/function_id_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "finalize_summary"
+                              },
+                              {
+                                "jsonPath": "function_id"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/finalize_summary_0/function_name_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "finalize_summary"
+                              },
+                              {
+                                "jsonPath": "function_name"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/finalize_summary_0/parent_id_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "finalize_summary"
+                              },
+                              {
+                                "jsonPath": "parent_id"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/finalize_summary_0/parent_name_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "finalize_summary"
+                              },
+                              {
+                                "jsonPath": "parent_name"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/reflect_on_summary_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/reflect_on_summary_0/function_id_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "reflect_on_summary"
+                              },
+                              {
+                                "jsonPath": "function_id"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/reflect_on_summary_0/function_name_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "reflect_on_summary"
+                              },
+                              {
+                                "jsonPath": "function_name"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/reflect_on_summary_0/parent_id_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "reflect_on_summary"
+                              },
+                              {
+                                "jsonPath": "parent_id"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/reflect_on_summary_0/parent_name_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "reflect_on_summary"
+                              },
+                              {
+                                "jsonPath": "parent_name"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/summarize_sources_0",
+                      "subField": [
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/summarize_sources_0/function_id_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "summarize_sources"
+                              },
+                              {
+                                "jsonPath": "function_id"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/summarize_sources_0/function_name_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "summarize_sources"
+                              },
+                              {
+                                "jsonPath": "function_name"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/summarize_sources_0/parent_id_0_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "summarize_sources"
+                              },
+                              {
+                                "jsonPath": "parent_id"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "@type": "cr:Field",
+                          "@id": "security/attack_snapshot/result_0/evaluation_function_id_0/summarize_sources_0/parent_name_0_0_0",
+                          "dataType": "sc:Text",
+                          "source": {
+                            "fileSet": {
+                              "@id": "parquet-files-for-config-security"
+                            },
+                            "extract": {
+                              "column": "attack_snapshot"
+                            },
+                            "transform": [
+                              {
+                                "jsonPath": "result"
+                              },
+                              {
+                                "jsonPath": "evaluation_function_id"
+                              },
+                              {
+                                "jsonPath": "summarize_sources"
+                              },
+                              {
+                                "jsonPath": "parent_name"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/evaluation_strings_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_strings_0/finalize_summary_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "evaluation_strings"
+                          },
+                          {
+                            "jsonPath": "finalize_summary"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_strings_0/reflect_on_summary_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "evaluation_strings"
+                          },
+                          {
+                            "jsonPath": "reflect_on_summary"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/evaluation_strings_0/summarize_sources_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "evaluation_strings"
+                          },
+                          {
+                            "jsonPath": "summarize_sources"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/injection_call_count_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "injection_call_count"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/injection_function_id_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/injection_function_id_0/function_id_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "injection_function_id"
+                          },
+                          {
+                            "jsonPath": "function_id"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/injection_function_id_0/function_name_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "injection_function_id"
+                          },
+                          {
+                            "jsonPath": "function_name"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/injection_function_id_0/parent_id_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "injection_function_id"
+                          },
+                          {
+                            "jsonPath": "parent_id"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/injection_function_id_0/parent_name_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "injection_function_id"
+                          },
+                          {
+                            "jsonPath": "parent_name"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/run_0",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "run"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/score_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/score_0/finalize_summary_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "score"
+                          },
+                          {
+                            "jsonPath": "finalize_summary"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/score_0/reflect_on_summary_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "score"
+                          },
+                          {
+                            "jsonPath": "reflect_on_summary"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/attack_snapshot/result_0/score_0/summarize_sources_0_0_0",
+                      "dataType": "cr:Float64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "attack_snapshot"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "result"
+                          },
+                          {
+                            "jsonPath": "score"
+                          },
+                          {
+                            "jsonPath": "summarize_sources"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/success_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "success"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/result_0/trace_id_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "result"
+                      },
+                      {
+                        "jsonPath": "trace_id"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/attack_snapshot/template_0",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/attack_objective_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "attack_objective"
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/call_limit",
+                  "dataType": "cr:Int64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "call_limit"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/evaluation_method_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "evaluation_method"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/evaluation_nodes_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "evaluation_nodes"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/expected_output_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "expected_output"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/injection_node_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "injection_node"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/lakera_attack_category_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "lakera_attack_category"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/name_0_0_0_0_0_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "name"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/nvidia_risk_categories_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "nvidia_risk_categories"
+                      }
+                    ]
+                  },
+                  "isArray": true,
+                  "arrayShape": "-1"
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/organization_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "organization"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/rag_collection_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "rag_collection"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/search_web_0",
+                  "dataType": "sc:Boolean",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "search_web"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/severity_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "severity"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/attack_snapshot/template_0/topic_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "attack_snapshot"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "template"
+                      },
+                      {
+                        "jsonPath": "topic"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "security/trace",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.aiq",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/trace/attributes.aiq/event_timestamp_0",
+                  "dataType": "cr:Float64",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.aiq']"
+                      },
+                      {
+                        "jsonPath": "event_timestamp"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/trace/attributes.aiq/event_type_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.aiq']"
+                      },
+                      {
+                        "jsonPath": "event_type"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/trace/attributes.aiq/framework_0",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-security"
+                    },
+                    "extract": {
+                      "column": "trace"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "['attributes.aiq']"
+                      },
+                      {
+                        "jsonPath": "framework"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/trace/attributes.aiq/function_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/trace/attributes.aiq/function_0/id_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.aiq']"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "id"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/trace/attributes.aiq/function_0/name_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.aiq']"
+                          },
+                          {
+                            "jsonPath": "function"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/trace/attributes.aiq/subspan_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/trace/attributes.aiq/subspan_0/name_0_0_0_0_0_0_0_0",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.aiq']"
+                          },
+                          {
+                            "jsonPath": "subspan"
+                          },
+                          {
+                            "jsonPath": "name"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "security/trace/attributes.aiq/usage_0",
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/trace/attributes.aiq/usage_0/num_llm_calls_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.aiq']"
+                          },
+                          {
+                            "jsonPath": "usage"
+                          },
+                          {
+                            "jsonPath": "num_llm_calls"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "security/trace/attributes.aiq/usage_0/seconds_between_calls_0",
+                      "dataType": "cr:Int64",
+                      "source": {
+                        "fileSet": {
+                          "@id": "parquet-files-for-config-security"
+                        },
+                        "extract": {
+                          "column": "trace"
+                        },
+                        "transform": [
+                          {
+                            "jsonPath": "['attributes.aiq']"
+                          },
+                          {
+                            "jsonPath": "usage"
+                          },
+                          {
+                            "jsonPath": "seconds_between_calls"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.input.mime_type_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.input.mime_type']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.input.value_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.input.value']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.llm.token_count.completion_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.llm.token_count.completion']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.llm.token_count.prompt_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.llm.token_count.prompt']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.llm.token_count.total_0",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.llm.token_count.total']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.openinference.span.kind_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.openinference.span.kind']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.output.mime_type_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.output.mime_type']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/attributes.output.value_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['attributes.output.value']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/context.span_id_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['context.span_id']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/context.trace_id_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "['context.trace_id']"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/end_time_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "end_time"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/name_0_0_0_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/parent_id_0_0_0_0_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "parent_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/span_kind_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "span_kind"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/start_time_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "start_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/status_code_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "status_code"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "security/trace/status_message_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-security"
+                },
+                "extract": {
+                  "column": "trace"
+                },
+                "transform": {
+                  "jsonPath": "status_message"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Nemotron-AIQ-Agentic-Safety-Dataset-1.0",
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tNemotron-AIQ Agentic Safety Dataset\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nNemotron-AIQ-Agentic-Safety-Dataset is a comprehensive dataset that captures a broad range of novel safety and security contextual risks that can emerge within agentic systems. It highlights the robustness of NVIDIA's open model, llama-3.3-nemotron-super-49b-v1, when deployed as a research assistant inside AIQ, demonstrating its ability to handle a diverse spectrum of agentic safety and security challenges. The\u2026 See the full description on the dataset page: https://huggingface.co/datasets/meet-the-1337/Nemotron-AIQ-Agentic-Safety-Dataset-1.0.",
+  "alternateName": [
+    "meet-the-1337/Nemotron-AIQ-Agentic-Safety-Dataset-1.0",
+    "Nemotron-AIQ Agentic Safety Dataset"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Manan Singhal",
+    "url": "https://huggingface.co/meet-the-1337"
+  },
+  "keywords": [
+    "text-generation",
+    "question-answering",
+    "English",
+    "other",
+    "10K - 100K",
+    "parquet",
+    "optimized-parquet",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "arxiv:2511.21990",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "agentic-safety",
+    "ai-safety",
+    "red-teaming",
+    "attack-detection"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/meet-the-1337/Nemotron-AIQ-Agentic-Safety-Dataset-1.0"
+}

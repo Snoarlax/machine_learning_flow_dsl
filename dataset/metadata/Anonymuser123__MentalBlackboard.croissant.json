@@ -1,0 +1,468 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Anonymuser123/MentalBlackboard/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-planning",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "planning/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-prediction",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "prediction/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "planning_splits/split_name"
+      },
+      "@id": "planning_splits",
+      "name": "planning_splits",
+      "description": "Splits for the planning config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "planning_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "planning_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "planning",
+      "description": "Anonymuser123/MentalBlackboard - 'planning' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "planning/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "planning/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "planning_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "planning/resultHoles",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "column": "resultHoles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "planning/numberofFoldingSteps",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "column": "numberofFoldingSteps"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "planning/taskType",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "column": "taskType"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "planning/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "planning/totalNumberofHoles",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "column": "totalNumberofHoles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "planning/resultImg",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-planning"
+            },
+            "extract": {
+              "column": "resultImg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "prediction_splits/split_name"
+      },
+      "@id": "prediction_splits",
+      "name": "prediction_splits",
+      "description": "Splits for the prediction config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "prediction_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "prediction_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "prediction",
+      "description": "Anonymuser123/MentalBlackboard - 'prediction' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "prediction/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "prediction_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/resultHoles",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "resultHoles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/numberofFoldingSteps",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "numberofFoldingSteps"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/taskType",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "taskType"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/foldingVideo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "foldingVideo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/foldingFrames",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "foldingFrames"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/unfoldingTypes",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "unfoldingTypes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/foldingTypes",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "foldingTypes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/totalNumberofHoles",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "totalNumberofHoles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/unfoldingVideo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "unfoldingVideo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/unfoldingFrames",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "unfoldingFrames"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/resultImg",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "resultImg"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prediction/initialHoles",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-prediction"
+            },
+            "extract": {
+              "column": "initialHoles"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "MentalBlackboard",
+  "description": "\n\t\n\t\t\n\t\tMentalBlackboard Benchmark\n\t\n\n\n\t\n\t\t\n\t\tThis repository contains the MentalBlackboard benchmark with multiple tasks:\n- Prediction\n- Planning\n\t\n\n\n\t\n\t\t\n\t\tDataset Sources\n\t\n\n",
+  "alternateName": [
+    "Anonymuser123/MentalBlackboard"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "User",
+    "url": "https://huggingface.co/Anonymuser123"
+  },
+  "keywords": [
+    "visual-question-answering",
+    "question-answering",
+    "video-text-to-text",
+    "task-planning",
+    "English",
+    "cc-by-4.0",
+    "1K - 10K",
+    "parquet",
+    "Image",
+    "Tabular",
+    "Text",
+    "Video",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "reasoning",
+    "spatial",
+    "visualization",
+    "symmetry",
+    "rotation",
+    "3D",
+    "animation"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/Anonymuser123/MentalBlackboard"
+}

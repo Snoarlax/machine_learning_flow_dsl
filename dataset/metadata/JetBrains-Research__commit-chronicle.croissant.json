@@ -1,0 +1,944 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/JetBrains-Research/commit-chronicle/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-subset_cmg",
+      "name": "parquet-files-for-config-subset_cmg",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "subset_cmg/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-subset_llm",
+      "name": "parquet-files-for-config-subset_llm",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "subset_llm/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "test"
+        },
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "JetBrains-Research/commit-chronicle - 'default' subset\n\nAdditional information:\n- 3 splits: test, train, validation",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(test|train|validation)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/author",
+          "name": "default/author",
+          "description": "Column 'author' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "author"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/date",
+          "name": "default/date",
+          "description": "Column 'date' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/timezone",
+          "name": "default/timezone",
+          "description": "Column 'timezone' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "timezone"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/hash",
+          "name": "default/hash",
+          "description": "Column 'hash' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/message",
+          "name": "default/message",
+          "description": "Column 'message' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "message"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/mods",
+          "name": "default/mods",
+          "description": "Column 'mods' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/mods/change_type",
+              "name": "default/mods/change_type",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "change_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/mods/old_path",
+              "name": "default/mods/old_path",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "old_path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/mods/new_path",
+              "name": "default/mods/new_path",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "new_path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/mods/diff",
+              "name": "default/mods/diff",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "diff"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/language",
+          "name": "default/language",
+          "description": "Column 'language' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "language"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/license",
+          "name": "default/license",
+          "description": "Column 'license' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/repo",
+          "name": "default/repo",
+          "description": "Column 'repo' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/original_message",
+          "name": "default/original_message",
+          "description": "Column 'original_message' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "original_message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "subset_cmg_splits/split_name"
+      },
+      "@id": "subset_cmg_splits",
+      "name": "subset_cmg_splits",
+      "description": "Splits for the subset_cmg config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "subset_cmg_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "subset_cmg",
+      "name": "subset_cmg",
+      "description": "JetBrains-Research/commit-chronicle - 'subset_cmg' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/split",
+          "name": "subset_cmg/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "subset_cmg/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "subset_cmg_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/author",
+          "name": "subset_cmg/author",
+          "description": "Column 'author' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "author"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/date",
+          "name": "subset_cmg/date",
+          "description": "Column 'date' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/timezone",
+          "name": "subset_cmg/timezone",
+          "description": "Column 'timezone' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "timezone"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/hash",
+          "name": "subset_cmg/hash",
+          "description": "Column 'hash' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/message",
+          "name": "subset_cmg/message",
+          "description": "Column 'message' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "message"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/mods",
+          "name": "subset_cmg/mods",
+          "description": "Column 'mods' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "subset_cmg/mods/change_type",
+              "name": "subset_cmg/mods/change_type",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_cmg"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "change_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "subset_cmg/mods/old_path",
+              "name": "subset_cmg/mods/old_path",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_cmg"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "old_path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "subset_cmg/mods/new_path",
+              "name": "subset_cmg/mods/new_path",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_cmg"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "new_path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "subset_cmg/mods/diff",
+              "name": "subset_cmg/mods/diff",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_cmg"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "diff"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/language",
+          "name": "subset_cmg/language",
+          "description": "Column 'language' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "language"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/license",
+          "name": "subset_cmg/license",
+          "description": "Column 'license' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/repo",
+          "name": "subset_cmg/repo",
+          "description": "Column 'repo' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_cmg/original_message",
+          "name": "subset_cmg/original_message",
+          "description": "Column 'original_message' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_cmg"
+            },
+            "extract": {
+              "column": "original_message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "subset_llm_splits/split_name"
+      },
+      "@id": "subset_llm_splits",
+      "name": "subset_llm_splits",
+      "description": "Splits for the subset_llm config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "subset_llm_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "subset_llm",
+      "name": "subset_llm",
+      "description": "JetBrains-Research/commit-chronicle - 'subset_llm' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/split",
+          "name": "subset_llm/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "subset_llm/(?:partial-)?(test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "subset_llm_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/author",
+          "name": "subset_llm/author",
+          "description": "Column 'author' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "author"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/date",
+          "name": "subset_llm/date",
+          "description": "Column 'date' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/timezone",
+          "name": "subset_llm/timezone",
+          "description": "Column 'timezone' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "timezone"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/hash",
+          "name": "subset_llm/hash",
+          "description": "Column 'hash' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/message",
+          "name": "subset_llm/message",
+          "description": "Column 'message' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "message"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/mods",
+          "name": "subset_llm/mods",
+          "description": "Column 'mods' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "subset_llm/mods/change_type",
+              "name": "subset_llm/mods/change_type",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_llm"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "change_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "subset_llm/mods/old_path",
+              "name": "subset_llm/mods/old_path",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_llm"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "old_path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "subset_llm/mods/new_path",
+              "name": "subset_llm/mods/new_path",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_llm"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "new_path"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "subset_llm/mods/diff",
+              "name": "subset_llm/mods/diff",
+              "description": "Column 'mods' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-subset_llm"
+                },
+                "extract": {
+                  "column": "mods"
+                },
+                "transform": {
+                  "jsonPath": "diff"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/language",
+          "name": "subset_llm/language",
+          "description": "Column 'language' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "language"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/license",
+          "name": "subset_llm/license",
+          "description": "Column 'license' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/repo",
+          "name": "subset_llm/repo",
+          "description": "Column 'repo' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "subset_llm/original_message",
+          "name": "subset_llm/original_message",
+          "description": "Column 'original_message' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-subset_llm"
+            },
+            "extract": {
+              "column": "original_message"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "commit-chronicle",
+  "description": "\n\t\n\t\t\n\t\t\ud83d\udcdc CommitChronicle \ud83d\udd2e\n\t\n\nThis is the dataset for commit message generation (and/or completion), introduced in the paper \"From Commit Message Generation to History-Aware Commit Message Completion\", ASE 2023.\nIts key features:\n\nlarge-scale and multilingual: contains 10.7M commits from 11.9k GitHub repositories in 20 programming languages;\ndiverse: avoids restrictive filtering on commit messages or commit diffs structure;\nsuitable for experiments with commit history: provides metadata\u2026 See the full description on the dataset page: https://huggingface.co/datasets/JetBrains-Research/commit-chronicle.",
+  "alternateName": [
+    "JetBrains-Research/commit-chronicle",
+    "CommitChronicle"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "JetBrains Research",
+    "url": "https://huggingface.co/JetBrains-Research"
+  },
+  "keywords": [
+    "text-generation",
+    "summarization",
+    "code",
+    "English",
+    "other",
+    "10M - 100M",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2308.07655",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "code",
+    "commit_message_generation"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/JetBrains-Research/commit-chronicle"
+}

@@ -1,0 +1,636 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/wikimedia/wit_base/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "wikimedia/wit_base - 'default' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image_url",
+          "name": "default/image_url",
+          "description": "Column 'image_url' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/embedding",
+          "name": "default/embedding",
+          "description": "Column 'embedding' from the Hugging Face parquet file.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "embedding"
+            }
+          },
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata_url",
+          "name": "default/metadata_url",
+          "description": "Column 'metadata_url' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "metadata_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/original_height",
+          "name": "default/original_height",
+          "description": "Column 'original_height' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "original_height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/original_width",
+          "name": "default/original_width",
+          "description": "Column 'original_width' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "original_width"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/mime_type",
+          "name": "default/mime_type",
+          "description": "Column 'mime_type' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "mime_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/caption_attribution_description",
+          "name": "default/caption_attribution_description",
+          "description": "Column 'caption_attribution_description' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "caption_attribution_description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/wit_features",
+          "name": "default/wit_features",
+          "description": "Column 'wit_features' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/language",
+              "name": "default/wit_features/language",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "language"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/page_url",
+              "name": "default/wit_features/page_url",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "page_url"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/attribution_passes_lang_id",
+              "name": "default/wit_features/attribution_passes_lang_id",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "attribution_passes_lang_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/caption_alt_text_description",
+              "name": "default/wit_features/caption_alt_text_description",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "caption_alt_text_description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/caption_reference_description",
+              "name": "default/wit_features/caption_reference_description",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "caption_reference_description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/caption_title_and_reference_description",
+              "name": "default/wit_features/caption_title_and_reference_description",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "caption_title_and_reference_description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/context_page_description",
+              "name": "default/wit_features/context_page_description",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "context_page_description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/context_section_description",
+              "name": "default/wit_features/context_section_description",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "context_section_description"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/hierarchical_section_title",
+              "name": "default/wit_features/hierarchical_section_title",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "hierarchical_section_title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/is_main_image",
+              "name": "default/wit_features/is_main_image",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "is_main_image"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/page_changed_recently",
+              "name": "default/wit_features/page_changed_recently",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "page_changed_recently"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/page_title",
+              "name": "default/wit_features/page_title",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "page_title"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/wit_features/section_title",
+              "name": "default/wit_features/section_title",
+              "description": "Column 'wit_features' from the Hugging Face parquet file.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "wit_features"
+                },
+                "transform": {
+                  "jsonPath": "section_title"
+                }
+              }
+            }
+          ],
+          "repeated": true
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "wit_base",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for WIT\n\t\n\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\nWikimedia's version of the Wikipedia-based Image Text (WIT) Dataset, a large multimodal multilingual dataset.\nFrom the official blog post:\n\nThe core training data is taken from the Wikipedia Image-Text (WIT) Dataset, a large curated set of more than 37 million image-text associations extracted from Wikipedia articles in 108 languages that was recently released by Google Research.\nThe WIT dataset offers extremely valuable data about the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/wikimedia/wit_base.",
+  "alternateName": [
+    "wikimedia/wit_base",
+    "Wikipedia-based Image Text"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Wikimedia",
+    "url": "https://huggingface.co/wikimedia"
+  },
+  "keywords": [
+    "image-to-text",
+    "text-retrieval",
+    "image-captioning",
+    "machine-generated",
+    "found",
+    "multilingual",
+    "original",
+    "extended|wikipedia",
+    "Afrikaans",
+    "Aragonese",
+    "Arabic",
+    "Egyptian Arabic",
+    "Asturian",
+    "Azerbaijani",
+    "South Azerbaijani",
+    "Bashkir",
+    "Bavarian",
+    "Belarusian",
+    "Bulgarian",
+    "Bengali",
+    "Breton",
+    "Bosnian",
+    "Catalan",
+    "Chechen",
+    "Cebuano",
+    "Central Kurdish",
+    "Czech",
+    "Chuvash",
+    "Welsh",
+    "Danish",
+    "German",
+    "Greek",
+    "English",
+    "Esperanto",
+    "Spanish",
+    "Estonian",
+    "Basque",
+    "Persian",
+    "Finnish",
+    "Filipino",
+    "French",
+    "Western Frisian",
+    "Irish",
+    "Galician",
+    "Hindi",
+    "Croatian",
+    "Upper Sorbian",
+    "Haitian",
+    "Hungarian",
+    "Armenian",
+    "Interlingua",
+    "Indonesian",
+    "Ido",
+    "Icelandic",
+    "Italian",
+    "iw",
+    "Japanese",
+    "Javanese",
+    "Georgian",
+    "Kazakh",
+    "Kannada",
+    "Korean",
+    "Latin",
+    "Lahnda",
+    "Luxembourgish",
+    "Lombard",
+    "Lithuanian",
+    "Latvian",
+    "Malagasy",
+    "Macedonian",
+    "Malayalam",
+    "Mongolian",
+    "Marathi",
+    "Malay",
+    "Burmese",
+    "Min Nan Chinese",
+    "Low German",
+    "Nepali",
+    "Dutch",
+    "Norwegian Nynorsk",
+    "Norwegian",
+    "Navajo",
+    "Occitan",
+    "Panjabi",
+    "Polish",
+    "Portuguese",
+    "Quechua",
+    "Romanian",
+    "Russian",
+    "Scots",
+    "Sinhala",
+    "Slovak",
+    "Slovenian",
+    "Albanian",
+    "Serbian",
+    "Swedish",
+    "Swahili",
+    "Tamil",
+    "Telugu",
+    "Tajik",
+    "Thai",
+    "Turkish",
+    "Tatar",
+    "Ukrainian",
+    "Urdu",
+    "Uzbek",
+    "Venetian",
+    "Vietnamese",
+    "Volap\u00fck",
+    "Waray (Philippines)",
+    "Mingrelian",
+    "Yue Chinese",
+    "Chinese",
+    "cc-by-sa-4.0",
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:2103.01913",
+    "arxiv:1512.03385",
+    "arxiv:1905.00641",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "text-image-retrieval"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-sa-4.0/",
+  "sameAs": "https://github.com/google-research-datasets/wit",
+  "url": "https://huggingface.co/datasets/wikimedia/wit_base"
+}

@@ -1,0 +1,221 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/ko-vlm/KoLLaVA-v1.5-Instruct-581k/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "ko-vlm/KoLLaVA-v1.5-Instruct-581k - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversations/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/conversations/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "KoLLaVA-v1.5-Instruct-581k",
+  "description": "\n\t\n\t\t\n\t\tKoLLaVA-v1.5-Instruct-581k\n\t\n\n\ud55c\uad6d\uc5b4 Vision-Language \ubaa8\ub378\uc744 \uc704\ud55c instruction tuning \ub370\uc774\ud130\uc14b\uc785\ub2c8\ub2e4.\n\n\t\n\t\t\n\t\t\ub370\uc774\ud130\uc14b \uc815\ubcf4\n\t\n\n\n\ucd1d \uc0d8\ud50c \uc218: 435,093\uac1c\n\ud615\uc2dd: ChatML \ud615\uc2dd (role: user/assistant, content: \ud14d\uc2a4\ud2b8)\n\uc774\ubbf8\uc9c0: COCO + GQA + Visual Genome \ub370\uc774\ud130\uc14b\n\uc5b8\uc5b4: \ud55c\uad6d\uc5b4\n\n\n\t\n\t\t\n\t\t\ud3ec\ud568\ub41c \ub370\uc774\ud130\uc14b\n\t\n\n\nCOCO \ub370\uc774\ud130: 362,953\uac1c \uc0d8\ud50c\n\nMS COCO 2017 \uc774\ubbf8\uc9c0 \uae30\ubc18\n\ud55c\uad6d\uc5b4 \ub300\ud654 \ub370\uc774\ud130\n\n\nGQA \ub370\uc774\ud130: 72,140\uac1c \uc0d8\ud50c\n\nGQA (Visual Question Answering) \uc774\ubbf8\uc9c0 \uae30\ubc18\n\ud55c\uad6d\uc5b4 \ub300\ud654 \ub370\uc774\ud130\n\n\nVisual Genome \ub370\uc774\ud130: \ud3ec\ud568\n\nVisual Genome \uc774\ubbf8\uc9c0 \uae30\ubc18\n\ud55c\uad6d\uc5b4 \ub300\ud654 \ub370\uc774\ud130\n\n\n\n\n\t\n\t\t\n\t\t\uc81c\uc678\ub41c \ub370\uc774\ud130\uc14b\n\t\n\n\nEKVQA \ub370\uc774\ud130: AI Hub \ub77c\uc774\uc120\uc2a4\ub85c \uc778\ud574 \uacf5\uac1c \ubd88\uac00\u2026 See the full description on the dataset page: https://huggingface.co/datasets/ko-vlm/KoLLaVA-v1.5-Instruct-581k.",
+  "alternateName": [
+    "ko-vlm/KoLLaVA-v1.5-Instruct-581k"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "korean-vision-language",
+    "url": "https://huggingface.co/ko-vlm"
+  },
+  "keywords": [
+    "Korean",
+    "English",
+    "apache-2.0",
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "multimodal",
+    "vision-language",
+    "korean",
+    "kollava"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/ko-vlm/KoLLaVA-v1.5-Instruct-581k"
+}

@@ -1,0 +1,223 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/wltjr1007/DomainNet/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "wltjr1007/DomainNet - 'default' subset\n\nAdditional information:\n- 2 splits: train, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\naircraft_carrier (0), airplane (1), alarm_clock (2), ambulance (3), angel (4), animal_migration (5), ant (6), anvil (7), apple (8), arm (9), asparagus (10), axe (11), backpack (12), banana (13), bandage (14), barn (15), baseball (16), baseball_bat (17), basket (18), basketball (19), bat (20), bathtub (21), beach (22), bear (23), beard (24), bed (25), bee (26), belt (27), bench (28), bicycle (29), binoculars (30), bird (31), birthday_cake (32), blackberry (33), blueberry (34), book (35), boomerang (36), bottlecap (37), bowtie (38), bracelet (39), brain (40), bread (41), bridge (42), broccoli (43), broom (44), bucket (45), bulldozer (46), bus (47), bush (48), butterfly (49), cactus (50), cake (51), calculator (52), calendar (53), camel (54), camera (55), camouflage (56), campfire (57), candle (58), cannon (59), canoe (60), car (61), carrot (62), castle (63), cat (64), ceiling_fan (65), cello (66), cell_phone (67), chair (68), chandelier (69), church (70), circle (71), clarinet (72), clock (73), cloud (74), coffee_cup (75), compass (76), computer (77), cookie (78), cooler (79), couch (80), cow (81), crab (82), crayon (83), crocodile (84), crown (85), cruise_ship (86), cup (87), diamond (88), dishwasher (89), diving_board (90), dog (91), dolphin (92), donut (93), door (94), dragon (95), dresser (96), drill (97), drums (98), duck (99), dumbbell (100), ear (101), elbow (102), elephant (103), envelope (104), eraser (105), eye (106), eyeglasses (107), face (108), fan (109), feather (110), fence (111), finger (112), fire_hydrant (113), fireplace (114), firetruck (115), fish (116), flamingo (117), flashlight (118), flip_flops (119), floor_lamp (120), flower (121), flying_saucer (122), foot (123), fork (124), frog (125), frying_pan (126), garden (127), garden_hose (128), giraffe (129), goatee (130), golf_club (131), grapes (132), grass (133), guitar (134), hamburger (135), hammer (136), hand (137), harp (138), hat (139), headphones (140), hedgehog (141), helicopter (142), helmet (143), hexagon (144), hockey_puck (145), hockey_stick (146), horse (147), hospital (148), hot_air_balloon (149), hot_dog (150), hot_tub (151), hourglass (152), house (153), house_plant (154), hurricane (155), ice_cream (156), jacket (157), jail (158), kangaroo (159), key (160), keyboard (161), knee (162), knife (163), ladder (164), lantern (165), laptop (166), leaf (167), leg (168), light_bulb (169), lighter (170), lighthouse (171), lightning (172), line (173), lion (174), lipstick (175), lobster (176), lollipop (177), mailbox (178), map (179), marker (180), matches (181), megaphone (182), mermaid (183), microphone (184), microwave (185), monkey (186), moon (187), mosquito (188), motorbike (189), mountain (190), mouse (191), moustache (192), mouth (193), mug (194), mushroom (195), nail (196), necklace (197), nose (198), ocean (199), octagon (200), octopus (201), onion (202), oven (203), owl (204), paintbrush (205), paint_can (206), palm_tree (207), panda (208), pants (209), paper_clip (210), parachute (211), parrot (212), passport (213), peanut (214), pear (215), peas (216), pencil (217), penguin (218), piano (219), pickup_truck (220), picture_frame (221), pig (222), pillow (223), pineapple (224), pizza (225), pliers (226), police_car (227), pond (228), pool (229), popsicle (230), postcard (231), potato (232), power_outlet (233), purse (234), rabbit (235), raccoon (236), radio (237), rain (238), rainbow (239), rake (240), remote_control (241), rhinoceros (242), rifle (243), river (244), roller_coaster (245), rollerskates (246), sailboat (247), sandwich (248), saw (249), saxophone (250), school_bus (251), scissors (252), scorpion (253), screwdriver (254), sea_turtle (255), see_saw (256), shark (257), sheep (258), shoe (259), shorts (260), shovel (261), sink (262), skateboard (263), skull (264), skyscraper (265), sleeping_bag (266), smiley_face (267), snail (268), snake (269), snorkel (270), snowflake (271), snowman (272), soccer_ball (273), sock (274), speedboat (275), spider (276), spoon (277), spreadsheet (278), square (279), squiggle (280), squirrel (281), stairs (282), star (283), steak (284), stereo (285), stethoscope (286), stitches (287), stop_sign (288), stove (289), strawberry (290), streetlight (291), string_bean (292), submarine (293), suitcase (294), sun (295), swan (296), sweater (297), swing_set (298), sword (299), syringe (300), table (301), teapot (302), teddy-bear (303), telephone (304), television (305), tennis_racquet (306), tent (307), The_Eiffel_Tower (308), The_Great_Wall_of_China (309), The_Mona_Lisa (310), tiger (311), toaster (312), toe (313), toilet (314), tooth (315), toothbrush (316), toothpaste (317), tornado (318), tractor (319), traffic_light (320), train (321), tree (322), triangle (323), trombone (324), truck (325), trumpet (326), t-shirt (327), umbrella (328), underwear (329), van (330), vase (331), violin (332), washing_machine (333), watermelon (334), waterslide (335), whale (336), wheel (337), windmill (338), wine_bottle (339), wine_glass (340), wristwatch (341), yoga (342), zebra (343), zigzag (344)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/domain",
+          "name": "default/domain",
+          "description": "ClassLabel column 'domain' from the Hugging Face parquet file.\nLabels:\nclipart (0), infograph (1), painting (2), quickdraw (3), real (4), sketch (5)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image_path",
+          "name": "default/image_path",
+          "description": "Column 'image_path' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image_path"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "DomainNet",
+  "description": "Data downloaded from WILDS (Download, paper, project).\nThis dataset contains some copyrighted material whose use has not been specifically authorized by the copyright owners. In an effort to advance scientific research, we make this material available for academic research. We believe this constitutes a fair use of any such copyrighted material as provided for in section 107 of the US Copyright Law. In accordance with Title 17 U.S.C. Section 107, the material on this site is distributed\u2026 See the full description on the dataset page: https://huggingface.co/datasets/wltjr1007/DomainNet.",
+  "alternateName": [
+    "wltjr1007/DomainNet",
+    "DomainNet"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Jee Seok Yoon",
+    "url": "https://huggingface.co/wltjr1007"
+  },
+  "keywords": [
+    "image-classification",
+    "zero-shot-image-classification",
+    "multi-class-image-classification",
+    "multi-class-classification",
+    "English",
+    "other",
+    "100K - 1M",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "arxiv:1812.01754",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/other/",
+  "url": "https://huggingface.co/datasets/wltjr1007/DomainNet"
+}

@@ -1,0 +1,184 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/flwrlabs/caltech101/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "flwrlabs/caltech101 - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\naccordion (0), airplanes (1), anchor (2), ant (3), barrel (4), bass (5), beaver (6), binocular (7), bonsai (8), brain (9), brontosaurus (10), buddha (11), butterfly (12), camera (13), cannon (14), car_side (15), ceiling_fan (16), cellphone (17), chair (18), chandelier (19), cougar_body (20), cougar_face (21), crab (22), crayfish (23), crocodile (24), crocodile_head (25), cup (26), dalmatian (27), dollar_bill (28), dolphin (29), dragonfly (30), electric_guitar (31), elephant (32), emu (33), euphonium (34), ewer (35), faces (36), faces_easy (37), ferry (38), flamingo (39), flamingo_head (40), garfield (41), gerenuk (42), gramophone (43), grand_piano (44), hawksbill (45), headphone (46), hedgehog (47), helicopter (48), ibis (49), inline_skate (50), joshua_tree (51), kangaroo (52), ketch (53), lamp (54), laptop (55), leopards (56), llama (57), lobster (58), lotus (59), mandolin (60), mayfly (61), menorah (62), metronome (63), minaret (64), motorbikes (65), nautilus (66), octopus (67), okapi (68), pagoda (69), panda (70), pigeon (71), pizza (72), platypus (73), pyramid (74), revolver (75), rhino (76), rooster (77), saxophone (78), schooner (79), scissors (80), scorpion (81), sea_horse (82), snoopy (83), soccer_ball (84), stapler (85), starfish (86), stegosaurus (87), stop_sign (88), strawberry (89), sunflower (90), tick (91), trilobite (92), umbrella (93), watch (94), water_lilly (95), wheelchair (96), wild_cat (97), windsor_chair (98), wrench (99), yin_yang (100)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "caltech101",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for Caltech 101\n\t\n\nThis dataset contains images of objects from 101 distinct categories, with each category comprising approximately 40 to 800 images. The majority of categories include around 50 images each. The images were collected in September 2003 by Fei-Fei Li, Marco Andreetto, and Marc\u2019Aurelio Ranzato. Each image has an approximate resolution of 300 x 200 pixels.\n\n\t\n\t\t\n\t\tDataset Sources\n\t\n\n\nWebsite: https://data.caltech.edu/records/mzrjq-6wc02\n\n\n\t\n\t\t\n\t\tUse in FL\u2026 See the full description on the dataset page: https://huggingface.co/datasets/flwrlabs/caltech101.",
+  "alternateName": [
+    "flwrlabs/caltech101"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Flower Labs",
+    "url": "https://huggingface.co/flwrlabs"
+  },
+  "keywords": [
+    "image-classification",
+    "unknown",
+    "1K - 10K",
+    "parquet",
+    "Image",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2007.14390",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/unknown/",
+  "url": "https://huggingface.co/datasets/flwrlabs/caltech101"
+}

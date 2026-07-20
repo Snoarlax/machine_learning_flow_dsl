@@ -1,0 +1,1440 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/AlgorithmicResearchGroup/s2orc-cs-enriched/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "AlgorithmicResearchGroup/s2orc-cs-enriched - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/corpus_id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "corpus_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/parsed_title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "parsed_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/parsed_authors",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "parsed_authors"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/abstract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "abstract"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/sections",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/sections/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "sections"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/sections/title",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "sections"
+                },
+                "transform": {
+                  "jsonPath": "title"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/figures",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/figures/caption",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "figures"
+                },
+                "transform": {
+                  "jsonPath": "caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/figures/content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "figures"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/figures/id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "figures"
+                },
+                "transform": {
+                  "jsonPath": "id"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/references",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/references/doi",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "references"
+                },
+                "transform": {
+                  "jsonPath": "doi"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/references/text",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "references"
+                },
+                "transform": {
+                  "jsonPath": "text"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/parsed_external_ids",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/acl",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "acl"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/arxiv",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "arxiv"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/dblp",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "dblp"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/doi_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "doi"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/mag",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "mag"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/pubmed",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "pubmed"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/parsed_external_ids/pubmedcentral",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "parsed_external_ids"
+                },
+                "transform": {
+                  "jsonPath": "pubmedcentral"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/source",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/source/open_access",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/source/open_access/license",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "source"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "open_access"
+                      },
+                      {
+                        "jsonPath": "license"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/source/open_access/status",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "source"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "open_access"
+                      },
+                      {
+                        "jsonPath": "status"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/source/open_access/url",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "source"
+                    },
+                    "transform": [
+                      {
+                        "jsonPath": "open_access"
+                      },
+                      {
+                        "jsonPath": "url"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/source/pdf_sha",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "source"
+                },
+                "transform": {
+                  "jsonPath": "pdf_sha"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/source/pdf_urls",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "source"
+                },
+                "transform": {
+                  "jsonPath": "pdf_urls"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/pdf_urls",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "pdf_urls"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/pdf_sha",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "pdf_sha"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/open_access",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/open_access/license_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "open_access"
+                },
+                "transform": {
+                  "jsonPath": "license"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/open_access/status_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "open_access"
+                },
+                "transform": {
+                  "jsonPath": "status"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/open_access/url_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "open_access"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/license",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/open_access_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "open_access_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/open_access_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "open_access_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata_title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "metadata_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata_authors",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_authors/authorId",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_authors"
+                },
+                "transform": {
+                  "jsonPath": "authorId"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_authors/name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_authors"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/publicationdate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "publicationdate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/influentialcitationcount",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "influentialcitationcount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/citationcount",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "citationcount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/year",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/publicationvenueid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "publicationvenueid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/publicationtypes",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "publicationtypes"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata_externalids",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/ACL",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "ACL"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/ArXiv",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "ArXiv"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/CorpusId",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "CorpusId"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/DBLP",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "DBLP"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/DOI",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "DOI"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/MAG",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "MAG"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/PubMed",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "PubMed"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/metadata_externalids/PubMedCentral",
+              "dataType": "cr:Float64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "metadata_externalids"
+                },
+                "transform": {
+                  "jsonPath": "PubMedCentral"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/PubMedCentral",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "PubMedCentral"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/PubMed",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "PubMed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/MAG",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "MAG"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DOI",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "DOI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/CorpusId",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "CorpusId"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/ArxIv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "ArxIv"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/DBLP",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "DBLP"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/ACL",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "ACL"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/referencecount",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "referencecount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/venue",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "venue"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/journal",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/journal/name_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "journal"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/journal/pages",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "journal"
+                },
+                "transform": {
+                  "jsonPath": "pages"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/journal/volume",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "journal"
+                },
+                "transform": {
+                  "jsonPath": "volume"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/volume",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "volume"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/pages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "pages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/isopenaccess",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "isopenaccess"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/fieldofstudy_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "fieldofstudy_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/fieldofstudy_category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "fieldofstudy_category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/rn",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "rn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/explicit_gpu_hours",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "explicit_gpu_hours"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/estimated_gpu_hours",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "estimated_gpu_hours"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/number_gpu",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "number_gpu"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/gpu_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "gpu_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/training_details",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "training_details"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/reasoning",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "reasoning"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/summary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "summary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/classification",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "classification"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/methods",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "methods"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/results",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "results"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/models",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "models"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/datasets",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "datasets"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metrics",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "metrics"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/limitations",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "limitations"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "s2orc-cs-enriched",
+  "description": "\n\t\n\t\t\n\t\tS2ORC CS Enriched\n\t\n\nA Computer Science subset of the Semantic Scholar Open Research Corpus (S2ORC) enriched with LLM-generated structured metadata. Contains 1.1 million CS papers with extracted methods, models, datasets, metrics, compute estimates, and summaries.\n\n\t\n\t\t\n\t\tDataset Summary\n\t\n\n\n\t\n\t\t\nStatistic\nValue\n\n\n\t\t\nTotal papers\n1,117,706\n\n\nTotal size\n54.7 GB\n\n\nParquet files\n1,118\n\n\nSplit\ntrain\n\n\n\t\n\n\n\t\n\t\t\n\t\tDataset Structure\n\t\n\n\n\t\n\t\t\n\t\tBase Columns\n\t\n\nContent: parsed_title, abstract\u2026 See the full description on the dataset page: https://huggingface.co/datasets/AlgorithmicResearchGroup/s2orc-cs-enriched.",
+  "alternateName": [
+    "AlgorithmicResearchGroup/s2orc-cs-enriched",
+    "S2ORC CS Enriched"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Algorithmic Research Group",
+    "url": "https://huggingface.co/AlgorithmicResearchGroup"
+  },
+  "keywords": [
+    "text-classification",
+    "summarization",
+    "English",
+    "1M - 10M",
+    "parquet",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "s2orc",
+    "computer-science",
+    "scientific-papers",
+    "llm-enriched"
+  ],
+  "url": "https://huggingface.co/datasets/AlgorithmicResearchGroup/s2orc-cs-enriched"
+}

@@ -1,0 +1,499 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/InternSVG/SArena/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-chemistry",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "chemistry/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-icon_edit",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "icon_edit/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-icon_understanding",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "icon_understanding/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "chemistry_splits/split_name"
+      },
+      "@id": "chemistry_splits",
+      "name": "chemistry_splits",
+      "description": "Splits for the chemistry config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemistry_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "chemistry_splits/split_name": "img2svg"
+        },
+        {
+          "chemistry_splits/split_name": "text2svg"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "chemistry",
+      "description": "InternSVG/SArena - 'chemistry' subset\n\nAdditional information:\n- 2 splits: img2svg, text2svg",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "chemistry/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemistry"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "chemistry/(?:partial-)?(img2svg|text2svg)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "chemistry_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemistry/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemistry"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemistry/image",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemistry"
+            },
+            "extract": {
+              "column": "image"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemistry/image_wh",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-chemistry"
+            },
+            "extract": {
+              "column": "image_wh"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1,-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "chemistry/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "chemistry/conversations/from",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemistry"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "from"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "chemistry/conversations/value",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-chemistry"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "icon_edit_splits/split_name"
+      },
+      "@id": "icon_edit_splits",
+      "name": "icon_edit_splits",
+      "description": "Splits for the icon_edit config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "icon_edit_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "icon_edit_splits/split_name": "color_complex"
+        },
+        {
+          "icon_edit_splits/split_name": "color_simple"
+        },
+        {
+          "icon_edit_splits/split_name": "crop"
+        },
+        {
+          "icon_edit_splits/split_name": "flip"
+        },
+        {
+          "icon_edit_splits/split_name": "opacity"
+        },
+        {
+          "icon_edit_splits/split_name": "outline"
+        },
+        {
+          "icon_edit_splits/split_name": "rotate"
+        },
+        {
+          "icon_edit_splits/split_name": "scale"
+        },
+        {
+          "icon_edit_splits/split_name": "styletransform_openmoji"
+        },
+        {
+          "icon_edit_splits/split_name": "translate"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "icon_edit",
+      "description": "InternSVG/SArena - 'icon_edit' subset\n\nAdditional information:\n- 10 splits: color_complex, color_simple, crop, flip, opacity, outline, rotate, scale, styletransform_openmoji, translate",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "icon_edit/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-icon_edit"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "icon_edit/(?:partial-)?(color_complex|color_simple|crop|flip|opacity|outline|rotate|scale|styletransform_openmoji|translate)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "icon_edit_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "icon_edit/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-icon_edit"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "icon_edit/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "icon_edit/conversations/from_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-icon_edit"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "from"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "icon_edit/conversations/value_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-icon_edit"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "icon_understanding_splits/split_name"
+      },
+      "@id": "icon_understanding_splits",
+      "name": "icon_understanding_splits",
+      "description": "Splits for the icon_understanding config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "icon_understanding_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "icon_understanding_splits/split_name": "understanding"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "icon_understanding",
+      "description": "InternSVG/SArena - 'icon_understanding' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "icon_understanding/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-icon_understanding"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "icon_understanding/(?:partial-)?(understanding)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "icon_understanding_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "icon_understanding/id",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-icon_understanding"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "icon_understanding/conversations",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "icon_understanding/conversations/from_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-icon_understanding"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "from"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "icon_understanding/conversations/value_0_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-icon_understanding"
+                },
+                "extract": {
+                  "column": "conversations"
+                },
+                "transform": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "icon_understanding/Subject",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-icon_understanding"
+            },
+            "extract": {
+              "column": "Subject"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "SArena",
+  "description": "\n  InternSVG: Towards Unified SVG Tasks with Multimodal Large Language Models \n\n\n \u00a0\u00a0\u00a0\u00a0\n \u00a0\u00a0\u00a0\u00a0\n \u00a0\u00a0\u00a0\u00a0\n \u00a0\u00a0\u00a0\u00a0\n\n\n\n\n\n\t\n\t\n\t\n\t\t\ud83d\udcca SArena Benchmark\n\t\n\nSArena Benchmark \u2014 A companion benchmark offering unified task definitions and standardized evaluation protocols, aligned with SAgoge\u2019s domains and difficulty spectrum. It enables consistent comparison across SVG understanding, editing, and generation tasks under a single, multimodal framework.SArena encompasses four data domains and multiple task types:\u2026 See the full description on the dataset page: https://huggingface.co/datasets/InternSVG/SArena.",
+  "alternateName": [
+    "InternSVG/SArena",
+    "SArena"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "InternSVG",
+    "url": "https://huggingface.co/InternSVG"
+  },
+  "keywords": [
+    "text-to-image",
+    "image-to-image",
+    "apache-2.0",
+    "10K - 100K",
+    "Image",
+    "Text",
+    "Video",
+    "arxiv:2510.11341",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "svg",
+    "icons",
+    "animation",
+    "illustration",
+    "chemistry"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/InternSVG/SArena"
+}

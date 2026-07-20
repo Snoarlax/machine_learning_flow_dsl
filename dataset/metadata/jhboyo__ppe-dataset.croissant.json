@@ -1,0 +1,173 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/jhboyo/ppe-dataset/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        },
+        {
+          "default_splits/split_name": "validation"
+        },
+        {
+          "default_splits/split_name": "test"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "jhboyo/ppe-dataset - 'default' subset\n\nAdditional information:\n- 3 splits: train, validation, test",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train|validation|test)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ppe-dataset",
+  "description": "\n\t\n\t\t\n\t\tPPE Detection Dataset (3-Class)\n\t\n\n\ub525\ub7ec\ub2dd \uae30\ubc18 \uac74\uc124\ud604\uc7a5 \uc548\uc804 \uc7a5\ube44(PPE) \ucc29\uc6a9 \ubaa8\ub2c8\ud130\ub9c1\uc744 \uc704\ud55c \ub370\uc774\ud130\uc14b\n\n\t\n\t\t\n\t\tDataset Description\n\t\n\n\uac1c\uc778\ubcf4\ud638\uad6c(Personal Protective Equipment) \ucc29\uc6a9/\ubbf8\ucc29\uc6a9 \uc0c1\ud0dc\ub97c \uac10\uc9c0\ud558\uae30 \uc704\ud55c YOLO \ud615\uc2dd\uc758 \uac1d\uccb4 \ud0d0\uc9c0 \ub370\uc774\ud130\uc14b\uc785\ub2c8\ub2e4.\n\uc8fc\uc694 \ud2b9\uc9d5:\n\n\u2705 \ud5ec\uba67 \ucc29\uc6a9 \uac10\uc9c0 (helmet)\n\u26a0\ufe0f \ud5ec\uba67 \ubbf8\ucc29\uc6a9 \uac10\uc9c0 (head) - \uc2e4\uc2dc\uac04 \uc548\uc804 \uacbd\uace0 \uac00\ub2a5\n\u2705 \uc548\uc804\uc870\ub07c \ucc29\uc6a9 \uac10\uc9c0 (vest)\n15,500\uac1c \uc774\ubbf8\uc9c0, 60,991\uac1c \uac1d\uccb4\nYOLOv8 \ucd5c\uc801\ud654 \ud3ec\ub9f7\n\n\n\t\n\t\t\n\t\tClasses\n\t\n\n\n\t\n\t\t\nClass ID\nClass Name\nDescription\n\n\n\t\t\n0\nhelmet\n\uc548\uc804 \ud5ec\uba67 \ucc29\uc6a9 \u2705\n\n\n1\nhead\n\ud5ec\uba67 \ubbf8\ucc29\uc6a9 (\uba38\ub9ac\ub9cc) \u26a0\ufe0f\n\n\n2\nvest\n\ubc18\uc0ac \uc548\uc804 \uc870\ub07c \ucc29\uc6a9 \u2705\n\n\n\t\n\n\n\t\n\t\t\n\t\tDataset Statistics\n\t\n\n\n\t\n\t\t\nSplit\u2026 See the full description on the dataset page: https://huggingface.co/datasets/jhboyo/ppe-dataset.",
+  "alternateName": [
+    "jhboyo/ppe-dataset"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "JoonHo Kim",
+    "url": "https://huggingface.co/jhboyo"
+  },
+  "keywords": [
+    "object-detection",
+    "English",
+    "mit",
+    "10K - 100K",
+    "imagefolder",
+    "Image",
+    "Text",
+    "Datasets",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "yolo",
+    "ppe-detection",
+    "safety",
+    "computer-vision",
+    "construction"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/jhboyo/ppe-dataset"
+}

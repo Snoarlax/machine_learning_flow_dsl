@@ -1,0 +1,1164 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/pixelprose/pixelprose-shards/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-commonpool",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "commonpool/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-redcaps",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "redcaps/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "commonpool_splits/split_name"
+      },
+      "@id": "commonpool_splits",
+      "name": "commonpool_splits",
+      "description": "Splits for the commonpool config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "commonpool_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "commonpool",
+      "description": "pixelprose/pixelprose-shards - 'commonpool' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-commonpool"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "commonpool/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "commonpool_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool/jpg",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-commonpool"
+            },
+            "extract": {
+              "column": "jpg"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool/json",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/aesthetic_score",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "aesthetic_score"
+                }
+              }
+            },
+            null,
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/exif",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "exif"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/height",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "height"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/identity_attack",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "identity_attack"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/insult",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "insult"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/key",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "key"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/obscene",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "obscene"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/original_caption",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "original_caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/original_height",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "original_height"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/original_width",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "original_width"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/score",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "score"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/severe_toxicity",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "severe_toxicity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/sexual_explicit",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "sexual_explicit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/sha256",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "sha256"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/status",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "status"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/subreddit",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "subreddit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/threat",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "threat"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/toxicity",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "toxicity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/uid",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "uid"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/url",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/vlm_caption",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "vlm_caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/vlm_model",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "vlm_model"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/watermark_class_id",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "watermark_class_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/watermark_class_score",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "watermark_class_score"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "commonpool/json/width",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-commonpool"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "width"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool/txt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-commonpool"
+            },
+            "extract": {
+              "column": "txt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-commonpool"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "commonpool/__url__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-commonpool"
+            },
+            "extract": {
+              "column": "__url__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "redcaps_splits/split_name"
+      },
+      "@id": "redcaps_splits",
+      "name": "redcaps_splits",
+      "description": "Splits for the redcaps config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "redcaps_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "redcaps",
+      "description": "pixelprose/pixelprose-shards - 'redcaps' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-redcaps"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "redcaps/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "redcaps_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps/jpg",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-redcaps"
+            },
+            "extract": {
+              "column": "jpg"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps/json",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/aesthetic_score_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "aesthetic_score"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/author_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "author"
+                }
+              }
+            },
+            null,
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/exif_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "exif"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/height_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "height"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/identity_attack_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "identity_attack"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/image_id_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "image_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/insult_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "insult"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/key_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "key"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/obscene_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "obscene"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/original_caption_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "original_caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/original_height_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "original_height"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/original_width_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "original_width"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/score_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "score"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/severe_toxicity_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "severe_toxicity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/sexual_explicit_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "sexual_explicit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/sha256_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "sha256"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/status_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "status"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/subreddit_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "subreddit"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/threat_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "threat"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/toxicity_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "toxicity"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/uid_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "uid"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/url_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "url"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/vlm_caption_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "vlm_caption"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/vlm_model_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "vlm_model"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/watermark_class_id_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "watermark_class_id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/watermark_class_score_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "watermark_class_score"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "redcaps/json/width_0",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-redcaps"
+                },
+                "extract": {
+                  "column": "json"
+                },
+                "transform": {
+                  "jsonPath": "width"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps/txt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-redcaps"
+            },
+            "extract": {
+              "column": "txt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-redcaps"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "redcaps/__url__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-redcaps"
+            },
+            "extract": {
+              "column": "__url__"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "pixelprose-shards",
+  "description": "\n\t\n\t\t\n\t\tPixelProse Sharding Tars\n\t\n\narXiv | public-released version: pixelprose | JSON-only version: pixelprose-jsons\n\n\n\t\n\t\t\n\t\n\t\n\t\tsummary\n\t\n\n\nEach tar file is approximately 500-600 MB, friendly for fast on-the-fly sampling, filtering, and loading in dataloaders.\nEach tar file contains triplets of images, text, and JSON files. The *.txt files contain the raw original captions, while the *.json files include all the relevant information.\nDue to Gemini-1.0 internal version changes during the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/pixelprose/pixelprose-shards.",
+  "alternateName": [
+    "pixelprose/pixelprose-shards",
+    "pixelprose-shards"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "PixelProse",
+    "url": "https://huggingface.co/pixelprose"
+  },
+  "keywords": [
+    "cc-by-4.0",
+    "1M - 10M",
+    "webdataset",
+    "Image",
+    "Text",
+    "Datasets",
+    "WebDataset",
+    "Croissant",
+    "arxiv:2406.10328",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/pixelprose/pixelprose-shards"
+}

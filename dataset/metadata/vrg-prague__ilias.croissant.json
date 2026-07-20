@@ -1,0 +1,586 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "containedIn": "cr:containedIn"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/vrg-prague/ilias/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-core_db",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "core_db/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-distractors_100m",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "distractors_100m/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-img_queries",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "img_queries/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-mini_distractors",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "mini_distractors/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-text_queries",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "text_queries/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "core_db_splits/split_name"
+      },
+      "@id": "core_db_splits",
+      "name": "core_db_splits",
+      "description": "Splits for the core_db config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "core_db_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "core_db_splits/split_name": "core_db"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "core_db",
+      "description": "vrg-prague/ilias - 'core_db' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "core_db/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-core_db"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "core_db/(?:partial-)?(core_db)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "core_db_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "core_db/jpg",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-core_db"
+            },
+            "extract": {
+              "column": "jpg"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "core_db/bbox.json",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-core_db"
+            },
+            "extract": {
+              "column": "bbox.json"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "core_db/download_url.txt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-core_db"
+            },
+            "extract": {
+              "column": "download_url.txt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "core_db/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-core_db"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "distractors_100m_splits/split_name"
+      },
+      "@id": "distractors_100m_splits",
+      "name": "distractors_100m_splits",
+      "description": "Splits for the distractors_100m config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "distractors_100m_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "distractors_100m_splits/split_name": "distractors_100m"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "distractors_100m",
+      "description": "vrg-prague/ilias - 'distractors_100m' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "distractors_100m/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-distractors_100m"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "distractors_100m/(?:partial-)?(distractors_100m)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "distractors_100m_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "distractors_100m/jpg",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-distractors_100m"
+            },
+            "extract": {
+              "column": "jpg"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "distractors_100m/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-distractors_100m"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "img_queries_splits/split_name"
+      },
+      "@id": "img_queries_splits",
+      "name": "img_queries_splits",
+      "description": "Splits for the img_queries config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "img_queries_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "img_queries_splits/split_name": "img_queries"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "img_queries",
+      "description": "vrg-prague/ilias - 'img_queries' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "img_queries/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-img_queries"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "img_queries/(?:partial-)?(img_queries)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "img_queries_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "img_queries/jpg",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-img_queries"
+            },
+            "extract": {
+              "column": "jpg"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "img_queries/bbox.json",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-img_queries"
+            },
+            "extract": {
+              "column": "bbox.json"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "img_queries/download_url.txt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-img_queries"
+            },
+            "extract": {
+              "column": "download_url.txt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "img_queries/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-img_queries"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "mini_distractors_splits/split_name"
+      },
+      "@id": "mini_distractors_splits",
+      "name": "mini_distractors_splits",
+      "description": "Splits for the mini_distractors config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mini_distractors_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "mini_distractors_splits/split_name": "mini_distractors"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "mini_distractors",
+      "description": "vrg-prague/ilias - 'mini_distractors' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "mini_distractors/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mini_distractors"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "mini_distractors/(?:partial-)?(mini_distractors)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "mini_distractors_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mini_distractors/jpg",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mini_distractors"
+            },
+            "extract": {
+              "column": "jpg"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "mini_distractors/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-mini_distractors"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "text_queries_splits/split_name"
+      },
+      "@id": "text_queries_splits",
+      "name": "text_queries_splits",
+      "description": "Splits for the text_queries config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text_queries_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "text_queries_splits/split_name": "text_queries"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "text_queries",
+      "description": "vrg-prague/ilias - 'text_queries' subset (first 5GB)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "text_queries/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text_queries"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "text_queries/(?:partial-)?(text_queries)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "text_queries_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text_queries/txt",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text_queries"
+            },
+            "extract": {
+              "column": "txt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "text_queries/__key__",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-text_queries"
+            },
+            "extract": {
+              "column": "__key__"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "ilias",
+  "description": "\n\n\n\nILIAS is a large-scale test dataset for evaluation on Instance-Level Image retrieval At Scale. It is designed to support future research in image-to-image and text-to-image retrieval for particular objects and serves as a benchmark for evaluating representations of foundation or customized vision and vision-language models, as well as specialized retrieval techniques. \nwebsite  |  download  |  arxiv |  github\n\n\t\n\t\n\t\n\t\tComposition\n\t\n\nThe dataset includes 1,000 object instances across\u2026 See the full description on the dataset page: https://huggingface.co/datasets/vrg-prague/ilias.",
+  "alternateName": [
+    "vrg-prague/ilias",
+    "ilias"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Visual Recognition Group FEE CTU in Prague",
+    "url": "https://huggingface.co/vrg-prague"
+  },
+  "keywords": [
+    "image-to-image",
+    "text-to-image",
+    "English",
+    "cc",
+    "100M - 1B",
+    "webdataset",
+    "Image",
+    "Text",
+    "Datasets",
+    "WebDataset",
+    "Croissant",
+    "arxiv:2502.11748",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "instance-level-retrieval",
+    "image-retrieval"
+  ],
+  "license": "https://choosealicense.com/licenses/cc/",
+  "url": "https://huggingface.co/datasets/vrg-prague/ilias"
+}

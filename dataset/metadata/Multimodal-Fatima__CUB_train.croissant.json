@@ -1,0 +1,226 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/Multimodal-Fatima/CUB_train/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "Multimodal-Fatima/CUB_train - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/image",
+          "name": "default/image",
+          "description": "Image column 'image' from the Hugging Face parquet file.",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "image"
+            },
+            "transform": {
+              "jsonPath": "bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/description",
+          "name": "default/description",
+          "description": "Column 'description' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/label",
+          "name": "default/label",
+          "description": "ClassLabel column 'label' from the Hugging Face parquet file.\nLabels:\nBlack footed Albatross (0), Laysan Albatross (1), Sooty Albatross (2), Groove billed Ani (3), Crested Auklet (4), Least Auklet (5), Parakeet Auklet (6), Rhinoceros Auklet (7), Brewer Blackbird (8), Red winged Blackbird (9), Rusty Blackbird (10), Yellow headed Blackbird (11), Bobolink (12), Indigo Bunting (13), Lazuli Bunting (14), Painted Bunting (15), Cardinal (16), Spotted Catbird (17), Gray Catbird (18), Yellow breasted Chat (19), Eastern Towhee (20), Chuck will Widow (21), Brandt Cormorant (22), Red faced Cormorant (23), Pelagic Cormorant (24), Bronzed Cowbird (25), Shiny Cowbird (26), Brown Creeper (27), American Crow (28), Fish Crow (29), Black billed Cuckoo (30), Mangrove Cuckoo (31), Yellow billed Cuckoo (32), Gray crowned Rosy Finch (33), Purple Finch (34), Northern Flicker (35), Acadian Flycatcher (36), Great Crested Flycatcher (37), Least Flycatcher (38), Olive sided Flycatcher (39), Scissor tailed Flycatcher (40), Vermilion Flycatcher (41), Yellow bellied Flycatcher (42), Frigatebird (43), Northern Fulmar (44), Gadwall (45), American Goldfinch (46), European Goldfinch (47), Boat tailed Grackle (48), Eared Grebe (49), Horned Grebe (50), Pied billed Grebe (51), Western Grebe (52), Blue Grosbeak (53), Evening Grosbeak (54), Pine Grosbeak (55), Rose breasted Grosbeak (56), Pigeon Guillemot (57), California Gull (58), Glaucous winged Gull (59), Heermann Gull (60), Herring Gull (61), Ivory Gull (62), Ring billed Gull (63), Slaty backed Gull (64), Western Gull (65), Anna Hummingbird (66), Ruby throated Hummingbird (67), Rufous Hummingbird (68), Green Violetear (69), Long tailed Jaeger (70), Pomarine Jaeger (71), Blue Jay (72), Florida Jay (73), Green Jay (74), Dark eyed Junco (75), Tropical Kingbird (76), Gray Kingbird (77), Belted Kingfisher (78), Green Kingfisher (79), Pied Kingfisher (80), Ringed Kingfisher (81), White breasted Kingfisher (82), Red legged Kittiwake (83), Horned Lark (84), Pacific Loon (85), Mallard (86), Western Meadowlark (87), Hooded Merganser (88), Red breasted Merganser (89), Mockingbird (90), Nighthawk (91), Clark Nutcracker (92), White breasted Nuthatch (93), Baltimore Oriole (94), Hooded Oriole (95), Orchard Oriole (96), Scott Oriole (97), Ovenbird (98), Brown Pelican (99), White Pelican (100), Western Wood Pewee (101), Sayornis (102), American Pipit (103), Whip poor Will (104), Horned Puffin (105), Common Raven (106), White necked Raven (107), American Redstart (108), Geococcyx (109), Loggerhead Shrike (110), Great Grey Shrike (111), Baird Sparrow (112), Black throated Sparrow (113), Brewer Sparrow (114), Chipping Sparrow (115), Clay colored Sparrow (116), House Sparrow (117), Field Sparrow (118), Fox Sparrow (119), Grasshopper Sparrow (120), Harris Sparrow (121), Henslow Sparrow (122), Le Conte Sparrow (123), Lincoln Sparrow (124), Nelson Sharp tailed Sparrow (125), Savannah Sparrow (126), Seaside Sparrow (127), Song Sparrow (128), Tree Sparrow (129), Vesper Sparrow (130), White crowned Sparrow (131), White throated Sparrow (132), Cape Glossy Starling (133), Bank Swallow (134), Barn Swallow (135), Cliff Swallow (136), Tree Swallow (137), Scarlet Tanager (138), Summer Tanager (139), Artic Tern (140), Black Tern (141), Caspian Tern (142), Common Tern (143), Elegant Tern (144), Forsters Tern (145), Least Tern (146), Green tailed Towhee (147), Brown Thrasher (148), Sage Thrasher (149), Black capped Vireo (150), Blue headed Vireo (151), Philadelphia Vireo (152), Red eyed Vireo (153), Warbling Vireo (154), White eyed Vireo (155), Yellow throated Vireo (156), Bay breasted Warbler (157), Black and white Warbler (158), Black throated Blue Warbler (159), Blue winged Warbler (160), Canada Warbler (161), Cape May Warbler (162), Cerulean Warbler (163), Chestnut sided Warbler (164), Golden winged Warbler (165), Hooded Warbler (166), Kentucky Warbler (167), Magnolia Warbler (168), Mourning Warbler (169), Myrtle Warbler (170), Nashville Warbler (171), Orange crowned Warbler (172), Palm Warbler (173), Pine Warbler (174), Prairie Warbler (175), Prothonotary Warbler (176), Swainson Warbler (177), Tennessee Warbler (178), Wilson Warbler (179), Worm eating Warbler (180), Yellow Warbler (181), Northern Waterthrush (182), Louisiana Waterthrush (183), Bohemian Waxwing (184), Cedar Waxwing (185), American Three toed Woodpecker (186), Pileated Woodpecker (187), Red bellied Woodpecker (188), Red cockaded Woodpecker (189), Red headed Woodpecker (190), Downy Woodpecker (191), Bewick Wren (192), Cactus Wren (193), Carolina Wren (194), House Wren (195), Marsh Wren (196), Rock Wren (197), Winter Wren (198), Common Yellowthroat (199)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/file_name",
+          "name": "default/file_name",
+          "description": "Column 'file_name' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "file_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id",
+          "name": "default/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "CUB_train",
+  "description": "\n\t\n\t\t\n\t\tDataset Card for \"CUB_train\"\n\t\n\nMore Information needed\n",
+  "alternateName": [
+    "Multimodal-Fatima/CUB_train"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "CV as NLP",
+    "url": "https://huggingface.co/Multimodal-Fatima"
+  },
+  "keywords": [
+    "1K - 10K",
+    "parquet",
+    "Image",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Croissant",
+    "Polars",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "url": "https://huggingface.co/datasets/Multimodal-Fatima/CUB_train"
+}

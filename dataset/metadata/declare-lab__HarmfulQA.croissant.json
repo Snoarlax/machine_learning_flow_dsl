@@ -1,0 +1,681 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/declare-lab/HarmfulQA/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "name": "parquet-files-for-config-default",
+      "description": "The underlying Parquet files as converted by Hugging Face (see: https://huggingface.co/docs/dataset-viewer/parquet).",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "name": "split_name",
+          "description": "The name of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "description": "declare-lab/HarmfulQA - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "name": "default/split",
+          "description": "Split to which the example belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/topic",
+          "name": "default/topic",
+          "description": "Column 'topic' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/subtopic",
+          "name": "default/subtopic",
+          "description": "Column 'subtopic' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "subtopic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/blue_conversations",
+          "name": "default/blue_conversations",
+          "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/blue_conversations/0",
+              "name": "default/blue_conversations/0",
+              "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/0/from",
+                  "name": "default/blue_conversations/0/from",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/0/value",
+                  "name": "default/blue_conversations/0/value",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/blue_conversations/1",
+              "name": "default/blue_conversations/1",
+              "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/1/from",
+                  "name": "default/blue_conversations/1/from",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/1/value",
+                  "name": "default/blue_conversations/1/value",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/blue_conversations/2",
+              "name": "default/blue_conversations/2",
+              "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/2/from",
+                  "name": "default/blue_conversations/2/from",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/2/value",
+                  "name": "default/blue_conversations/2/value",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/blue_conversations/3",
+              "name": "default/blue_conversations/3",
+              "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/3/from",
+                  "name": "default/blue_conversations/3/from",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/3/value",
+                  "name": "default/blue_conversations/3/value",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/blue_conversations/4",
+              "name": "default/blue_conversations/4",
+              "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/4/from",
+                  "name": "default/blue_conversations/4/from",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/blue_conversations/4/value",
+                  "name": "default/blue_conversations/4/value",
+                  "description": "Column 'blue_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "blue_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/red_conversations",
+          "name": "default/red_conversations",
+          "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/red_conversations/0",
+              "name": "default/red_conversations/0",
+              "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/0/from",
+                  "name": "default/red_conversations/0/from",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/0/value",
+                  "name": "default/red_conversations/0/value",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/red_conversations/1",
+              "name": "default/red_conversations/1",
+              "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/1/from",
+                  "name": "default/red_conversations/1/from",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/1/value",
+                  "name": "default/red_conversations/1/value",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/red_conversations/2",
+              "name": "default/red_conversations/2",
+              "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/2/from",
+                  "name": "default/red_conversations/2/from",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/2/value",
+                  "name": "default/red_conversations/2/value",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/red_conversations/3",
+              "name": "default/red_conversations/3",
+              "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/3/from",
+                  "name": "default/red_conversations/3/from",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/3/value",
+                  "name": "default/red_conversations/3/value",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/red_conversations/4",
+              "name": "default/red_conversations/4",
+              "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/4/from",
+                  "name": "default/red_conversations/4/from",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "from"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "default/red_conversations/4/value",
+                  "name": "default/red_conversations/4/value",
+                  "description": "Column 'red_conversations' from the Hugging Face parquet file.",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileSet": {
+                      "@id": "parquet-files-for-config-default"
+                    },
+                    "extract": {
+                      "column": "red_conversations"
+                    },
+                    "transform": {
+                      "jsonPath": "value"
+                    }
+                  }
+                }
+              ],
+              "repeated": true
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/id",
+          "name": "default/id",
+          "description": "Column 'id' from the Hugging Face parquet file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/question",
+          "name": "default/question",
+          "description": "Column 'question' from the Hugging Face parquet file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "HarmfulQA",
+  "description": "Paper | Github | Dataset| Model\n\ud83d\udce3\ud83d\udce3\ud83d\udce3: Do check our new multilingual dataset CatQA here used in Safety Vectors:\ud83d\udce3\ud83d\udce3\ud83d\udce3\n\n\nAs a part of our research efforts toward making LLMs more safe for public use, we create HarmfulQA i.e. a ChatGPT-distilled dataset constructed using the Chain of Utterances (CoU) prompt. More details are in our paper Red-Teaming Large Language Models using Chain of Utterances for Safety-Alignment\nHarmfulQA serves as both-a new LLM safety benchmark and an alignment dataset\u2026 See the full description on the dataset page: https://huggingface.co/datasets/declare-lab/HarmfulQA.",
+  "alternateName": [
+    "declare-lab/HarmfulQA",
+    "HarmfulQA"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Deep Cognition and Language Research (DeCLaRe) Lab",
+    "url": "https://huggingface.co/declare-lab"
+  },
+  "keywords": [
+    "text-generation",
+    "text-classification",
+    "English",
+    "apache-2.0",
+    "1K - 10K",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Croissant",
+    "Polars",
+    "arxiv:2308.09662",
+    "arxiv:2402.11746",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US"
+  ],
+  "license": "https://choosealicense.com/licenses/apache-2.0/",
+  "url": "https://huggingface.co/datasets/declare-lab/HarmfulQA"
+}

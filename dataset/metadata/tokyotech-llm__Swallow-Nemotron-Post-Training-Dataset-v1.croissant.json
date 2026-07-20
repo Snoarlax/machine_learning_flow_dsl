@@ -1,0 +1,457 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/tokyotech-llm/Swallow-Nemotron-Post-Training-Dataset-v1/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "Nemotron-Post-Training-Dataset-v1/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "Nemotron-Post-Training-Dataset-v1_splits/split_name"
+      },
+      "@id": "Nemotron-Post-Training-Dataset-v1_splits",
+      "name": "Nemotron-Post-Training-Dataset-v1_splits",
+      "description": "Splits for the Nemotron-Post-Training-Dataset-v1 config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "Nemotron-Post-Training-Dataset-v1_splits/split_name": "code"
+        },
+        {
+          "Nemotron-Post-Training-Dataset-v1_splits/split_name": "math"
+        },
+        {
+          "Nemotron-Post-Training-Dataset-v1_splits/split_name": "stem"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "Nemotron-Post-Training-Dataset-v1",
+      "description": "tokyotech-llm/Swallow-Nemotron-Post-Training-Dataset-v1 - 'Nemotron-Post-Training-Dataset-v1' subset (first 5GB)\n\nAdditional information:\n- 3 splits: code, math, stem",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "Nemotron\\-Post\\-Training\\-Dataset\\-v1/(?:partial-)?(code|math|stem)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "Nemotron-Post-Training-Dataset-v1_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1/conversation",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1/conversation/role",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1/conversation/content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1/conversation/reasoning_content",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "reasoning_content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1/conversation/thinking",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "thinking"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1/uuid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+            },
+            "extract": {
+              "column": "uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1/generator",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+            },
+            "extract": {
+              "column": "generator"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1/text_qwen3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+            },
+            "extract": {
+              "column": "text_qwen3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1/text_gpt_oss",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1"
+            },
+            "extract": {
+              "column": "text_gpt_oss"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits/split_name"
+      },
+      "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits",
+      "name": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits",
+      "description": "Splits for the Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits/split_name": "code"
+        },
+        {
+          "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits/split_name": "math"
+        },
+        {
+          "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits/split_name": "stem"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory",
+      "description": "tokyotech-llm/Swallow-Nemotron-Post-Training-Dataset-v1 - 'Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory' subset (first 5GB)\n\nAdditional information:\n- 3 splits: code, math, stem",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "Nemotron\\-Post\\-Training\\-Dataset\\-v1\\-No\\-Thinking\\-Trajectory/(?:partial-)?(code|math|stem)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/conversation",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/conversation/role_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "role"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/conversation/content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/conversation/reasoning_content_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "reasoning_content"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/conversation/thinking_0",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+                },
+                "extract": {
+                  "column": "conversation"
+                },
+                "transform": {
+                  "jsonPath": "thinking"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/uuid",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+            },
+            "extract": {
+              "column": "uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/generator",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+            },
+            "extract": {
+              "column": "generator"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory/text_qwen3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-Nemotron-Post-Training-Dataset-v1-No-Thinking-Trajectory"
+            },
+            "extract": {
+              "column": "text_qwen3"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Swallow-Nemotron-Post-Training-Dataset-v1",
+  "description": "\n\t\n\t\t\n\t\tSwallow-Nemotron-Post-Training-Dataset-v1\n\t\n\nThe Swallow LLM Project constructed the Swallow-Nemotron-Post-Training-Dataset-v1 based on the math, code, and stem subsets of the NVIDIA Nemotron-Post-Training-Dataset-v1, as illustrated in the figure below.\n\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Construction\n\t\n\nThe original Thinking Trajectories and Assistant Outputs in the Nemotron-Post-Training-Dataset-v1 were synthesized using DeepSeek-R1-0528.\nHowever, we identified an issue with the Thinking\u2026 See the full description on the dataset page: https://huggingface.co/datasets/tokyotech-llm/Swallow-Nemotron-Post-Training-Dataset-v1.",
+  "alternateName": [
+    "tokyotech-llm/Swallow-Nemotron-Post-Training-Dataset-v1"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "tokyotech-llm",
+    "url": "https://huggingface.co/tokyotech-llm"
+  },
+  "keywords": [
+    "text-generation",
+    "English",
+    "Japanese",
+    "cc-by-4.0",
+    "1M - 10M",
+    "json",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "code",
+    "math",
+    "stem"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-4.0/",
+  "url": "https://huggingface.co/datasets/tokyotech-llm/Swallow-Nemotron-Post-Training-Dataset-v1"
+}

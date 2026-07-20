@@ -1,0 +1,449 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/FaisaI/tadabur/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-preview",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "preview/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "FaisaI/tadabur - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/audio",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/audio/bytes",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "audio"
+                },
+                "transform": {
+                  "jsonPath": "bytes"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/audio/path",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "audio"
+                },
+                "transform": {
+                  "jsonPath": "path"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/reciter_id",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "reciter_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/surah_id",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "surah_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/ayah_id",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "ayah_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/text_ar_simple",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "text_ar_simple"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/text_ar_uthmani",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "text_ar_uthmani"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/ayah_duration_s",
+          "dataType": "cr:Float32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "ayah_duration_s"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "preview_splits/split_name"
+      },
+      "@id": "preview_splits",
+      "name": "preview_splits",
+      "description": "Splits for the preview config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "preview_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "preview_splits/split_name": "train"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "preview",
+      "description": "FaisaI/tadabur - 'preview' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "preview/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "preview/(?:partial-)?(train)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "preview_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/audio",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "audio"
+            },
+            "sampling_rate": 16000
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/reciter_id",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "reciter_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/surah_id",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "surah_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/ayah_id",
+          "dataType": "cr:Int32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "ayah_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/text_ar_simple",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "text_ar_simple"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/text_ar_uthmani",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "text_ar_uthmani"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/ayah_duration_s",
+          "dataType": "cr:Float32",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "ayah_duration_s"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "preview/metadata",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-preview"
+            },
+            "extract": {
+              "column": "metadata"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "tadabur",
+  "description": "\n\n\n\nTadabur: A Large-Scale Quran Audio Dataset\n\nThe most comprehensive and richly annotated Qur'anic recitation corpus to date\n\n\n  Faisal Alherran\n\n\n\n  \n  &nbsp;\n  \n  &nbsp;\n  \n  &nbsp;\n  \n\n\n\n\n\n\n\t\n\t\t\n\t\n\t\n\t\t\u2726 Overview\n\t\n\nTadabur is a large-scale, high-diversity Qur'anic speech dataset designed to advance research in Qur'anic Automatic Speech Recognition (ASR), reciter modeling, tajw\u012bd-aware speech processing, and prosodic analysis. It is the most comprehensive publicly available collection of\u2026 See the full description on the dataset page: https://huggingface.co/datasets/FaisaI/tadabur.",
+  "alternateName": [
+    "FaisaI/tadabur",
+    "Tadabur: A Large-Scale Quran Audio Dataset"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Faisal Alherran",
+    "url": "https://huggingface.co/FaisaI"
+  },
+  "keywords": [
+    "audio-classification",
+    "automatic-speech-recognition",
+    "Arabic",
+    "cc-by-nc-4.0",
+    "100K - 1M",
+    "parquet",
+    "Audio",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "Dask",
+    "Polars",
+    "Croissant",
+    "arxiv:2604.18932",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "arabic",
+    "arabic-speech",
+    "ASR",
+    "quran"
+  ],
+  "license": "https://choosealicense.com/licenses/cc-by-nc-4.0/",
+  "url": "https://huggingface.co/datasets/FaisaI/tadabur"
+}

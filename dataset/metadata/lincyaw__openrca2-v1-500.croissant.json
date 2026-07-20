@@ -1,0 +1,389 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataBiases": "cr:dataBiases",
+    "dataCollection": "cr:dataCollection",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "personalSensitiveInformation": "cr:personalSensitiveInformation",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face git repository.",
+      "contentUrl": "https://huggingface.co/datasets/lincyaw/openrca2-v1-500/tree/refs%2Fconvert%2Fparquet",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files-for-config-default",
+      "containedIn": {
+        "@id": "repo"
+      },
+      "encodingFormat": "application/x-parquet",
+      "includes": "default/*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "default_splits/split_name"
+      },
+      "@id": "default_splits",
+      "name": "default_splits",
+      "description": "Splits for the default config.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default_splits/split_name",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "default_splits/split_name": "full"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "description": "lincyaw/openrca2-v1-500 - 'default' subset",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "default/(?:partial-)?(full)/.+parquet$"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "default_splits/split_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/snapshot_date",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "snapshot_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/n_cases",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "n_cases"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/schema_version",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files-for-config-default"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "default/cases",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/name",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "name"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/system",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "system"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/fault_type",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "fault_type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/chaos_family",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "chaos_family"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/hybrid",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "hybrid"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/root_services",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "root_services"
+                }
+              },
+              "isArray": true,
+              "arrayShape": "-1"
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/n_svc",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "n_svc"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/n_edge",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "n_edge"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/n_alarm_svc",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "n_alarm_svc"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/start_time",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "start_time"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "default/cases/end_time",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "parquet-files-for-config-default"
+                },
+                "extract": {
+                  "column": "cases"
+                },
+                "transform": {
+                  "jsonPath": "end_time"
+                }
+              }
+            }
+          ],
+          "isArray": true,
+          "arrayShape": "-1"
+        }
+      ]
+    }
+  ],
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "openrca2-v1-500",
+  "description": "\n\t\n\t\t\n\t\tOpenRCA2 v1 (500 cases, 2026-05-02 snapshot)\n\t\n\nCurated 500-case RCA evaluation set built 2026-05-02 from a unified pool of older FSE/openrca2 train-ticket cases plus the most recent aegisctl detector_success runs across train-ticket, hotel-reservation, and otel-demo. Each case carries the full telemetry parquets, the injection metadata, and a regenerated service-level causal_graph.json.\n\n\t\n\t\t\n\t\n\t\n\t\tLayout\n\t\n\n<case_name>/\n\u251c\u2500\u2500 injection.json            # ground-truth fault list\u2026 See the full description on the dataset page: https://huggingface.co/datasets/lincyaw/openrca2-v1-500.",
+  "alternateName": [
+    "lincyaw/openrca2-v1-500"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "aoyangfang",
+    "url": "https://huggingface.co/lincyaw"
+  },
+  "keywords": [
+    "English",
+    "mit",
+    "< 1K",
+    "json",
+    "Tabular",
+    "Text",
+    "Datasets",
+    "pandas",
+    "Polars",
+    "Croissant",
+    "\ud83c\uddfa\ud83c\uddf8 Region: US",
+    "root-cause-analysis",
+    "microservices",
+    "observability",
+    "benchmark"
+  ],
+  "license": "https://choosealicense.com/licenses/mit/",
+  "url": "https://huggingface.co/datasets/lincyaw/openrca2-v1-500"
+}
