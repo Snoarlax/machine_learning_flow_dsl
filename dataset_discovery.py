@@ -68,10 +68,12 @@ _C = {
     "blue": "\033[0;34m", "bold": "\033[1m", "dim": "\033[2m", "reset": "\033[0m",
 } if _TTY else {k: "" for k in ("red", "green", "yellow", "blue", "bold", "dim", "reset")}
 
-
-def log_info(msg): print(f"{_C['blue']}[info]{_C['reset']} {msg}")
-def log_ok(msg):   print(f"{_C['green']}[ok]{_C['reset']} {msg}")
-def log_warn(msg): print(f"{_C['yellow']}[warn]{_C['reset']} {msg}")
+# Diagnostics ([info]/[ok]/[warn]/[error]) always go to stderr so that stdout
+# stays a clean channel for the actual payload - the human-readable listings and,
+# crucially, the `--json` output that llm_harness.py captures and parses.
+def log_info(msg): print(f"{_C['blue']}[info]{_C['reset']} {msg}", file=sys.stderr)
+def log_ok(msg):   print(f"{_C['green']}[ok]{_C['reset']} {msg}", file=sys.stderr)
+def log_warn(msg): print(f"{_C['yellow']}[warn]{_C['reset']} {msg}", file=sys.stderr)
 def log_err(msg):  print(f"{_C['red']}[error]{_C['reset']} {msg}", file=sys.stderr)
 
 
@@ -759,11 +761,29 @@ def _print_hit(rec, score_label, score_value, extra=""):
     print(f"    {_C['dim']}source: {rec.get('metadata_path')}{_C['reset']}")
 
 
+def _hit_json(rec, score_label, score_value, sim=None):
+    """Same fields _print_hit shows, as a plain dict (for --json / scripting)."""
+    return {
+        "id": rec.get("id"),
+        score_label: round(float(score_value), 4),
+        "sim": round(float(sim), 4) if sim is not None else None,
+        "runner_ready": bool(rec.get("runner_ready")),
+        "downloads": rec.get("downloads"),
+        "likes": rec.get("likes"),
+        "categories": rec.get("categories") or [],
+        "description": rec.get("description") or "",
+        "metadata_path": rec.get("metadata_path"),
+    }
+
+
 def _lexical_search(args, index):
     hits = [r for r in index.values()
             if _matches(r, args.query, args.category, args.runner_ready)]
     hits.sort(key=lambda r: r.get("score", 0), reverse=True)
     hits = hits[:args.limit]
+    if getattr(args, "json", False):
+        print(json.dumps([_hit_json(r, "score", r.get("score", 0.0)) for r in hits], indent=2))
+        return 0
     if not hits:
         log_warn("no matching datasets in the local index")
         return 0
@@ -806,6 +826,11 @@ def _semantic_search(args, store, index, meta, table):
 
     results.sort(key=lambda t: t[0], reverse=True)
     results = results[:args.limit]
+    if getattr(args, "json", False):
+        print(json.dumps(
+            [_hit_json(rec, "hybrid", hybrid, sim=sim) for hybrid, sim, rec in results],
+            indent=2))
+        return 0
     if not results:
         log_warn("no matching datasets in the vector store")
         return 0
@@ -909,13 +934,29 @@ def _field_column(fld):
     return (fld.get("@id") or "field").split("/")[-1] or "field"
 
 
+def _field_is_data_column(fld):
+    """True if the field is backed by a real data column (source.extract.column).
+    HF marks path-derived fields - notably the split indicator - with
+    extract.fileProperty and no column; those don't exist in the actual data and
+    must never be offered as trainable features."""
+    src = fld.get("source")
+    if isinstance(src, dict):
+        extract = src.get("extract") or {}
+        if extract.get("column"):
+            return True
+        if extract.get("fileProperty"):
+            return False
+    return True  # no source info: assume real (best-effort for non-HF Croissant)
+
+
 def _example_value(type_label, col, i):
     fn = _EXAMPLE.get(type_label)
     return fn(col, i) if fn else "..."
 
 
 def _recordset_schema(record_set):
-    """One recordSet -> {name, description, is_split, fields:[{name,type,description}]}."""
+    """One recordSet -> {name, description, is_split,
+    fields:[{name,type,description,is_data_column}]}."""
     flds = record_set.get("field") or []
     if isinstance(flds, dict):
         flds = [flds]
@@ -923,6 +964,7 @@ def _recordset_schema(record_set):
         "name": _field_column(f),
         "type": _norm_type(f.get("dataType")),
         "description": (f.get("description") or "").strip().replace("\n", " "),
+        "is_data_column": _field_is_data_column(f),
     } for f in flds]
     dtype = str(record_set.get("dataType") or "").lower()
     return {
@@ -1224,6 +1266,9 @@ def main():
                           help="Datasets per embed batch when --refresh (default 256)")
     p_search.add_argument("--alpha", type=float, default=0.7,
                           help="Hybrid weight: alpha*semantic + (1-alpha)*quality (default: 0.7)")
+    p_search.add_argument("--json", action="store_true",
+                          help="Emit ranked hits as JSON instead of human-readable text "
+                               "(for scripting / LLM harnesses)")
     p_search.set_defaults(func=cmd_search)
 
     p_inspect = sub.add_parser(
