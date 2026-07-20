@@ -41,8 +41,8 @@ dataset_discovery.py index   → fetch + score + embed candidate Croissants
 dataset_discovery.py search  → pick the best runner-ready dataset
   │  Stage 2
   ▼
-read the chosen Croissant recordSet → choose input/output features
-  │  Stage 3
+dataset_discovery.py inspect → schema + description + example CSV
+  │  Stage 3  choose input/output features from the schema
   ▼
 write examples/<name>_workflow.yaml  (Stage 4)
   │
@@ -98,6 +98,10 @@ uv run dataset_discovery.py search "expected retail price of a UK grocery item" 
     --category tabular-regression --runner-ready --limit 10
 ```
 
+If you populated `dataset/metadata/` with `crawl` (which does **not** embed), run
+`search --refresh` once to embed the new metadata into the vector store before
+searching (`--refresh` with no query only builds embeddings, then exits).
+
 Read the ranked output and pick a dataset that is:
 
 - **`runner_ready`** — has a direct CSV `FileObject` (`[runner-ready]` tag). This
@@ -119,17 +123,36 @@ The chosen dataset's metadata lives at the `source:` path printed in the result
 
 ## Stage 3 — Choose input/output features
 
-Open the chosen Croissant file and read its `recordSet[].field[]` — each `field`
-has a `name` (the CSV column) and a `dataType`. Map dataTypes to Ludwig types:
+`inspect` the chosen dataset to read its schema without opening the raw JSON-LD.
+It resolves an id via the local index → on-disk metadata → a live Hub fetch, or
+takes a Croissant file path directly:
 
-| Croissant `dataType`     | Ludwig `type` | Notes                                   |
-|--------------------------|---------------|-----------------------------------------|
-| `sc:Float`, `cr:Float`   | `number`      | prices, weights, quantities             |
-| `sc:Integer`             | `number`      | counts; `category` if it's an ID/label  |
-| `sc:Boolean`             | `binary`      |                                         |
-| `sc:Text`                | `category`    | low-cardinality labels (store, brand)   |
-| `sc:Text` (free-form)    | `text`        | product descriptions / names            |
-| `sc:Date`, `sc:DateTime` | `date`        |                                         |
+```bash
+uv run dataset_discovery.py inspect AlicanKiraz0/Cybersecurity-Dataset-Fenrir-v2.1
+```
+
+It prints the description, keywords, `runner_ready`, the per-recordSet schema
+(the largest non-split recordSet is marked `*primary`), the distribution files,
+and an example CSV. Column names come from each `field`'s `name`, else its
+`source.extract.column`, else the `@id` tail — most HF fields have `name: null`
+and carry the real column in `source.extract.column`. Add `--json` for a
+machine-readable report or `--csv`/`--csv-rows N` for just the example CSV.
+
+Each `field` has a column name and a `dataType`. The middle column is the compact
+label `inspect` prints; map it (or the raw `dataType`) to a Ludwig type:
+
+| Croissant `dataType`            | `inspect` type | Ludwig `type` | Notes                                  |
+|---------------------------------|----------------|---------------|----------------------------------------|
+| `sc:Float`, `cr:Float{16,32,64}`| `float`        | `number`      | prices, weights, quantities            |
+| `sc:Integer`, `cr:Int{8..64}`   | `integer`      | `number`      | counts; `category` if it's an ID/label |
+| `sc:Boolean`                    | `boolean`      | `binary`      |                                        |
+| `sc:Text`                       | `string`       | `category`    | low-cardinality labels (store, brand)  |
+| `sc:Text` (free-form)           | `string`       | `text`        | product descriptions / names           |
+| `sc:Date`, `sc:DateTime`        | `date`/`datetime` | `date`     |                                        |
+| `sc:ImageObject`/`AudioObject`/`VideoObject` | `image`/`audio`/`video` | `image`/`audio` | media columns; often a file ref |
+
+Note `inspect` collapses `sc:Text` to `string` for both label-like and free-form
+columns, so the `category` vs `text` call is still yours (see below).
 
 Then decide:
 

@@ -21,11 +21,14 @@ distribution has a direct CSV FileObject that dsl_runner can actually download
 (HF often exposes only auto-converted parquet FileSets, which the runner's
 conservative resolver rejects).
 
-Three subcommands:
+Subcommands:
 
     index    search the Hub, fetch + store Croissant metadata, (re)build the
              local index, ranked by score.
     search   query the *local* index by keyword and/or category, ranked.
+             `--refresh` (re)builds embeddings from the local index first.
+    inspect  summarise one dataset's Croissant into a compact schema,
+             description and example CSV (the first look after discovery).
     crawl    bulk-download EVERY dataset's Croissant metadata, most-downloaded
              first - rate-limited, resumable, meant to run unattended for hours.
 
@@ -46,6 +49,7 @@ import json
 import math
 import re
 import sys
+import textwrap
 import time
 import types
 import urllib.error
@@ -567,6 +571,80 @@ def _open_vector_table(store):
     return db.open_table(VECTOR_TABLE)
 
 
+def existing_vector_ids(store):
+    """Ids already present in the vector store (empty set if not built yet).
+    Lets a refresh embed only the datasets that aren't vectorised yet."""
+    tbl = _open_vector_table(store)
+    if tbl is None:
+        return set()
+    try:
+        return set(tbl.to_arrow().column("id").to_pylist())
+    except Exception as e:
+        log_warn(f"could not read existing vector ids ({e}); will re-embed all")
+        return set()
+
+
+def refresh_embeddings(store, batch_size=256):
+    """(Re)build the vector store from the on-disk index + saved Croissant JSON,
+    embedding every dataset in the index that isn't vectorised yet. This is what
+    turns a `crawl`ed corpus into searchable vectors without re-hitting the Hub.
+    Reuses the store's existing embedding model so dimensions stay consistent.
+    Returns the number of datasets embedded."""
+    index = load_index(store)
+    if not index:
+        log_err(f"no index at {index_path(store)} - run `crawl` or `index` first")
+        return 0
+
+    meta = read_vector_meta(store)
+    model_name = meta["embedding_model"] if meta else DEFAULT_EMBED_MODEL
+    existing = existing_vector_ids(store)
+
+    records = [r for r in sorted(index.values(),
+                                 key=lambda r: r.get("score", 0), reverse=True)
+               if r["id"] not in existing]
+    if not records:
+        log_ok(f"vector store already up to date ({len(existing)} embedded)")
+        return 0
+
+    log_info(f"embedding {len(records)} new datasets with '{model_name}' "
+             f"({len(existing)} already embedded, batch={batch_size})")
+
+    total = missing = 0
+    pending, croissant_by_id = [], {}
+
+    def flush():
+        nonlocal total
+        if not pending:
+            return
+        total += upsert_vectors(store, pending, croissant_by_id, model_name)
+        log_ok(f"embedded {total}/{len(records)} ...")
+        pending.clear()
+        croissant_by_id.clear()
+
+    for rec in records:
+        mp = rec.get("metadata_path")
+        p = Path(mp) if mp else None
+        if not p or not p.is_file():
+            missing += 1
+            continue
+        try:
+            with open(p) as f:
+                croissant_by_id[rec["id"]] = json.load(f)
+        except Exception as e:
+            log_warn(f"skip {rec['id']}: cannot read {p} ({e})")
+            missing += 1
+            continue
+        pending.append(rec)
+        if len(pending) >= batch_size:
+            flush()
+    flush()
+
+    if missing:
+        log_warn(f"{missing} records skipped (metadata file missing/unreadable)")
+    log_ok(f"embedded {total} datasets -> {vector_dir(store)}")
+    return total
+
+
 # ---------------------------------------------------------------
 # Subcommand: index
 # ---------------------------------------------------------------
@@ -743,8 +821,17 @@ def cmd_search(args):
     store = Path(args.store)
     index = load_index(store)
     if not index:
-        log_err(f"no local index at {index_path(store)} - run `index` first")
+        log_err(f"no local index at {index_path(store)} - run `index` or `crawl` first")
         return 1
+
+    if args.refresh:
+        refresh_embeddings(store, batch_size=args.batch_size)
+        if not args.query:
+            return 0  # refresh-only: no query to run
+
+    if not args.query:
+        log_err("search needs a query (or pass --refresh to only (re)build embeddings)")
+        return 2
 
     if args.lexical:
         return _lexical_search(args, index)
@@ -759,6 +846,237 @@ def cmd_search(args):
         return _lexical_search(args, index)
 
     return _semantic_search(args, store, index, meta, table)
+
+
+# ---------------------------------------------------------------
+# Subcommand: inspect - summarise one Croissant into a compact schema,
+# description and example CSV so a human/LLM can judge a candidate at a
+# glance (the first step after discovery, before wiring it into dsl_runner).
+# stdlib only: reads a saved Croissant, or fetches one from the Hub.
+# ---------------------------------------------------------------
+
+# Croissant dataType token (sc:Text, cr:Float64, ...) -> compact schema type.
+_TYPE_MAP = {
+    "text": "string", "string": "string", "url": "url",
+    "integer": "integer",
+    "int8": "integer", "int16": "integer", "int32": "integer", "int64": "integer",
+    "uint8": "integer", "uint16": "integer", "uint32": "integer", "uint64": "integer",
+    "float": "float", "double": "float", "decimal": "float",
+    "float16": "float", "float32": "float", "float64": "float",
+    "boolean": "boolean", "bool": "boolean",
+    "date": "date", "datetime": "datetime",
+    "imageobject": "image", "audioobject": "audio", "videoobject": "video",
+    "split": "split",
+}
+
+# Compact type -> a deterministic example cell for the synthesised CSV.
+_EXAMPLE = {
+    "string":   lambda c, i: f"{c or 'value'}_{i}",
+    "integer":  lambda c, i: str(i),
+    "float":    lambda c, i: f"{i + 0.5:.1f}",
+    "boolean":  lambda c, i: "true" if i % 2 == 0 else "false",
+    "date":     lambda c, i: f"2024-01-{i + 1:02d}",
+    "datetime": lambda c, i: f"2024-01-{i + 1:02d}T00:00:00Z",
+    "image":    lambda c, i: f"{c or 'image'}_{i}.jpg",
+    "audio":    lambda c, i: f"{c or 'audio'}_{i}.wav",
+    "video":    lambda c, i: f"{c or 'video'}_{i}.mp4",
+    "url":      lambda c, i: f"https://example.com/{c or 'item'}/{i}",
+    "split":    lambda c, i: ("train", "validation", "test")[i % 3],
+}
+
+
+def _norm_type(dt):
+    """Croissant dataType (str, list, or None) -> compact type label. Lists pick
+    the first non-split token (a field is often [cr:Split, sc:Text])."""
+    if isinstance(dt, list):
+        dt = next((t for t in dt if "split" not in str(t).lower()), dt[0] if dt else None)
+    if not dt:
+        return "string"
+    token = str(dt).split("/")[-1].split(":")[-1].lower()
+    return _TYPE_MAP.get(token, token)
+
+
+def _field_column(fld):
+    """Best column name for a Croissant field. Most HF fields have name==None and
+    carry the real column in source.extract.column; fall back to the @id tail."""
+    if fld.get("name"):
+        return fld["name"]
+    src = fld.get("source")
+    if isinstance(src, dict):
+        col = (src.get("extract") or {}).get("column")
+        if col:
+            return col
+    return (fld.get("@id") or "field").split("/")[-1] or "field"
+
+
+def _example_value(type_label, col, i):
+    fn = _EXAMPLE.get(type_label)
+    return fn(col, i) if fn else "..."
+
+
+def _recordset_schema(record_set):
+    """One recordSet -> {name, description, is_split, fields:[{name,type,description}]}."""
+    flds = record_set.get("field") or []
+    if isinstance(flds, dict):
+        flds = [flds]
+    fields = [{
+        "name": _field_column(f),
+        "type": _norm_type(f.get("dataType")),
+        "description": (f.get("description") or "").strip().replace("\n", " "),
+    } for f in flds]
+    dtype = str(record_set.get("dataType") or "").lower()
+    return {
+        "name": record_set.get("name") or record_set.get("@id") or "record_set",
+        "description": (record_set.get("description") or "").strip(),
+        "is_split": "split" in dtype,
+        "fields": fields,
+    }
+
+
+def _recordset_to_csv(schema, raw_rs, rows):
+    """Header + `rows` example rows. Uses the recordSet's inline `data` when it has
+    some (real values), otherwise synthesises deterministic cells from each type."""
+    import csv
+    import io
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    cols = [c["name"] for c in schema["fields"]]
+    writer.writerow(cols)
+
+    inline = (raw_rs or {}).get("data")
+    if isinstance(inline, list) and inline:
+        flds = raw_rs.get("field") or []
+        if isinstance(flds, dict):
+            flds = [flds]
+        ids = [f.get("@id") for f in flds]
+        for row in inline[:rows]:
+            writer.writerow([row.get(fid, "") for fid in ids])
+    else:
+        for i in range(rows):
+            writer.writerow([_example_value(c["type"], c["name"], i)
+                             for c in schema["fields"]])
+    return buf.getvalue().rstrip("\n")
+
+
+def inspect_croissant(croissant, dataset_id=None, csv_rows=2):
+    """Summarise a Croissant into a compact, serialisable inspection report:
+    description, per-recordSet schema, distribution, and an example CSV built
+    from the primary (largest non-split) recordSet."""
+    dist, runner_ready = distribution_summary(croissant)
+    rs = croissant.get("recordSet") or []
+    if isinstance(rs, dict):
+        rs = [rs]
+
+    schemas = [_recordset_schema(r) for r in rs]
+    pairs = list(zip(schemas, rs))
+    # The data schema is the largest non-split recordSet (fall back to any).
+    candidates = [(s, r) for s, r in pairs if s["fields"] and not s["is_split"]] \
+        or [(s, r) for s, r in pairs if s["fields"]]
+    primary_schema, primary_rs = max(
+        candidates, key=lambda sr: len(sr[0]["fields"]), default=(None, None))
+
+    keywords = croissant.get("keywords")
+    if isinstance(keywords, str):
+        keywords = [keywords]
+    return {
+        "id": dataset_id or croissant.get("name"),
+        "title": croissant.get("name") or dataset_id,
+        "url": croissant.get("url"),
+        "license": croissant.get("license"),
+        "keywords": keywords,
+        "description": (croissant.get("description") or "").strip(),
+        "runner_ready": runner_ready,
+        "distribution": dist,
+        "record_sets": schemas,
+        "primary_record_set": primary_schema["name"] if primary_schema else None,
+        "example_csv": (_recordset_to_csv(primary_schema, primary_rs, csv_rows)
+                        if primary_schema else ""),
+    }
+
+
+def _load_croissant_target(store, target):
+    """Resolve an `inspect` argument to (croissant, id): a file path, an id in
+    the local index, the conventional on-disk path, or a live Hub fetch."""
+    p = Path(target)
+    if p.is_file():
+        with open(p) as f:
+            croissant = json.load(f)
+        return croissant, croissant.get("name") or p.stem
+
+    rec = load_index(store).get(target)
+    if rec and rec.get("metadata_path") and Path(rec["metadata_path"]).is_file():
+        with open(rec["metadata_path"]) as f:
+            return json.load(f), target
+
+    guess = metadata_dir(store) / f"{_safe_stem(target)}.croissant.json"
+    if guess.is_file():
+        with open(guess) as f:
+            return json.load(f), target
+
+    log_info(f"{target} not indexed locally; fetching Croissant from the Hub...")
+    return hf_croissant(target), target
+
+
+def _print_inspection(info):
+    r, dim, blue = _C["reset"], _C["dim"], _C["blue"]
+    print(f"\n{_C['green']}{info['title']}{r}  {dim}({info['id']}){r}")
+    if info.get("url"):
+        print(f"  {dim}{info['url']}{r}")
+    meta = [f"runner_ready={'yes' if info['runner_ready'] else 'no'}"]
+    if info.get("license"):
+        meta.append(f"license={info['license']}")
+    print(f"  {dim}{'  '.join(meta)}{r}")
+
+    if info["description"]:
+        print(f"\n{blue}description{r}")
+        print(textwrap.fill(info["description"], width=88,
+                            initial_indent="  ", subsequent_indent="  "))
+
+    if info.get("keywords"):
+        print(f"\n{blue}keywords{r}  {dim}{', '.join(map(str, info['keywords'][:12]))}{r}")
+
+    for s in info["record_sets"]:
+        if not s["fields"]:
+            continue
+        tag = f"{dim} (splits){r}" if s["is_split"] else ""
+        star = f" {dim}*primary{r}" if s["name"] == info["primary_record_set"] else ""
+        print(f"\n{blue}schema: {s['name']}{r}{tag}{star}  "
+              f"{dim}{len(s['fields'])} fields{r}")
+        for c in s["fields"]:
+            desc = f"  {dim}{c['description'][:64]}{r}" if c["description"] else ""
+            print(f"    {c['name']:<28} {c['type']:<9}{desc}")
+
+    if info.get("distribution"):
+        print(f"\n{blue}files{r}")
+        for d in info["distribution"][:8]:
+            fmt = d.get("encodingFormat") or d.get("type") or "?"
+            print(f"    {dim}{d.get('type', ''):<11}{r}{d.get('name')}  {dim}{fmt}{r}")
+
+    if info["example_csv"]:
+        print(f"\n{blue}example csv{r} {dim}(from '{info['primary_record_set']}', "
+              f"inline data if present else synthesised){r}")
+        for line in info["example_csv"].splitlines():
+            print(f"    {line}")
+    print()
+
+
+def cmd_inspect(args):
+    store = Path(args.store)
+    try:
+        croissant, ds_id = _load_croissant_target(store, args.dataset)
+    except Exception as e:
+        log_err(f"could not load Croissant for '{args.dataset}': {e}")
+        return 1
+
+    info = inspect_croissant(croissant, dataset_id=ds_id, csv_rows=args.csv_rows)
+
+    if args.json:
+        print(json.dumps(info, indent=2))
+    elif args.csv:
+        print(info["example_csv"])
+    else:
+        _print_inspection(info)
+    return 0
 
 
 # ---------------------------------------------------------------
@@ -898,9 +1216,30 @@ def main():
                           help="Max results to print (default: 20)")
     p_search.add_argument("--lexical", action="store_true",
                           help="Substring search over the JSON index (no embeddings)")
+    p_search.add_argument("--refresh", action="store_true",
+                          help="(Re)build vector embeddings from the local index "
+                               "(picks up newly crawled metadata) before searching. "
+                               "Pass with no query to only build embeddings.")
+    p_search.add_argument("--batch-size", type=int, default=256,
+                          help="Datasets per embed batch when --refresh (default 256)")
     p_search.add_argument("--alpha", type=float, default=0.7,
                           help="Hybrid weight: alpha*semantic + (1-alpha)*quality (default: 0.7)")
     p_search.set_defaults(func=cmd_search)
+
+    p_inspect = sub.add_parser(
+        "inspect", help="Summarise one dataset's Croissant into a schema, "
+                        "description and example CSV")
+    p_inspect.add_argument("dataset",
+                           help="Dataset id (e.g. author/name), or a path to a "
+                                "Croissant JSON file. Unindexed ids are fetched "
+                                "from the Hub.")
+    p_inspect.add_argument("--csv-rows", type=int, default=2,
+                           help="Example CSV rows to emit (default: 2)")
+    p_inspect.add_argument("--json", action="store_true",
+                           help="Emit the full inspection report as JSON")
+    p_inspect.add_argument("--csv", action="store_true",
+                           help="Emit only the example CSV (nothing else)")
+    p_inspect.set_defaults(func=cmd_inspect)
 
     p_crawl = sub.add_parser(
         "crawl", help="Bulk-download EVERY dataset's Croissant metadata, most-downloaded "
