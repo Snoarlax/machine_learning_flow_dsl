@@ -142,6 +142,14 @@ def hf_croissant(dataset_id):
     return _http_json(url)
 
 
+def hf_dataset_info(dataset_id):
+    """Fetch one dataset's Hub metadata by exact id - same shape as a hf_search
+    hit (id/author/downloads/likes/tags/...). Used by `add` to pull in a dataset
+    the operator already knows about, bypassing search/category filtering."""
+    url = f"{HF_API}/{dataset_id}?full=true"
+    return _http_json(url)
+
+
 # ---------------------------------------------------------------
 # Rate-limited, resumable bulk access (for the `crawl` subcommand)
 # ---------------------------------------------------------------
@@ -731,6 +739,65 @@ def cmd_index(args):
 
 
 # ---------------------------------------------------------------
+# Subcommand: add - fetch + store exactly one dataset by exact id, regardless
+# of what `search` would rank it. The escape hatch for "I already know the
+# dataset I want" - `index`/`search` only ever surface what a query+category
+# happened to match, so a relevant-but-oddly-tagged dataset can be impossible
+# to reach through search alone.
+# ---------------------------------------------------------------
+def cmd_add(args):
+    store = Path(args.store)
+    meta_dir = metadata_dir(store)
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    dataset_id = args.dataset
+
+    index = load_index(store)
+    if dataset_id in index and not args.refresh:
+        record = index[dataset_id]
+        log_info(f"already indexed (use --refresh to update): {dataset_id}")
+    else:
+        try:
+            ds = hf_dataset_info(dataset_id)
+        except Exception as e:
+            log_err(f"could not fetch Hub info for '{dataset_id}': {e}")
+            return 1
+        if ds.get("gated") or ds.get("private") or ds.get("disabled"):
+            log_err(f"'{dataset_id}' is gated/private/disabled - cannot use it directly")
+            return 1
+
+        try:
+            croissant = hf_croissant(dataset_id)
+        except Exception as e:
+            log_err(f"could not fetch Croissant metadata for '{dataset_id}': {e}")
+            return 1
+
+        meta_file = meta_dir / f"{_safe_stem(dataset_id)}.croissant.json"
+        with open(meta_file, "w") as f:
+            json.dump(croissant, f, indent=2)
+
+        record = build_record(ds, croissant, str(meta_file))
+        index[dataset_id] = record
+        save_index(store, index)
+        log_ok(f"added {dataset_id}  score={record['score']:.3f}  "
+               f"dl={record['downloads']}  likes={record['likes']}")
+
+        if not args.no_embed:
+            try:
+                meta = read_vector_meta(store)
+                model_name = meta["embedding_model"] if meta else DEFAULT_EMBED_MODEL
+                upsert_vectors(store, [record], {dataset_id: croissant}, model_name)
+            except Exception as e:
+                log_warn(f"embedding failed ({e}); dataset is stored but won't show up "
+                         f"in `search` until embeddings are retried")
+
+    if args.json:
+        print(json.dumps(_hit_json(record, "score", record.get("score", 0.0)), indent=2))
+    else:
+        _print_hit(record, "score", record.get("score", 0.0))
+    return 0
+
+
+# ---------------------------------------------------------------
 # Subcommand: search (semantic by default, --lexical opt-out)
 # ---------------------------------------------------------------
 def _matches(rec, query, category, runner_ready_only):
@@ -1270,6 +1337,18 @@ def main():
                           help="Emit ranked hits as JSON instead of human-readable text "
                                "(for scripting / LLM harnesses)")
     p_search.set_defaults(func=cmd_search)
+
+    p_add = sub.add_parser(
+        "add", help="Fetch + store exactly one dataset by exact id, bypassing "
+                    "search/category filtering (for a dataset you already know)")
+    p_add.add_argument("dataset", help="Exact dataset id, e.g. author/name")
+    p_add.add_argument("--refresh", action="store_true",
+                       help="Re-fetch + rescore if already indexed")
+    p_add.add_argument("--no-embed", action="store_true",
+                       help="Skip building a vector-store embedding for it")
+    p_add.add_argument("--json", action="store_true",
+                       help="Emit the stored record as JSON")
+    p_add.set_defaults(func=cmd_add)
 
     p_inspect = sub.add_parser(
         "inspect", help="Summarise one dataset's Croissant into a schema, "

@@ -27,6 +27,13 @@ out of Langflow entirely.
    dsl_runner.py  (ROCm ML venv — trains, unchanged)
 ```
 
+**Langflow itself has no mid-flow pause/interrupt.** Hitting the flow-wide Run
+button executes every connected node start to finish with no stopping point —
+if you want to review a stage's output before the next one runs, you must
+either click each node's own Play button one at a time (inspecting its status
+between clicks), or split the canvas into two flows joined by a checkpoint
+file (see **Save Context / Load Context** below).
+
 Langflow **never imports** torch/ludwig/lancedb. The heavy work happens in the
 existing repo via `subprocess`, so the two dependency trees stay isolated even
 though they share a filesystem.
@@ -83,6 +90,30 @@ The two guard nodes are optional but recommended — omit either edge to skip th
 check. Because they're separate nodes, a failure lights up the specific guard on
 the canvas instead of a deep error inside another component.
 
+### Splitting the flow at the decision point
+
+To get an actual review point between discovery and the dataset choice, break
+the canvas into two flows joined by a checkpoint file instead of one
+continuous run:
+
+```
+Flow A:  Plan Goal → Validate Metrics → Discover Datasets → Relevance Gate
+             → Save Context                     (writes examples/<slug>_context.json)
+
+  ... inspect the candidates (Save Context's node status, or open the file) ...
+  ... decide, then fill in Choose Dataset's override on Flow B ...
+
+Flow B:  Load Context → Choose Dataset → Inspect Dataset → Choose Features
+             → Render Workflow YAML
+```
+
+- **Save Context**: pass any upstream `Context` (usually after Relevance Gate);
+  writes it to `examples/<slug>_context.json` by default and shows the top-3
+  candidates in its status. Passes context through unchanged, so it's also
+  safe to leave in a single continuous flow as a debugging breadcrumb.
+- **Load Context**: point `Checkpoint path` at the file Save Context wrote;
+  starts Flow B exactly where Flow A left off.
+
 Then train the result in the ML env as usual:
 
 ```bash
@@ -95,11 +126,22 @@ When a pick looks wrong, set the override on that node and re-run downstream —
 no code, no restart:
 
 - **Plan Goal** → `Override category` / `Override query` / `Override slug`
-- **Choose Dataset** → `Override dataset id` (must be an id from the candidate
-  list; the node validates it)
+- **Choose Dataset** → `Override dataset id`. If the id is already one of the
+  candidates, it's just force-picked. If it **isn't** — Discover Datasets'
+  `--category`/`--limit` filtering missed a dataset you already know is
+  right — it's fetched directly from the Hub by exact id
+  (`dataset_discovery.py add`) and folded into `candidates` before picking.
+  This is the fix for "I want to use a specific dataset and the pipeline
+  won't offer it": the search stage is inherently a *filter*, so anything it
+  didn't surface (wrong/missing HF category tag, too niche a query, past the
+  search limit) needs this escape hatch rather than a wider search.
 - **Choose Features** → `Override features (JSON)` — paste a full features
   object to bypass the LLM. The same guards still run (real data columns only,
   no target leakage, valid split files).
+
+You can also add a dataset from the CLI ahead of time —
+`dataset_discovery.py add <id>` — so it's already indexed (and embedded, so
+`search` can find it too) before you ever open Langflow.
 
 ## Files
 
@@ -108,6 +150,8 @@ no code, no restart:
     YAML render, feature guards). **Not a component.**
   - `plan_goal.py`, `discover_datasets.py`, `choose_dataset.py`,
     `inspect_dataset.py`, `choose_features.py`, `render_yaml.py`
+  - `save_context.py`, `load_context.py` — optional checkpoint pair for
+    splitting the flow at the dataset-decision point (see above)
 - `run_langflow.sh` — one-time venv setup + launch
 
 ## Tracing (next step)
